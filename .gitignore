@@ -1,0 +1,18 @@
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.kaggle/
+kaggle.json
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+results/*/*
+submissions/candidates/*
+!**/.gitkeep
+
+# Preserve final CSVs, registry, report and comparison table in Git.
+# Version selected experiment artifacts explicitly or provide release/storage links.

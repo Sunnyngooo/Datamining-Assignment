@@ -1,0 +1,7 @@
+# Overlay template; fill after inspecting actual data.
+# Merge onto base.yaml in the future training pipeline.
+model:
+  name: model_name
+  taught_approach: null # classification | regression | clustering | itemsets
+  estimator: null
+  parameters: {}

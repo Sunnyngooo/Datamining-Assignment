@@ -1,0 +1,29 @@
+# Starter configuration; null fields MUST be set from actual data/rules.
+project: co3029-paper-priority
+seed: 42
+data:
+  train_path: null
+  test_path: null
+  id_column: id
+  target_column: null
+  text_columns: []
+  metadata_columns: []
+validation:
+  strategy: null # Decide after inspecting duplicates, related papers and labels.
+  n_splits: null
+  split_ids_path: data/splits/
+  metric_name: null # Exact official competition metric, including components.
+  use_visible_test_metadata: false
+model:
+  taught_approach: null # classification | regression | clustering | itemsets
+  estimator: null
+  parameters: {}
+ranking:
+  higher_priority_first: true
+  tie_breaking: null
+submission:
+  columns: [id, priority]
+  expected_test_count: 596
+artifacts:
+  models_dir: results/experiments/ # Store artifacts under <run_id>/artifacts/
+  results_dir: results/experiments/
