@@ -1,0 +1,2 @@
+file,model,public_score,private_score,sha256,kaggle_submission_id,source_commit
+final/specter2_priority.csv,SPECTER2 fine-tuned,0.65576,unknown,af4ca7e8bed6e208fdc3ec8b355acc08ce19f4d23271d638a66880d5eed793fb,unknown,uncommitted source snapshot; hashes in final/manifest.json

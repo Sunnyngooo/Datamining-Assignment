@@ -16,3 +16,6 @@ submissions/candidates/*
 
 # Preserve final CSVs, registry, report and comparison table in Git.
 # Version selected experiment artifacts explicitly or provide release/storage links.
+!results/metrics/specter2_run.json
+!results/predictions/specter2_oof.csv
+!results/tables/specter2_cv_threshold_sweep.csv

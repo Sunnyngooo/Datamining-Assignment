@@ -36,6 +36,8 @@ def validate_submission(submission, test, expected_count=596, test_id_column='id
             raise ValueError(f'Non-numeric priority at line {line}') from None
         if not math.isfinite(value):
             raise ValueError(f'Non-finite priority at line {line}')
+        if value < 0:
+            raise ValueError(f'Negative priority at line {line}')
     if len(set(ids)) != len(ids):
         raise ValueError('Duplicate submission IDs')
     if set(ids) != set(test_ids):

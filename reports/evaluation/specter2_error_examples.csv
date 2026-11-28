@@ -1,0 +1,61 @@
+id,venue,Label,fold,priority_score,title,selected,priority,error_type
+109,iclp,1,4,0.95068359375,On Teaching Logic Programming in the Era of Generative AI.,True,0.95068359375,Label 1 with high predicted priority
+344,iclp,1,5,0.9013671875,Logic Programming and Machine Ethics.,True,0.9013671875,Label 1 with high predicted priority
+1763,cav,1,4,0.88427734375,PAYNT: A Tool for Inductive Synthesis of Probabilistic Programs.,True,0.88427734375,Label 1 with high predicted priority
+206,iclp,1,4,0.86474609375,Explainable and Trustworthy Traffic Sign Detection for Safe Autonomous Driving: An Inductive Logic Programming Approach.,True,0.86474609375,Label 1 with high predicted priority
+367,iclp,1,5,0.80810546875,A Rule-Based System for Explainable Donor-Patient Matching in Liver Transplantation.,True,0.80810546875,Label 1 with high predicted priority
+479,kr,1,5,0.7900390625,FastFound: Easing the ASP Bottleneck via Predicate-Decoupled Grounding.,True,0.7900390625,Label 1 with high predicted priority
+524,kr,1,4,0.77880859375,A Planning Compilation to Reason About Goal Achievement at Planning Time.,True,0.77880859375,Label 1 with high predicted priority
+217,iclp,1,1,0.77587890625,Epistemic Logic Programs: a Novel Perspective and Some Extensions.,True,0.77587890625,Label 1 with high predicted priority
+530,kr,1,1,0.7451171875,Context-Based Belief Revision.,True,0.7451171875,Label 1 with high predicted priority
+407,iclp,1,4,0.72216796875,Probabilistic Action Language pBC+.,True,0.72216796875,Label 1 with high predicted priority
+608,kr,1,5,0.72021484375,LAD-based Feature Selection for Optimal Decision Trees and Other Classifiers.,True,0.72021484375,Label 1 with high predicted priority
+320,iclp,1,2,0.70263671875,Towards Structure Learning under the Credal Semantics.,True,0.70263671875,Label 1 with high predicted priority
+639,kr,1,2,0.69677734375,MTLearn: Extracting Temporal Rules Using Datalog Rule Learners.,True,0.69677734375,Label 1 with high predicted priority
+184,iclp,1,2,0.69580078125,ABA Learning via ASP.,True,0.69580078125,Label 1 with high predicted priority
+622,kr,1,1,0.69287109375,Explaining Decisions in ML Models: A Parameterized Complexity Analysis.,True,0.69287109375,Label 1 with high predicted priority
+158,iclp,1,1,0.69189453125,Geometric reasoning on the Traveling Salesperson Problem: comparing Answer Set Programming and Constraint Logic Programming Approaches.,True,0.69189453125,Label 1 with high predicted priority
+1146,kr,1,4,0.6904296875,iCon: A Diagrammatic Theorem Prover for Ontologies.,True,0.6904296875,Label 1 with high predicted priority
+174,iclp,1,2,0.67919921875,Argument analysis using Answer Set Programming and Semantics-guided Large Language Models.,True,0.67919921875,Label 1 with high predicted priority
+1091,kr,1,1,0.677734375,ExactLearner: A Tool for Exact Learning of EL Ontologies.,True,0.677734375,Label 1 with high predicted priority
+144,iclp,1,5,0.65673828125,Commonsense Reasoning-Aided Autonomous Vehicle Systems.,True,0.65673828125,Label 1 with high predicted priority
+658,kr,1,3,0.65625,Knowledge-Driven Robot Program Synthesis from Human VR Demonstrations.,True,0.65625,Label 1 with high predicted priority
+1176,kr,1,5,0.64453125,Privacy-Preserving Genomics on a Large Scale.,True,0.64453125,Label 1 with high predicted priority
+372,iclp,1,1,0.64111328125,Advances in Big Data Bio Analytics.,True,0.64111328125,Label 1 with high predicted priority
+2204,cav,1,4,0.64013671875,Automating Induction for Solving Horn Clauses.,True,0.64013671875,Label 1 with high predicted priority
+461,kr,1,4,0.61181640625,Solving Unification in the Description Logic FL_bottom.,True,0.61181640625,Label 1 with high predicted priority
+1651,cav,1,2,0.60791015625,Certified Private Inference on Neural Networks via Lipschitz-Guided Abstraction Refinement.,True,0.60791015625,Label 1 with high predicted priority
+376,iclp,1,5,0.60546875,Conversational AI : Open Domain Question Answering and Commonsense Reasoning.,True,0.60546875,Label 1 with high predicted priority
+373,iclp,1,4,0.6044921875,Towards Ethical Machines Via Logic Programming.,True,0.6044921875,Label 1 with high predicted priority
+1409,lpnmr,1,4,0.6025390625,Contextual Abduction and its Complexity Issues.,True,0.6025390625,Label 1 with high predicted priority
+1096,kr,1,1,0.60205078125,Combining the Causal Judgments of Experts with Possibly Different Focus Areas.,True,0.60205078125,Label 1 with high predicted priority
+101,iclp,4,1,0.2430419921875,Automated Playing of Survival Video Games with Commonsense Reasoning.,False,0.0,Label 4 or 5 excluded at saved threshold
+162,iclp,4,5,0.21435546875,Recursive Aggregates as Intensional Functions.,False,0.0,Label 4 or 5 excluded at saved threshold
+519,kr,5,2,0.2117919921875,Non-deterministic Action Reversibility: Complexity Results.,False,0.0,Label 4 or 5 excluded at saved threshold
+664,kr,5,3,0.1883544921875,"On Conflict-free Labellings - Realizability, Construction and Patterns of Redundancy.",False,0.0,Label 4 or 5 excluded at saved threshold
+697,kr,4,2,0.1810302734375,Group Responsibility for Exceeding Risk Threshold.,False,0.0,Label 4 or 5 excluded at saved threshold
+847,kr,4,4,0.2208251953125,Timed Trace Alignment with Metric Temporal Logic over Finite Traces.,False,0.0,Label 4 or 5 excluded at saved threshold
+914,kr,4,4,0.2159423828125,On Tractable XAI Queries based on Compiled Representations.,False,0.0,Label 4 or 5 excluded at saved threshold
+942,kr,4,1,0.1661376953125,Token-based Execution Semantics for Multi-Agent Epistemic Planning.,False,0.0,Label 4 or 5 excluded at saved threshold
+1073,kr,5,1,0.06927490234375,Better Eager Than Lazy? How Agent Types Impact the Successfulness of Implicit Coordination.,False,0.0,Label 4 or 5 excluded at saved threshold
+1191,kr,4,1,0.1746826171875,Prompt Alternating-Time Epistemic Logics.,False,0.0,Label 4 or 5 excluded at saved threshold
+1303,lpnmr,4,4,0.10894775390625,Enumeration of Minimal Models and MUSes in WASP.,False,0.0,Label 4 or 5 excluded at saved threshold
+1344,lpnmr,4,5,0.2156982421875,QMaxSATpb: A Certified MaxSAT Solver.,False,0.0,Label 4 or 5 excluded at saved threshold
+1518,cav,5,2,0.2479248046875,"Monitoring Unmanned Aircraft: Specification, Integration, and Lessons-Learned.",False,0.0,Label 4 or 5 excluded at saved threshold
+1580,cav,4,5,0.1417236328125,Towards Benchmarking of Solidity Verification Tools.,False,0.0,Label 4 or 5 excluded at saved threshold
+1607,cav,4,3,0.15673828125,MDPs as Distribution Transformers: Affine Invariant Synthesis for Safety Objectives.,False,0.0,Label 4 or 5 excluded at saved threshold
+1926,cav,4,1,0.1998291015625,The Move Prover.,False,0.0,Label 4 or 5 excluded at saved threshold
+1928,cav,4,3,0.23291015625,Multi-Vehicle Coordination and Real-time Control of Connected and Automated Vehicles at Roundabouts.,False,0.0,Label 4 or 5 excluded at saved threshold
+1939,cav,5,2,0.1181640625,Evaluation of Sensor Tolerances and Inevitability for Pre-Crash Safety Systems in Real Case Scenarios.,False,0.0,Label 4 or 5 excluded at saved threshold
+1942,cav,4,3,0.058837890625,Collaborative Collision Avoidance for CAVs in Unpredictable Scenarios.,False,0.0,Label 4 or 5 excluded at saved threshold
+2011,cav,4,1,0.1573486328125,Interpolating Strong Induction.,False,0.0,Label 4 or 5 excluded at saved threshold
+2027,cav,4,1,0.162109375,Property Directed Self Composition.,False,0.0,Label 4 or 5 excluded at saved threshold
+2045,cav,4,2,0.2396240234375,Investigating Value of Information in Future Vehicular Communications.,False,0.0,Label 4 or 5 excluded at saved threshold
+2253,cav,4,4,0.06585693359375,Bounded Cycle Synthesis.,False,0.0,Label 4 or 5 excluded at saved threshold
+2271,cav,4,4,0.0,Liveness of Randomised Parameterised Systems under Arbitrary Schedulers.,False,0.0,Label 4 or 5 excluded at saved threshold
+2321,lics,4,4,0.1759033203125,"Reachability Types, Traces and Full Abstraction.",False,0.0,Label 4 or 5 excluded at saved threshold
+2478,lics,4,3,0.2099609375,Intuitionistic S4 is decidable.,False,0.0,Label 4 or 5 excluded at saved threshold
+2516,lics,4,2,0.197021484375,"Reasonable Space for the λ-Calculus, Logarithmically.",False,0.0,Label 4 or 5 excluded at saved threshold
+2521,lics,4,1,0.16357421875,Curry and Howard Meet Borel.,False,0.0,Label 4 or 5 excluded at saved threshold
+2605,lics,4,1,0.1749267578125,Higher Lenses.,False,0.0,Label 4 or 5 excluded at saved threshold
+2995,lics,4,1,0.1116943359375,"Uniform, integral and efficient proofs for the determinant identities.",False,0.0,Label 4 or 5 excluded at saved threshold
