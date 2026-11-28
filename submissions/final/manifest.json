@@ -15,8 +15,8 @@
     "results/tables/specter2_cv_threshold_sweep.csv": "6e7140161d6385fd0ed915344de6ca5ff19581a1ff627ae94edf161c41a7e2c8"
   },
   "data_sha256": {
-    "data/train.csv": "4f3a78eb18dced1934be466ac61f56a763399ffb464d7e85ada1fdbf5d129309",
-    "data/Test.csv": "61d655b2512d8bd27ec593e8a149e172e0e3283e618e1ea0b5840e5f717399d6"
+    "data/train.csv": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a",
+    "data/Test.csv": "b66286873d06d4f92a65d6a64b009a62da7c8748df05db502d238b0cbac9f9ba"
   },
   "limitations": [
     "No trained checkpoint, raw unthresholded test scores, pinned model revision or Colab package freeze was saved in the original ZIP.",
@@ -39,5 +39,10 @@
     "src/data/data.py": "56ca086b82d8833fc507fc4f321e781980c970d9f82288e452de47607c7927e9",
     "src/data/text.py": "15be66095f912adc0f509a01403cbe9c5656af5e1e7e36019f02ad47fbde0b01"
   },
-  "source_cleanup_note": "Removed experimental EDA/models. Only change to SPECTER2 training code is importing the identical title-normalization function from src/data/text.py. Final CSV unchanged."
+  "source_cleanup_note": "Removed experimental EDA/models. Only change to SPECTER2 training code is importing the identical title-normalization function from src/data/text.py. Final CSV unchanged.",
+  "original_training_data_sha256": {
+    "data/train.csv": "4f3a78eb18dced1934be466ac61f56a763399ffb464d7e85ada1fdbf5d129309",
+    "data/Test.csv": "61d655b2512d8bd27ec593e8a149e172e0e3283e618e1ea0b5840e5f717399d6"
+  },
+  "data_line_endings_note": "Current data files exactly match original Git commit fcd7d2e. Original Colab training snapshot used CRLF line endings; CSV content is unchanged. Historical training-byte hashes retained separately."
 }
