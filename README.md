@@ -61,7 +61,7 @@ Selection and reading order are **separate**:
 ### Data flow in the repo
 
 1. `data/raw/` — original Kaggle files (read-only).
-2. [`notebooks/prepare.ipynb`](notebooks/prepare.ipynb) — clean → `data/cleaned/`, folds → `data/folds/folds.csv`.
+2. [`notebooks/prepare.ipynb`](notebooks/prepare.ipynb) — clean → fetch abstracts (Semantic Scholar API, cached) → `data/cleaned/` (with `abstract`) → folds → `data/folds/folds.csv`.
 3. Train all branches on the same grouped folds (connected components over normalized title / DOI).
 4. Build ensemble + selection/ordering policy from OOF evidence.
 5. Emit `id,priority` and validate with `scripts/validate_submission.py`.
