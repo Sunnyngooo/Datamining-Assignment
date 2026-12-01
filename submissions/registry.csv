@@ -1,2 +1,3 @@
 file,model,public_score,private_score,sha256,kaggle_submission_id,source_commit
+submitted/specter2_cleaned.csv,SPECTER2 cleaned abstract+folds topk360,0.65862,unknown,79359969081dcfd2f2298c6c816c514464aca0603dd63594f067193274842c97,unknown,local after kaggle download
 final/specter2_priority.csv,SPECTER2 fine-tuned,0.65576,unknown,af4ca7e8bed6e208fdc3ec8b355acc08ce19f4d23271d638a66880d5eed793fb,unknown,uncommitted source snapshot; hashes in final/manifest.json

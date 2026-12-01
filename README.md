@@ -1,8 +1,8 @@
 # CO3029 — Paper Reading Priority
 
-Repo hiện giữ **SPECTER2 fine-tuning** làm bản tốt nhất đã quan sát trong ba submission. Điểm Public là **0.65576**; điểm Private chưa biết. Đây là mốc để bàn giao, không phải bằng chứng mô hình tổng quát hóa tốt nhất trên Private.
+Best observed Public score is **0.65862** (`specter2_cleaned`: abstracts + fixed folds + top-k=360). Previous SPECTER2 baseline was **0.65576**. Private is unknown — do not tune on Public.
 
-The **final target architecture** for the next iteration is documented below (English). The SPECTER2 baseline remains the held submission until a new candidate beats it under grouped OOF validation.
+The **final target architecture** is below. Done: SPECTER2 cleaned, TF-IDF, blend S2⊕TF-IDF, multi-seed S2, kNN-gain, blend S2⊕kNN (tiny OOF lift only). **Next:** run [`notebooks/train_frozen_meta.ipynb`](notebooks/train_frozen_meta.ipynb) on Kaggle T4, then blend with SPECTER2 only if OOF clearly improves.
 
 ## Final architecture
 
@@ -76,16 +76,16 @@ Selection and reading order are **separate**:
 
 ### Submission được giữ
 
-- CSV duy nhất của các lần chạy: [`submissions/final/specter2_priority.csv`](submissions/final/specter2_priority.csv).
-- Đủ **596 ID**, chọn **333 bài**, threshold **0.25**.
-- [`submissions/final/manifest.json`](submissions/final/manifest.json) lưu SHA-256 của CSV, mã train, dữ liệu và ZIP nguồn.
-- [`submissions/registry.csv`](submissions/registry.csv) ghi kết quả đã biết; Kaggle submission ID và Private score chưa có.
+- Best Public: **0.65862** — SPECTER2 cleaned (see [`submissions/README.md`](submissions/README.md)).
+- Previous: [`submissions/final/specter2_priority.csv`](submissions/final/specter2_priority.csv) at **0.65576** (threshold 0.25).
+- Artifacts: `results/specter2_cleaned/`, `results/tfidf/`.
 
-| Lần chạy | Public score từ ảnh Kaggle | Trạng thái |
+| Lần chạy | Public | Notes |
 |---|---:|---|
-| SPECTER2 fine-tuned | **0.65576** | Giữ CSV, pipeline và OOF |
-| BGE + lexical ensemble | 0.63258 | Đã xóa pipeline/submission thử khỏi repo |
-| Stacked Ridge | 0.61972 | Đã xóa submission và script xuất stacking |
+| SPECTER2 cleaned (abstract + folds, k=360) | **0.65862** | Current best |
+| SPECTER2 fine-tuned (old) | 0.65576 | `submissions/final/specter2_priority.csv` |
+| BGE + lexical | 0.63258 | Historical |
+| Stacked Ridge | 0.61972 | Historical |
 
 Điểm Public chỉ là lịch sử do người dùng cung cấp, không được dùng để dò ngưỡng hay trọng số cho lần thử tiếp theo. Lịch sử và giao thức validation được ghi trong tài liệu bàn giao; repo không giữ bảng kết quả riêng của các phương án đã loại.
 
