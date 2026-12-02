@@ -1,8 +1,8 @@
 # CO3029 — Paper Reading Priority
 
-Repo hiện giữ **SPECTER2 fine-tuning** làm bản tốt nhất đã quan sát trong ba submission. Điểm Public là **0.65576**; điểm Private chưa biết. Đây là mốc để bàn giao, không phải bằng chứng mô hình tổng quát hóa tốt nhất trên Private.
+Người dùng báo bản rank blend mới nhất đạt Public **0.65898**; điểm Private chưa biết. CSV đó đang được giữ ở `submissions/candidates/`, còn `submissions/final/` vẫn là artifact SPECTER2 cũ (0.65576). Điểm Public không chứng minh kết quả Private.
 
-The **final target architecture** for the next iteration is documented below (English). The SPECTER2 baseline remains the held submission until a new candidate beats it under grouped OOF validation.
+The **target architecture** for future iterations is documented below (English). The latest reported rank blend is the best observed Public submission; the locally preserved final artifact is still the older SPECTER2 CSV. Neither Public results nor the exploratory meta-stack below establish Private performance.
 
 ## Final architecture
 
@@ -112,6 +112,120 @@ python scripts/train_specter2.py --threshold 0.25 --output submissions/candidate
 ```
 
 [`notebooks/train_specter2_priority.ipynb`](notebooks/train_specter2_priority.ipynb) là notebook chạy từ checkout. Cài PyTorch CUDA theo môi trường máy; `requirements.txt` không tự cài PyTorch. CPU được hỗ trợ nhưng fine-tuning sẽ chậm. Lệnh train ghi candidate mới và có thể ghi đè OOF trong `results/`; nên dùng checkout riêng khi phát triển. CSV trong `submissions/final/` không bị lệnh trên ghi đè.
+
+### Three-model rank-blend candidate
+
+The current exploratory blend combines the retained SPECTER2, BGE/lexical,
+and stacked Ridge prediction CSVs. Since their raw priority scales differ, the
+script converts each model's scores to percentile ranks, blends them with
+weights `0.75 / 0.20 / 0.05`, and keeps the top 333 papers (the same shortlist
+size as the retained SPECTER2 submission):
+
+```powershell
+.\.venv\Scripts\python.exe scripts\ensemble_submission.py
+```
+
+The result is written to
+`submissions/candidates/rank_blend_specter2_75_bge20_stack5_top333.csv`.
+This is a candidate, not the held/final submission. OOF predictions for the
+BGE and stacked Ridge branches are not retained, so these weights and shortlist
+size are a cautious experiment rather than a validation-optimized choice.
+
+The latest conservative trial preserves 90% of the reported best rank blend
+and adds 10% of the BGE/lexical rank:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\ensemble_submission.py `
+  --inputs submissions\candidates\rank_blend_top_candidate_80_abstract20_top333.csv submissions\submitted\bge_lexical_nested_v2.csv `
+  --weights 0.9 0.1 --top-k 333 `
+  --output submissions\candidates\rank_blend_best90_bge10_top333.csv
+```
+
+The new candidate is a leaderboard trial only; it has not been scored yet.
+
+An additional blend can use any two or more available prediction files, with
+one weight per file. For example, combine the latest higher-scoring candidate
+with the available abstract candidate:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\ensemble_submission.py `
+  --inputs submissions\candidates\rank_blend_specter2_75_bge20_stack5_top333.csv C:\Users\ASUS\Downloads\submission_abstract_multiseed_v3.csv `
+  --weights 0.8 0.2 --top-k 333 `
+  --output submissions\candidates\rank_blend_top_candidate_80_abstract20_top333.csv
+```
+
+### Leakage-controlled two-head meta-stack experiment
+
+Run the grouped OOF meta-stack using the archived BGE predictions in Downloads:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\train_oof_meta_stack.py
+```
+
+This fits a worthwhile-paper classifier and a conditional-gain regressor on
+BGE/lexical OOF features, then evaluates the meta-model using grouped splits
+inside each BGE outer fold. It writes
+`submissions/candidates/two_head_meta_stack_top333.csv` and OOF diagnostics to
+`results/experiments/two_head_meta_stack/`. The command also reads the archived
+abstract run when available to report its coverage/fold alignment.
+
+On the current 500 paired resamples of 298 test-venue OOF papers, the two-head
+stack averaged **0.61718**, versus **0.61883** for a fixed-fraction BGE rank
+baseline and **0.61625** for BGE's nested policy. The paired difference versus
+the BGE rank baseline was **−0.00165** (5th–95th percentiles: −0.01234 to
+0.00824), so this experiment does **not** show a robust improvement and its
+candidate should not replace the reported 0.65898 submission based on this
+evidence alone.
+
+SPECTER2 was excluded from this strict meta-validation: its saved OOF epoch and
+threshold were selected using the corresponding validation labels. The
+abstract model was also excluded because its OOF folds differ from BGE's and
+aligned nested base predictions were not retained. The archived abstract file
+contains abstracts of at least 100 characters for 2,064/3,090 papers (66.8%).
+These limitations are recorded in the experiment manifest.
+
+### Chuẩn bị OOF SPECTER2/abstract cùng folds BGE
+
+Pipeline mới tạo raw OOF riêng cho hai nhánh `title_multiseed` và
+`abstract_multiseed`. Cả hai dùng cùng 5 folds `StratifiedGroupKFold` của BGE,
+cùng ba seed và ba epoch cố định; không early-stop hay chọn threshold bằng
+nhãn validation. Tái tạo folds được khóa ở `scikit-learn==1.6.1` vì phiên bản
+mới hơn chia khác các fold BGE; script kiểm tra fold-by-fold trước khi train.
+Mô hình có hai head: dự đoán gain `(Label - 1) / 4` và xác suất `Label > 1`.
+Điểm gain được giữ raw, chưa clipping và chưa chuyển thành submission.
+Abstract chỉ được dùng khi `status=matched` và có ít nhất 100 ký tự; độ phủ
+và title-similarity được ghi vào manifest để kiểm tra.
+
+Tạo input bundle từ các archive kết quả hiện có:
+
+```powershell
+.\.venv\Scripts\python.exe scripts\package_aligned_oof_inputs.py
+```
+
+Sau đó mở
+[`notebooks/train_aligned_oof_specter_colab.ipynb`](notebooks/train_aligned_oof_specter_colab.ipynb)
+trên Colab có GPU, tải lên `results/experiments/aligned_specter_gpu_input.zip`,
+chạy notebook và tải về `aligned_specter_oof_results.zip`. Notebook xác thực
+fold IDs và abstract IDs trước khi tải model/huấn luyện. Có thể chạy
+`scripts\train_aligned_oof_specter.py --validate-only` khi đã giải nén bundle
+và truyền `--abstract-matches` cùng `--bge-folds` tới các file trong bundle.
+
+Các bản đã chuẩn bị sẵn để chạy GPU:
+
+- [Colab ready](notebooks/train_aligned_oof_specter_colab_ready.ipynb), đã nhúng nguyên ZIP và kiểm tra SHA-256: [mở trên Colab](https://colab.research.google.com/drive/1Zx41-Z4iqLjLZvyPzEBO9DrKnPcWRGTQ).
+- [Kaggle notebook](notebooks/train_aligned_oof_specter_kaggle.ipynb): [phiên Kaggle riêng tư](https://www.kaggle.com/code/lancheese1906/co3029-aligned-specter-oof), dùng [input dataset riêng tư](https://www.kaggle.com/datasets/lancheese1906/co3029-aligned-specter-gpu-input). Kaggle được cấu hình GPU T4 và Internet; code hiện dùng một CUDA GPU.
+- [Input ZIP chính xác](results/experiments/aligned_specter_gpu_input.zip), SHA-256 `481ecb5ca0131afea386173eee2a773259826c0713db9ce64b0c9529f0cd124a`. File `.bundle` trong dataset Kaggle có cùng byte với ZIP, chỉ đổi đuôi để tránh tự giải nén khi upload.
+
+Dataset và notebook Kaggle cần quyền của tài khoản sở hữu. Nếu chạy ở tài khoản
+khác, tạo dataset riêng từ ZIP trong repo và đổi dataset source tương ứng.
+Gói chạy 30 model fit; tải `aligned_specter_oof_results.zip` sau khi hoàn tất để
+làm bước meta-stack/ensemble. Gói kết quả raw OOF này không phải submission CSV.
+
+Kết quả gồm `folds.csv`, `oof_*.csv`, `test_raw_*.csv` (trung bình 5 folds),
+`test_fold_raw_*.csv` (giữ score từng fold), `training_history.csv` và
+`manifest.json`. Chưa có kết quả huấn luyện nào được tạo hoặc được chứng minh
+tốt hơn mốc Public 0.65898; cần chạy notebook và làm meta-validation lồng trên
+các folds chung trước khi cân nhắc candidate.
 
 **Giới hạn tái lập:** ZIP gốc chưa lưu checkpoint đã train, raw test scores trước threshold, commit model Hugging Face hoặc danh sách phiên bản package Colab. Có thể chạy lại phương pháp, nhưng không bảo đảm tạo CSV giống từng byte. Dùng CSV đã giữ nếu cần đúng artifact đã nộp.
 
