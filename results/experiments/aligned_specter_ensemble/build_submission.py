@@ -102,7 +102,7 @@ def kernel_for(train_block, query_block, embeddings, fit_rows, query_rows):
     return fit_kernel, query_kernel
 
 
-def train_local_kernel(train, test, folds):
+def train_local_kernel(train, test, folds, *, fit_weights=None):
     combined = pd.concat([train, test], ignore_index=True)
     embeddings = load_embeddings(combined.id.to_numpy())
     test_rows = np.arange(len(train), len(combined))
@@ -118,10 +118,17 @@ def train_local_kernel(train, test, folds):
         fit = train.iloc[fit_rows]
         kernels = kernel_for(fit, combined.iloc[query_rows], embeddings, fit_rows, query_rows)
         fit_kernel, query_kernel = kernels
-        fit_kernel.flat[::len(fit) + 1] += 1.0
         labels = fit.Label.to_numpy(dtype=float)
         targets = np.column_stack(((labels - 1) / 4, labels > 1))
-        center = targets.mean(axis=0)
+        if fit_weights is None:
+            fit_kernel.flat[::len(fit) + 1] += 1.0
+            center = targets.mean(axis=0)
+        else:
+            weights = np.asarray(fit_weights(fit.venue, test.venue), dtype=float)
+            if weights.shape != (len(fit),) or not np.isfinite(weights).all() or (weights <= 0).any():
+                raise ValueError("Kernel fit weights must be finite and positive per fit paper")
+            fit_kernel.flat[::len(fit) + 1] += 1.0 / weights
+            center = np.average(targets, axis=0, weights=weights)
         coefficients = cho_solve(cho_factor(fit_kernel, overwrite_a=True), targets - center)
         predictions = query_kernel @ coefficients + center
         oof[valid_rows] = predictions[:len(valid_rows)]

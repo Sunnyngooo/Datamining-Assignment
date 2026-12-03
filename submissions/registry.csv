@@ -7,3 +7,4 @@ candidates/rank_blend_best90_bge10_top333.csv,90% rank blend and 10% BGE,unknown
 candidates/rank_blend_specter2_75_bge20_stack5_top333.csv,75% SPECTER2 and 20% BGE and 5% stack,unknown,unknown,82c255dab71395d7deb2eebd016872a0873cbb6416433915ff98937dd935db17,unknown,unknown
 candidates/rank_blend_top_candidate_80_abstract20_top333.csv,80% rank blend and 20% abstract,unknown,unknown,22328162a4a2afc2cf57295ab1391e869b0cba41635e47f92f3d8d74f69aa23a,unknown,unknown
 candidates/two_head_meta_stack_top333.csv,BGE two-head meta-stack,unknown,unknown,531e4d101da8eddb11c6ef408211d73e4e95323c561ce7dfcb4665cde8756751,unknown,unknown
+candidates/aligned_specter_compact_abstract_abstract_utility_reliable_year_top358_trial.csv,SPECTER2 ensemble with compact abstract and venue-year adjustment,0.66851,unknown,9a8aa9be919c4b27fa4d09556cb22fd3ad3d847f25798e6d6704215a7a48be6f,unknown,uncommitted source snapshot
