@@ -92,6 +92,7 @@ Các điểm Public dưới đây đến từ ảnh hoặc ghi nhận của nhó
 | [`bge_lexical_nested_v2.csv`](submissions/submitted/bge_lexical_nested_v2.csv) | 0.63258 | BGE + lexical. |
 | [`stacked_ridge_alpha5_threshold025.csv`](submissions/submitted/stacked_ridge_alpha5_threshold025.csv) | 0.61972 | Stacked Ridge, alpha 5, threshold 0.25. |
 | [`aligned_specter80_ordinal20_top358_trial.csv`](submissions/candidates/aligned_specter80_ordinal20_top358_trial.csv) | Chưa ghi nhận | CSV thử đã kiểm tra đủ 596 ID. Chọn 358 bài, trùng 355 bài với bản chính. |
+| [`aligned_specter_upper_tail_rerank_top358_trial.csv`](submissions/candidates/aligned_specter_upper_tail_rerank_top358_trial.csv) | Chưa ghi nhận | CSV thử đủ 596 ID. Giữ cùng 358 bài của bản chính, đổi thứ tự theo model dự đoán nhãn 4–5. |
 | `rank_blend_specter2_75_bge20_stack5_top333.csv`, `rank_blend_top_candidate_80_abstract20_top333.csv`, `rank_blend_best90_bge10_top333.csv` | Chưa đối chiếu từng file | Ba CSV rank blend local. Giữ nguyên ghi nhận 0.65898 ở hàng riêng cho tới khi xác nhận tên file. |
 
 SHA-256 của CSV chính đã kiểm tra là `08542d6c6fd0906ef2ceeee671ac5784219f72fedb27c9e7f20dfe8c7e4ab99b`. Thư mục `submissions/candidates/` và phần lớn `results/experiments/` là artifact local được Git bỏ qua. Giữ ZIP kết quả và bản CSV đã nộp khi cần chuyển sang máy khác.
@@ -157,6 +158,23 @@ Giao thức mới lấy 500 danh sách OOF, mỗi danh sách 596 bài theo tỷ 
 Cutoff thích ứng thắng **4/5 fold** khi chấm trong từng nhóm giữ riêng, nhưng chỉ thắng **32,4%** danh sách theo tỷ lệ venue của test. Khi tăng số bài từ 358 lên 387, coverage tăng từ **0.78607** lên **0.82779**, còn relevance giảm từ **0.52084** xuống **0.50304**. Giữ bản 358 bài. Thử nghiệm chưa nộp Kaggle và không xuất CSV mới.
 
 Chạy lại bằng [`scripts/evaluate_adaptive_cutoff.py`](scripts/evaluate_adaptive_cutoff.py). Báo cáo local được lưu ở `results/experiments/adaptive_cutoff/` gồm `summary.csv`, `paired_halves.csv`, `test_expected_curve.csv` và `decision.json`.
+
+### 03/12/2026 — Kiểm tra shortlist và xếp lại theo xác suất nhãn 4–5
+
+Giữ tỷ lệ 358/596. Train các model logistic trong từng fold gốc, dùng điểm SPECTER2 title, SPECTER2 ordinal, kernel BGE + TF-IDF và metadata. Mỗi bài OOF được chấm bởi model giữ nhóm title của bài đó ngoài tập fit. Bản xếp lại giữ nguyên danh sách đã chọn và cộng vào `raw_gain` một phần chênh giữa xác suất nhãn ≥ 4 từ model đầy đủ và model đối chiếu chỉ dùng `raw_gain`.
+
+| Phương án | OOF hai nửa, cùng tỷ lệ venue | Δ so với bản chính | OOF hai nửa, lấy ngẫu nhiên | Thắng fold giữ riêng |
+|---|---:|---:|---:|---:|
+| SPECTER2 title hiện tại | 0.62612 | 0 | 0.63259 | — |
+| Lọc frontmatter rất chắc | 0.62612 | 0 | 0.63259 | 0/5 |
+| Hạ điểm chọn bài khi `P(Label > 1) < 0.55` | 0.62671 | +0.00059 | 0.63255 | 4/5 |
+| 80% title + 10% ordinal + 10% kernel | 0.62629 | +0.00017 | 0.63324 | 2/5 |
+| 80% title + 20% ordinal, bản thử trước | 0.62703 | +0.00092 | 0.63315 | 2/5 |
+| Xếp lại 358 bài theo tín hiệu nhãn 4–5 | 0.62621 | +0.00010 | 0.63271 | 3/5 |
+
+Lọc frontmatter bắt đúng 19 bài nhãn 1 trong train. Cả 4 mục bị nhận diện trong test đều đã nằm ngoài top 358, nên cách lọc này tạo cùng kết quả với bản chính. Bản xếp lại thắng 64,0% danh sách theo tỷ lệ venue của test và 67,4% danh sách ngẫu nhiên, nhưng mức tăng trung bình nhỏ. Xuất `aligned_specter_upper_tail_rerank_top358_trial.csv` để thử riêng, còn bản 0.66859 vẫn là bản chính. Bản ordinal có trung bình cao hơn trong phép thử mẫu ghép cặp, nhưng chỉ thắng 2/5 fold giữ riêng.
+
+Chạy lại bằng [`shortlist_verifier.py`](results/experiments/aligned_specter_ensemble/shortlist_verifier.py) với ZIP SPECTER2, ZIP BGE và output của [notebook ordinal](https://www.kaggle.com/code/lancheese1906/co3029-specter-ordinal-oof). Kết quả local nằm trong `results/experiments/aligned_specter_ensemble/shortlist_verifier/`.
 
 ### Artifact và cách cập nhật nhật ký
 
