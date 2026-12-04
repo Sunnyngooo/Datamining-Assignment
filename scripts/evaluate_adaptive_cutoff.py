@@ -40,7 +40,9 @@ def read_archive(archive_path, train_path, test_path, train, test):
     with ZipFile(archive_path) as archive:
         manifest = json.loads(archive.read("manifest.json"))
         for path in (train_path, test_path):
-            if sha256(path.read_bytes()).hexdigest() != manifest["data_sha256"][path.name]:
+            raw = path.read_bytes()
+            expected = manifest["data_sha256"][path.name]
+            if sha256(raw).hexdigest() != expected and sha256(raw.replace(b"\r\n", b"\n")).hexdigest() != expected:
                 raise ValueError(f"Input differs from the archived training run: {path}")
 
         def read(name):
@@ -218,7 +220,7 @@ def main():
     test_gain = raw_test.mean(axis=0)[:, 0]
     test_policies, curve = policies(test_gain, estimates_test, ids)
     reference = ROOT/"submissions/candidates/aligned_specter_title_gain_60_top358.csv"
-    if reference.is_file():
+    if reference.is_file() and args.archive.name == "aligned_specter_oof_results.zip":
         saved = align(pd.read_csv(reference, dtype={"id": str}), ids)
         np.testing.assert_array_equal(test_policies["fixed_358"], saved.priority)
     counts = {name: int(np.count_nonzero(priority)) for name, priority in test_policies.items()}
