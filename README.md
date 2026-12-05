@@ -695,7 +695,7 @@ Từ kết quả A3, [`scripts/probe_h1_proceedings.py`](scripts/probe_h1_procee
 | H1 trên nền `SPECTER2` gốc (`0.66859`) | **0.62869** / — (`+0.00239`) | 77.8% | 0.63575 (83.0%) | 3/5 (`h1_direct_on_base` **4/5**, 0.63587) |
 | **H1 trên nền `SPECTER2 Hybrid`** | **0.63129 / 0.63199** (`+0.00319 / +0.00306`) | **83.2% / 82.0%** | **0.63723 / 0.63757** | 3/5 (`h1_direct_on_base` **4/5**, 0.63670) |
 
-- **Quyết định:** H1 là tín hiệu mới tăng mạnh và ổn định nhất trên OOF (`relevance` và `coverage` đều tăng). CSV đã kiểm định: `submissions/candidates/specter2_hybrid_h1_ww_top358.csv` (chưa ghi nhận Public).
+- **Quyết định:** H1 là tín hiệu mới tăng mạnh và ổn định nhất trên OOF (`relevance` và `coverage` đều tăng). CSV đã kiểm định: `submissions/candidates/specter2_hybrid_h1_ww_top358.csv` (Đã nộp đạt **Public 0.66242** ).
 - **Hướng mở rộng chưa chạy cho nhóm:** (1) **H2 — Frozen LLM** (`Qwen3-Embedding-4B` + RidgeCV và zero-shot genre logits 7B–8B cho 8 câu hỏi phân loại bài *tool/theory/benchmark/ML/quantum/SMT* theo A4); (2) **H3 — Bibliographic Coupling** dùng `referenced_works` từ OpenAlex cho 68.1% bài có DOI thật.
 
 ### Artifact và cách cập nhật nhật ký
