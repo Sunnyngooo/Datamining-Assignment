@@ -522,6 +522,39 @@ Train bằng `train_class_distribution.py --abstract-sentences`, chấm và tạ
 
 Kết quả nộp theo ảnh Kaggle của nhóm là **Public 0.66851**, thấp hơn bản xếp lại nhãn 4–5 **0.00028**. Bản xếp lại nhãn 4–5 vẫn dẫn đầu Public với **0.66879**. Điểm Private của bản thử chưa có.
 
+### 04/12/2026 — SPECTER2 Hybrid, SciNCL, DeBERTa-v3-base và ghép worthwhile
+
+Thử nghiệm trên cùng 5 fold BGE, 3 seed `(42, 123, 456)`, cố định 3 epoch bằng [`scripts/train_aligned_oof_specter_hybrid.py`](scripts/train_aligned_oof_specter_hybrid.py). Thay loss sang `MSE + 0.2·BCE + 0.1·RankNet` (batch 16), ghép `[CLS] + MeanPool` (1.536 chiều), Multi-Sample Dropout 5 nhánh (`0.1`–`0.5`) và thêm `DOI prefix` vào chuỗi đầu vào.
+
+| Phương án (top 358, cùng tỷ lệ venue, seed 42 / 137) | OOF `venue_matched` | OOF `unstratified` | Thắng fold giữ riêng | Ghi chú |
+|---|---:|---:|---:|---|
+| Mốc title gốc (`0.66859`) | 0.62612 / — | 0.63259 / — | — | Mốc đối chiếu |
+| SPECTER2 Hybrid `raw_gain` (`title`) | 0.62729 / 0.62828 | 0.63410 / 0.63402 | — | Thắng baseline 15/15 chỉ số |
+| **SPECTER2 Hybrid + `worthwhile 85/15`** (`title`) | **0.62810 / 0.62893** | **0.63476 / 0.63481** | **4/5** | Chọn `85% rank(gain) + 15% rank(P(Label>1))`, xếp bằng `raw_gain`. Đã nộp **Public 0.66476** |
+| `malteos/scincl` Hybrid (`title`) | 0.62155 / — | 0.62806 / — | — | Blend 5–50% không thắng rõ |
+| `microsoft/deberta-v3-base` Hybrid (LLRD 0.9, FP32) | 0.58566 / — | 0.59250 / — | — | Độc lập yếu; ghép 5% vào bước chọn đạt 0.62887 / 0.62960 (thắng 2/5 fold) |
+
+Chấm bằng [`scripts/evaluate_hybrid_aux.py`](scripts/evaluate_hybrid_aux.py) và [`scripts/evaluate_blend.py`](scripts/evaluate_blend.py). Nhánh `abstract_multiseed` tiếp tục thấp hơn `title_multiseed` trên cả SPECTER2 (`0.62252`) lẫn SciNCL (`0.61397`). Lưu ý `DOI prefix` `10.24963` giảm tỷ lệ từ 18.5% (train test-venues) xuống 9.9% (test).
+
+### 05/12/2026 — Audit A1–A5 và hiệu chỉnh cấu trúc kỷ yếu (H1)
+
+Chạy kiểm tra chẩn đoán [`scripts/audit_a1_a5.py`](scripts/audit_a1_a5.py) trên OOF `SPECTER2 Hybrid` (`aligned_specter_hybrid_oof_results.zip`) để tìm nút thắt ngoài văn bản tiêu đề:
+
+- **A1 (Bài sót trong `CAV ∪ LICS`):** 64.7% bài dương bị sót ngoài top 60% là `Label 2` (29.8% `Label 3`, 5.5% `Label 4`, 0% `Label 5`). Pairwise AUC: `1 vs 4–5 = 0.9342`, `1 vs 3 = 0.7868`, `1 vs 2 = 0.6909`, `1 vs >1 = 0.7860` (ranh giới 1–2 vẫn còn tín hiệu).
+- **A3 (Cấu trúc kỷ yếu — tín hiệu mới):** Phần dư (`Label - SPECTER2`) trong `CAV ∪ LICS` có **`vol_icc = 0.0564`** theo mã quyển DOI (vượt ngưỡng `0.02`) và tự tương quan **`id` liền kề lag-1 `r = +0.0773` (`p = 0.008`)**.
+- **A4 (Từ khóa `CAV ∪ LICS`):** 7 cụm có `|z| > 3.0` (`p = 0.0`): nhóm dương mạnh gồm *probabilistic (+4.28), learning (+3.48), neural (+3.31), networks (+3.20), logic (+3.04)*; nhóm âm gồm *computer (-3.36), quantum (-3.04), homotopy (-2.13), smt (-2.11)*.
+- **A5 (Độ phủ ngoài):** 69.3% bài test có tác giả từng xuất hiện trong train; 68.1% bài `CAV ∪ LICS` trong test có DOI `10.xxxx` hợp lệ (đủ điều kiện khai thác OpenAlex).
+
+Từ kết quả A3, [`scripts/probe_h1_proceedings.py`](scripts/probe_h1_proceedings.py) cộng thêm điều chỉnh phần dư kỷ yếu (`0.5 × vol_shrunk_res + 0.5 × id_nbr_w3_res` trong cửa sổ `id ±3`, fit hoàn toàn trên `outer-train` sau khi loại validation, trùng title và trùng DOI):
+
+| Phương án (`h1_direct_on_ww`, top 358) | OOF `venue_matched` (seed 42 / 137) | Tỷ lệ thắng (`win%`) | OOF `unstratified` | Thắng fold giữ riêng |
+|---|---:|---:|---:|---:|
+| H1 trên nền `SPECTER2` gốc (`0.66859`) | **0.62869** / — (`+0.00239`) | 77.8% | 0.63575 (83.0%) | 3/5 (`h1_direct_on_base` **4/5**, 0.63587) |
+| **H1 trên nền `SPECTER2 Hybrid`** | **0.63129 / 0.63199** (`+0.00319 / +0.00306`) | **83.2% / 82.0%** | **0.63723 / 0.63757** | 3/5 (`h1_direct_on_base` **4/5**, 0.63670) |
+
+- **Quyết định:** H1 là tín hiệu mới tăng mạnh và ổn định nhất trên OOF (`relevance` và `coverage` đều tăng). CSV đã kiểm định: `submissions/candidates/specter2_hybrid_h1_ww_top358.csv` (chưa ghi nhận Public).
+- **Hướng mở rộng chưa chạy cho nhóm:** (1) **H2 — Frozen LLM** (`Qwen3-Embedding-4B` + RidgeCV và zero-shot genre logits 7B–8B cho 8 câu hỏi phân loại bài *tool/theory/benchmark/ML/quantum/SMT* theo A4); (2) **H3 — Bibliographic Coupling** dùng `referenced_works` từ OpenAlex cho 68.1% bài có DOI thật.
+
 ### Artifact và cách cập nhật nhật ký
 
 - `aligned_specter_oof_results.zip` là kết quả GPU T4 của 30 lượt train, gồm 15 lượt title và 15 lượt có abstract. Có dự đoán trên 2.494 bài OOF, 596 bài test và test score riêng cho từng fold. Để tái tạo CSV 0.66859, lấy trung bình `raw_gain` theo ID từ `test_fold_raw_title_multiseed.csv`, xếp giảm dần theo gain, xử lý hòa bằng ID dạng chuỗi, gán priority từ 358 xuống 1 cho 358 bài đầu và 0 cho các bài còn lại. Đọc điểm từng fold để tránh sai thứ tự do làm tròn trong CSV trung bình.
