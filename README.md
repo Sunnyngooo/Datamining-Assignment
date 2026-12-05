@@ -695,8 +695,34 @@ Từ kết quả A3, [`scripts/probe_h1_proceedings.py`](scripts/probe_h1_procee
 | H1 trên nền `SPECTER2` gốc (`0.66859`) | **0.62869** / — (`+0.00239`) | 77.8% | 0.63575 (83.0%) | 3/5 (`h1_direct_on_base` **4/5**, 0.63587) |
 | **H1 trên nền `SPECTER2 Hybrid`** | **0.63129 / 0.63199** (`+0.00319 / +0.00306`) | **83.2% / 82.0%** | **0.63723 / 0.63757** | 3/5 (`h1_direct_on_base` **4/5**, 0.63670) |
 
-- **Quyết định:** H1 là tín hiệu mới tăng mạnh và ổn định nhất trên OOF (`relevance` và `coverage` đều tăng). CSV đã kiểm định: `submissions/candidates/specter2_hybrid_h1_ww_top358.csv` (Đã nộp đạt **Public 0.66242** ).
-- **Hướng mở rộng chưa chạy cho nhóm:** (1) **H2 — Frozen LLM** (`Qwen3-Embedding-4B` + RidgeCV và zero-shot genre logits 7B–8B cho 8 câu hỏi phân loại bài *tool/theory/benchmark/ML/quantum/SMT* theo A4); (2) **H3 — Bibliographic Coupling** dùng `referenced_works` từ OpenAlex cho 68.1% bài có DOI thật.
+- **Quyết định H1:** OOF tăng mạnh nhưng Public giảm xuống **0.66242** (`-0.00637` so với `0.66879`) do phụ thuộc cấu trúc đánh số `id` và `DOI volume` đặc thù của tập train → **dừng hướng H1**.
+
+### 05/12/2026 — Thực nghiệm H2 (Frozen LLM), H3 (OpenAlex Coupling) và Audit chống Overfit
+
+Kiểm chứng hai hướng mở rộng sạch metadata ngoài `id`/`DOI prefix` trên cùng 5 fold aligned, mặc định ghép trên nền `SPECTER2 title_multiseed` sạch (`Public 0.66859`: OOF `venue_matched` `0.62612 / 0.62702`, `unstratified` `0.63259 / 0.63306`, `outer_fold` `0.63100`):
+
+- **H3 — OpenAlex Bibliographic Coupling** ([`scripts/run_h3_openalex_coupling.py`](scripts/run_h3_openalex_coupling.py), [`summary.csv`](results/experiments/h3_openalex/summary.csv)):
+  - Lấy `1.813` bản ghi DOI từ OpenAlex (`11.032` token `ref`/`rel`/`topic`), độ phủ `>= 8` refs trong `CAV ∪ LICS` đạt **64.9%** (`Train = 57.3%`, `Test = 59.6%`).
+  - Dùng `TruncatedSVD(128)` + cosine kernel trên phần dư từng venue trong outer-train. **Partial Spearman** với phần dư SPECTER2 trong `CAV ∪ LICS` (`n = 817`) chỉ đạt **`-0.0056`**.
+  - `h3_rank_blend_95_5` chỉ nhỉnh ở `venue_matched` (`0.62639 / 0.62734`, `+0.00028 / +0.00032`), nhưng giảm trên `unstratified` (`0.63251 / 0.63301`, `-0.00009 / -0.00005`) và thua **`4/5` outer folds** (`1/5` wins, `0.63063`, `-0.00038`); các trọng số `>= 10%` đều giảm. **Quyết định:** Dừng H3, không xuất CSV.
+
+- **H2 — Frozen LLM (`Qwen3-Embedding-4B` + 8 genre logits `Qwen2.5-7B-Instruct`)** ([`notebooks/extract_h2_qwen_embedding_kaggle.ipynb`](notebooks/extract_h2_qwen_embedding_kaggle.ipynb), [`scripts/evaluate_h2_frozen_llm.py`](scripts/evaluate_h2_frozen_llm.py), [`seed 42`](results/experiments/h2_frozen_llm_eval_seed42/summary.csv), [`seed 137`](results/experiments/h2_frozen_llm_eval/summary.csv)):
+  - Trích xuất embedding đóng băng trên chuỗi `Title | Venue | Year | Authors`, sau đó fit `PCA(256) + RidgeCV / LogisticRegression` trong từng outer-fold. Các nhánh dùng 8 genre logits (`h2_genre_stack`: `-0.00238 / -0.00211`; `blend_sp85_h2emb10_genre5`: `+0.00122 / +0.00126`, `2/5` folds) đều kém hơn chỉ dùng embedding.
+
+| Phương án H2 (top 358, `pca256`, seed 42 / 137) | `venue_matched` (win%) | `unstratified` (win%) | `outer_fold` (wins) | Ghi chú |
+|---|---:|---:|---:|---|
+| `blend_sp80_h2emb20` (80% SP + 20% H2) | `0.62765 / 0.62868` (67.2% / 69.2%) | `0.63427 / 0.63471` | `0.63274` (**4/5**) | Tăng chủ yếu `relevance` |
+| `blend_sp85_h2emb15` (85% SP + 15% H2) | `0.62792 / 0.62884` (71.8% / 74.2%) | `0.63407 / 0.63453` | `0.63247` (3/5) | Tăng cả `relevance` & `coverage` |
+| `sel_sp80_h2worth10_spworth10_ord_sp` | `0.62816 / 0.62908` (76.4% / 76.6%) | `0.63449 / 0.63497` | `0.63307` (3/5) | Đẩy `coverage` bằng `P(Label > 1)` |
+
+- **Audit chống Overfit H2 ([`scripts/audit_h2_generalization.py`](scripts/audit_h2_generalization.py), [`report.json`](results/experiments/h2_generalization_audit/report.json), [`pca_sweep.csv`](results/experiments/h2_generalization_audit/pca_sweep.csv)) — Cảnh báo nhóm KHÔNG đi theo hướng này:**
+  1. **Adversarial Validation (`Train` test-venues vs `Test.csv`):** **`adv_auc_pca64 = 0.6654`**, **`adv_auc_pca256 = 0.7607`** (vượt ngưỡng `<= 0.65`). Do prompt chứa `Venue | Year | Authors`, các chiều PCA cao phân biệt rất mạnh Train và Test thay vì chỉ mang ngữ nghĩa khoa học chung.
+  2. **Khử `(Venue × Year)` & Forward Holdout (`<= 2019` fit → `> 2019` test):**
+     - Trong từng nhóm `(venue, year)` cố định (`n = 1.261`, `27.927` cặp `CAV ∪ LICS`): `Spearman(H2, sp_residual)` bị âm (**`-0.0218`** ở `pca128`, **`-0.0416`** ở `pca256`); pairwise accuracy ở `pca256` giảm từ `0.77939` xuống **`0.77771` (`-0.00168`)**.
+     - Khi dự đoán sang năm mới (`> 2019`, `n = 743`): `Spearman(H2, sp_residual) = -0.0475`, **`blend_80_20` giảm `-0.00432`** (`0.56257` vs `0.56689`), `ord_only_80_20` cũng giảm nhẹ (`0.56654`).
+  3. **Hạ dung lượng PCA (`256 → 64`):** Giảm xuống `pca64` làm `blend_85_15` mất một nửa mức tăng (`+0.00087 / +0.00095`), `outer_fold` chỉ còn `2/5–3/5`. Ngay cả chế độ giữ nguyên 358 bài (`ord_only_85_15`) vẫn âm nhẹ trên forward holdout.
+  4. **Diff `Test.csv` vs `0.66879`:** `80/20` đổi 9/358 bài, đẩy nhầm một số bài research CAV (*PrIC3*, *An SMT Solver...*, *Synthesizing Reactive Systems...*) để lấy bài trùng từ khóa train (*Learning*) và cụm `cav 2019`.
+  - **Kết luận:** Tương tự `H1 (0.66242)`, `grade_prior (0.66640)` và `Hybrid ww (0.66476)`, mức tăng OOF của H2 đến từ việc 5-fold chia lẫn bài cùng năm/tác giả với train chứ không tổng quát hóa trong `(venue, year)` hay sang năm mới. **Không nộp H2 để bảo vệ Private LB; giữ nguyên [`aligned_specter_upper_tail_rerank_top358_trial.csv`](submissions/candidates/aligned_specter_upper_tail_rerank_top358_trial.csv) (`Public 0.66879`).**
 
 ### Artifact và cách cập nhật nhật ký
 

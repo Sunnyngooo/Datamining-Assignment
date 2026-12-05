@@ -21,5 +21,4 @@ submissions/candidates/*
 !results/tables/specter2_cv_threshold_sweep.csv
 
 
-/*_oof_results.zip
-/priority_ensemble_results.zip
+*.zip
