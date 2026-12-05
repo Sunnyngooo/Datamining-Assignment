@@ -1,0 +1,21 @@
+{
+  "matched_train": 1509,
+  "n_train": 2494,
+  "matched_test": 355,
+  "n_test": 596,
+  "with_references_train": 1498,
+  "with_references_test": 355,
+  "by_route": {
+    "doi": 1795,
+    "none": 1226,
+    "openalex_id": 69
+  },
+  "test_matched_by_venue": {
+    "cav": "118/221",
+    "kr": "70/151",
+    "lics": "158/187",
+    "lpnmr": "9/37"
+  },
+  "features_sha256": "f9c346adf6a721a2e4c5a4e83e75e574dc911ee03e2769a6867448ca9f2330f9",
+  "min_title_sim": 0.9
+}

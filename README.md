@@ -98,6 +98,7 @@ Các điểm Public dưới đây đến từ ảnh hoặc ghi nhận của nhó
 | `submission_abstract_multiseed_v3.csv` | 0.65662 | SPECTER2 có abstract, lần chạy trước khi đồng bộ fold. |
 | `blend_s2_knn_a0.9_k360.csv` | 0.65660 | SPECTER2 + kNN, chọn 360 bài. |
 | `blend_s2_tfidf_a0.9_k380.csv` | 0.65636 | SPECTER2 + TF-IDF, chọn 380 bài. |
+| [`fusion_fusion_v1_tuned_fusion_ww8515_top358.csv`](submissions/candidates/fusion_fusion_v1_tuned_fusion_ww8515_top358.csv) | 0.65476 | Scientific Fusion Ridge độc lập: embedding cố định + TF-IDF + metadata, không fine-tune. OOF venue-matched 0.61989. |
 | [`specter2_priority.csv`](submissions/final/specter2_priority.csv) | 0.65576 | Artifact lịch sử, threshold 0.25, chọn 333 bài. Có [manifest](submissions/final/manifest.json) và [registry](submissions/registry.csv). |
 | `specter2_seeds_lam0.25_k380.csv` | 0.65502 | Bản đa seed trước lần chạy đồng bộ, chọn 380 bài. |
 | [`specter2_v2_expected_hm.csv`](submissions/submitted/specter2_v2_expected_hm.csv) | 0.64859 | Chọn 417 bài theo CSV tải từ Kaggle. |
@@ -698,6 +699,38 @@ Từ kết quả A3, [`scripts/probe_h1_proceedings.py`](scripts/probe_h1_procee
 - **Quyết định:** H1 là tín hiệu mới tăng mạnh và ổn định nhất trên OOF (`relevance` và `coverage` đều tăng). CSV đã kiểm định: `submissions/candidates/specter2_hybrid_h1_ww_top358.csv` (Đã nộp đạt **Public 0.66242** ).
 - **Hướng mở rộng chưa chạy cho nhóm:** (1) **H2 — Frozen LLM** (`Qwen3-Embedding-4B` + RidgeCV và zero-shot genre logits 7B–8B cho 8 câu hỏi phân loại bài *tool/theory/benchmark/ML/quantum/SMT* theo A4); (2) **H3 — Bibliographic Coupling** dùng `referenced_works` từ OpenAlex cho 68.1% bài có DOI thật.
 
+### 05/12/2026 — Scientific Fusion Ridge (embedding cố định + TF-IDF + metadata)
+
+Nhánh "Frozen embedding + metadata (Ridge)" và "TF-IDF Ridge ± venue weights" của kiến trúc cuối. Không fine-tune: trích embedding một lần bằng [`scripts/extract_embeddings.py`](scripts/extract_embeddings.py) (GTX 1650 Ti 4 GB, ~50 phút cả 4 model), sau đó Ridge trên CPU bằng [`scripts/train_fusion_ridge.py`](scripts/train_fusion_ridge.py).
+
+- **Khối feature:** TF-IDF word/char của title, TF-IDF abstract, tác giả (bag of names), metadata one-hot (venue, năm, venue × năm, DOI prefix, mã quyển kỷ yếu từ DOI, số tác giả, có abstract). Embedding `title` và `title + abstract` của SPECTER2 base (CLS), BGE-large-en-v1.5, Qwen3-Embedding-0.6B, MiniLM-L6. Abstract chỉ dùng khi `matched`, ≥ 100 ký tự, title similarity ≥ 0.95 (2.047/3.090 bài).
+- **Model (Regression + Classification):** Ridge dự đoán gain `(Label − 1)/4` và Ridge phân loại bình phương tối thiểu cho `Label > 1`. Cài bằng kernel ridge với Gram matrix từng khối. Mô hình này tương đương Ridge trên các khối ghép `[√w_b · X_b]` (có unit test). Sample weight = tỷ lệ venue test / train, ICLP 0.35.
+- **Chống rò rỉ:** dùng 5 fold tham chiếu `bge_oof_folds.csv` của nhóm, bỏ bài train trùng DOI với fold giữ riêng. Alpha và trọng số khối chọn bằng inner CV trên 4 fold còn lại, theo MSE có trọng số venue. Test score = trung bình 5 model fold.
+- **Chấm:** cùng giao thức `evaluate_hybrid_aux.py`: 500 lượt × seed 42/137, chọn 358/596, chấm từng nửa 298 bài.
+
+| Phương án (top 358) | OOF venue_matched (TB 2 seed) | OOF unstratified | Fold giữ riêng (test venues) |
+|---|---:|---:|---:|
+| Chỉ TF-IDF + tác giả + metadata | 0.5936* | 0.5983* | 0.5983 |
+| + 8 embedding, trọng số khối đều | 0.61307 | 0.62025 | 0.61768 |
+| + 8 embedding, trọng số khối chọn bằng inner CV | 0.61791 | 0.62551 | 0.62477 |
+| **Như trên, chọn 85% rank gain + 15% rank P(Label>1)** | **0.61989** | **0.62739** | **0.62523** (thắng 2/5 fold so với gain) |
+| *Mốc nhóm: SPECTER2 title đa seed (seed 42)* | *0.62612* | *0.63259* | — |
+
+\* 50 lượt, 1 seed. Inner CV chọn nhất quán ở cả 5 fold: TF-IDF abstract và embedding `title+abstract` của Qwen/BGE gần như bị tắt. Title của SPECTER2/Qwen/BGE và TF-IDF title được tăng trọng số, authors/meta giảm còn 0.5. Bỏ cân venue giảm khoảng 0.001. Chọn alpha theo điểm thi thay vì MSE giảm khoảng 0.003.
+
+Nhánh độc lập thấp hơn SPECTER2 fine-tune khoảng 0.006–0.008 nhưng khác loại: trên test, shortlist chỉ trùng **316/358** bài với bản 0.66879 (Spearman 0.86 trong shortlist). Đây là ứng viên để ghép ensemble khi có file OOF của SPECTER2 (`--reference-oof/--reference-test`). [CSV độc lập](submissions/candidates/fusion_fusion_v1_tuned_fusion_ww8515_top358.csv) đã kiểm tra hợp lệ, SHA-256 `cd3819620388553ef3cf972caedb65bf6e5e4e1c1402c3208d70bed5ea562db0`. Đã nộp 05/12/2026 (TIẾN MAI CHUNG): **Public 0.65476**, thấp hơn bản 0.66879 **0.01403**. Mức chênh này lớn hơn chênh OOF (khoảng 0.006–0.008) nhưng vẫn trong độ nhiễu ghép cặp của hai bài khác loại trên 298 bài (SD khoảng 0.012), nên chỉ coi là một quan sát.
+
+**Thêm OpenAlex (references, topics).** [`scripts/fetch_openalex.py`](scripts/fetch_openalex.py) tra OpenAlex theo DOI, rồi theo OpenAlex ID đã có trong file abstract. Chỉ nhận bản ghi có title similarity ≥ 0.90. Kết quả: 1.509/2.494 bài train và 355/596 bài test (LICS 158/187, CAV 118/221, KR 70/151, LPNMR 9/37), tất cả đều có `referenced_works`. Đã thêm hai khối vào Fusion: `oa_refs` (bag các bài được trích dẫn, Gram matrix = cosine bibliographic coupling) và `oa_topics` (topics, subfields, concepts, keywords có trọng số, kèm cờ có/không có OpenAlex).
+
+| Phương án | OOF venue_matched | Δ so với Fusion không OpenAlex | Fold giữ riêng |
+|---|---:|---:|---:|
+| Chỉ metadata | 0.50597* | — | 0.5206 |
+| Metadata + OpenAlex refs / topics / cả hai | 0.52720* / 0.53388* / 0.53248* | — | 0.5358 / 0.5443 / 0.5429 |
+| Fusion tuned (mốc) | 0.61791 | 0 | 0.62477 |
+| Fusion tuned + OpenAlex | 0.61720 | −0.00071 | 0.62216 (thắng 1/5) |
+
+\* 100 lượt, 1 seed. OpenAlex mang tín hiệu khi đứng riêng (+0.02–0.03 so với metadata) nhưng **trùng với tín hiệu ngữ nghĩa từ title**. Inner CV gần như tắt `oa_refs` (trọng số 0–0.5) và giữ `oa_topics` ở 0.5–1. Trên fold giữ riêng, điểm giảm và chỉ thắng 1/5 fold. Không đạt tiêu chí đặt trước nên dừng hướng này, không xuất CSV. Kết quả này khớp với lượt OpenAlex trước của nhóm (số trang, trích dẫn: giảm OOF).
+
 ### Artifact và cách cập nhật nhật ký
 
 - `aligned_specter_oof_results.zip` là kết quả GPU T4 của 30 lượt train, gồm 15 lượt title và 15 lượt có abstract. Có dự đoán trên 2.494 bài OOF, 596 bài test và test score riêng cho từng fold. Để tái tạo CSV 0.66859, lấy trung bình `raw_gain` theo ID từ `test_fold_raw_title_multiseed.csv`, xếp giảm dần theo gain, xử lý hòa bằng ID dạng chuỗi, gán priority từ 358 xuống 1 cho 358 bài đầu và 0 cho các bài còn lại. Đọc điểm từng fold để tránh sai thứ tự do làm tròn trong CSV trung bình.
@@ -715,6 +748,21 @@ Chạy tại thư mục gốc repo. Các kiểm tra CSV và đánh giá OOF khô
 .\.venv\Scripts\python.exe scripts/evaluate.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
+
+Nhánh Scientific Fusion Ridge (Python 3.13, `torch 2.14.1+cu126`, `transformers 4.57.6`, `sentence-transformers 5.7.0`, `scikit-learn 1.6.1`):
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cu126
+.\.venv\Scripts\python.exe -m pip install "transformers>=4.51,<5" "sentence-transformers>=3.4"
+# 1) Embedding (GPU ~50 phút trên 4 GB; CPU được nhưng chậm). Lưu vào results/features/embeddings/
+.\.venv\Scripts\python.exe scripts\extract_embeddings.py --models minilm specter2 bge_large qwen3_06b --batch-size 8
+# 2) Ridge OOF + test + đánh giá + CSV (CPU ~9 phút với --tune-blocks)
+.\.venv\Scripts\python.exe scripts\train_fusion_ridge.py --run-name fusion_v1_tuned --tune-blocks --write-submission --submit-method fusion_ww8515
+# 3) Ghép với OOF SPECTER2 (CSV có cột id + điểm, ví dụ raw_gain)
+.\.venv\Scripts\python.exe scripts\train_fusion_ridge.py --run-name blend_v1 --tune-blocks --reference-oof <oof.csv> --reference-test <test.csv> --reference-col raw_gain --write-submission
+```
+
+Kết quả nằm ở `results/experiments/fusion_ridge/<run-name>/`: `oof.csv`, `test.csv`, `test_fold.csv`, `summary.csv`, `manifest.json` (alpha, trọng số khối từng fold, hash dữ liệu/fold/abstract, phiên bản). Không cần mạng ngoài Hugging Face; abstract và fold đọc trực tiếp từ `results/experiments/aligned_specter_gpu_input.zip`.
 
 `evaluate.py` đọc OOF đã lưu và threshold của lần chạy tốt nhất, không train hoặc tìm threshold mới. Kết quả nằm trong [`reports/evaluation/`](reports/evaluation/): điểm từng fold, trung bình/độ lệch chuẩn, phân tích venue, nhãn và ví dụ lỗi.
 

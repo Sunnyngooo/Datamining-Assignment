@@ -1,0 +1,263 @@
+{
+  "run_name": "fusion_v2_openalex",
+  "args": {
+    "run_name": "fusion_v2_openalex",
+    "blocks": [
+      "tfidf_title_word",
+      "tfidf_title_char",
+      "tfidf_abstract",
+      "authors",
+      "meta",
+      "oa_refs",
+      "oa_topics"
+    ],
+    "openalex_csv": "C:\\Users\\TIEN MAI\\Documents\\Data Mining\\Project\\Datamining-Assignment\\results\\features\\openalex\\openalex_features.csv",
+    "embeddings": [
+      "all"
+    ],
+    "emb_dir": "C:\\Users\\TIEN MAI\\Documents\\Data Mining\\Project\\Datamining-Assignment\\results\\features\\embeddings",
+    "alphas": [
+      0.3,
+      1,
+      3,
+      10,
+      30,
+      100
+    ],
+    "select_metric": "mse",
+    "tune_blocks": true,
+    "venue_weighting": "test",
+    "absent_venue_weight": 0.35,
+    "abstract_min_similarity": 0.95,
+    "draws": 500,
+    "eval_seeds": [
+      42,
+      137
+    ],
+    "reference_oof": "results\\experiments\\fusion_ridge\\fusion_v1_tuned\\oof.csv",
+    "reference_test": "results\\experiments\\fusion_ridge\\fusion_v1_tuned\\test.csv",
+    "reference_col": "gain_pred",
+    "reference_test_col": null,
+    "blend_weights": [
+      0.5
+    ],
+    "write_submission": false,
+    "submit_method": null,
+    "out_dir": "C:\\Users\\TIEN MAI\\Documents\\Data Mining\\Project\\Datamining-Assignment\\results\\experiments\\fusion_ridge"
+  },
+  "blocks": [
+    "tfidf_title_word",
+    "tfidf_title_char",
+    "tfidf_abstract",
+    "authors",
+    "meta",
+    "oa_refs",
+    "oa_topics",
+    "emb:bge_large__title",
+    "emb:bge_large__title_abstract",
+    "emb:minilm__title",
+    "emb:minilm__title_abstract",
+    "emb:qwen3_06b__title",
+    "emb:qwen3_06b__title_abstract",
+    "emb:specter2__title",
+    "emb:specter2__title_abstract"
+  ],
+  "openalex_sha256": "f9c346adf6a721a2e4c5a4e83e75e574dc911ee03e2769a6867448ca9f2330f9",
+  "folds_sha256": "44dca73361041c9ff9ca1006f5267e791e3a4ad1d226059a2a11daeb9dac8649",
+  "abstracts": {
+    "abstract_sha256": "979fad18d53bbb7830180839bfad02de2545bd777845557e36a21891785ea2f7",
+    "min_chars": 100,
+    "min_title_similarity": 0.95,
+    "eligible_total": 2047,
+    "eligible_in_ids": 2047
+  },
+  "data_sha256": {
+    "train": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a",
+    "test": "b66286873d06d4f92a65d6a64b009a62da7c8748df05db502d238b0cbac9f9ba"
+  },
+  "venue_weights": {
+    "iclp": 0.3289,
+    "kr": 0.8984,
+    "lpnmr": 1.2545,
+    "cav": 1.3229,
+    "lics": 1.2176
+  },
+  "folds": [
+    {
+      "fold": 1,
+      "n_fit": 1997,
+      "n_held": 497,
+      "alpha_gain": 10,
+      "alpha_worthwhile": 30,
+      "rmse_gain": 0.26187386652002115,
+      "inner_metric_by_alpha": {
+        "0.3": -0.075234,
+        "1": -0.069963,
+        "3": -0.065065,
+        "10": -0.062564,
+        "30": -0.064648,
+        "100": -0.072227
+      },
+      "block_weights": {
+        "tfidf_title_word": 2.0,
+        "tfidf_title_char": 2.0,
+        "tfidf_abstract": 0.0,
+        "authors": 0.0,
+        "meta": 1.0,
+        "oa_refs": 0.5,
+        "oa_topics": 1.0,
+        "emb:bge_large__title": 2.0,
+        "emb:bge_large__title_abstract": 0.0,
+        "emb:minilm__title": 1.0,
+        "emb:minilm__title_abstract": 0.5,
+        "emb:qwen3_06b__title": 4.0,
+        "emb:qwen3_06b__title_abstract": 0.0,
+        "emb:specter2__title": 4.0,
+        "emb:specter2__title_abstract": 2.0
+      }
+    },
+    {
+      "fold": 2,
+      "n_fit": 1996,
+      "n_held": 498,
+      "alpha_gain": 10,
+      "alpha_worthwhile": 30,
+      "rmse_gain": 0.2670296083034663,
+      "inner_metric_by_alpha": {
+        "0.3": -0.075092,
+        "1": -0.070614,
+        "3": -0.065866,
+        "10": -0.062881,
+        "30": -0.064538,
+        "100": -0.071911
+      },
+      "block_weights": {
+        "tfidf_title_word": 2.0,
+        "tfidf_title_char": 2.0,
+        "tfidf_abstract": 0.0,
+        "authors": 0.5,
+        "meta": 1.0,
+        "oa_refs": 0.0,
+        "oa_topics": 0.5,
+        "emb:bge_large__title": 4.0,
+        "emb:bge_large__title_abstract": 0.0,
+        "emb:minilm__title": 0.0,
+        "emb:minilm__title_abstract": 0.5,
+        "emb:qwen3_06b__title": 4.0,
+        "emb:qwen3_06b__title_abstract": 0.0,
+        "emb:specter2__title": 4.0,
+        "emb:specter2__title_abstract": 2.0
+      }
+    },
+    {
+      "fold": 3,
+      "n_fit": 1995,
+      "n_held": 498,
+      "alpha_gain": 10,
+      "alpha_worthwhile": 30,
+      "rmse_gain": 0.2571958485326334,
+      "inner_metric_by_alpha": {
+        "0.3": -0.073488,
+        "1": -0.069228,
+        "3": -0.064877,
+        "10": -0.062374,
+        "30": -0.064152,
+        "100": -0.071241
+      },
+      "block_weights": {
+        "tfidf_title_word": 2.0,
+        "tfidf_title_char": 2.0,
+        "tfidf_abstract": 0.0,
+        "authors": 1.0,
+        "meta": 0.0,
+        "oa_refs": 0.0,
+        "oa_topics": 1.0,
+        "emb:bge_large__title": 2.0,
+        "emb:bge_large__title_abstract": 0.5,
+        "emb:minilm__title": 1.0,
+        "emb:minilm__title_abstract": 0.5,
+        "emb:qwen3_06b__title": 4.0,
+        "emb:qwen3_06b__title_abstract": 0.5,
+        "emb:specter2__title": 4.0,
+        "emb:specter2__title_abstract": 4.0
+      }
+    },
+    {
+      "fold": 4,
+      "n_fit": 1990,
+      "n_held": 504,
+      "alpha_gain": 10,
+      "alpha_worthwhile": 30,
+      "rmse_gain": 0.26453294933175353,
+      "inner_metric_by_alpha": {
+        "0.3": -0.07253,
+        "1": -0.069324,
+        "3": -0.0654,
+        "10": -0.062166,
+        "30": -0.062935,
+        "100": -0.069529
+      },
+      "block_weights": {
+        "tfidf_title_word": 4.0,
+        "tfidf_title_char": 4.0,
+        "tfidf_abstract": 0.0,
+        "authors": 1.0,
+        "meta": 1.0,
+        "oa_refs": 0.5,
+        "oa_topics": 1.0,
+        "emb:bge_large__title": 4.0,
+        "emb:bge_large__title_abstract": 0.5,
+        "emb:minilm__title": 1.0,
+        "emb:minilm__title_abstract": 0.0,
+        "emb:qwen3_06b__title": 4.0,
+        "emb:qwen3_06b__title_abstract": 0.0,
+        "emb:specter2__title": 4.0,
+        "emb:specter2__title_abstract": 4.0
+      }
+    },
+    {
+      "fold": 5,
+      "n_fit": 1996,
+      "n_held": 497,
+      "alpha_gain": 10,
+      "alpha_worthwhile": 30,
+      "rmse_gain": 0.25554920904509165,
+      "inner_metric_by_alpha": {
+        "0.3": -0.077764,
+        "1": -0.071606,
+        "3": -0.065959,
+        "10": -0.063198,
+        "30": -0.065665,
+        "100": -0.073874
+      },
+      "block_weights": {
+        "tfidf_title_word": 2.0,
+        "tfidf_title_char": 2.0,
+        "tfidf_abstract": 0.0,
+        "authors": 0.5,
+        "meta": 0.5,
+        "oa_refs": 0.0,
+        "oa_topics": 0.5,
+        "emb:bge_large__title": 2.0,
+        "emb:bge_large__title_abstract": 0.0,
+        "emb:minilm__title": 1.0,
+        "emb:minilm__title_abstract": 0.0,
+        "emb:qwen3_06b__title": 4.0,
+        "emb:qwen3_06b__title_abstract": 0.0,
+        "emb:specter2__title": 4.0,
+        "emb:specter2__title_abstract": 0.0
+      }
+    }
+  ],
+  "oof_rmse_gain": 0.26128200880529384,
+  "submission": null,
+  "transductive_note": "TF-IDF vocabularies/IDF are fit on train+test text (label-free).",
+  "versions": {
+    "python": "3.13.5",
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.6.1"
+  },
+  "seconds": 631.1
+}
