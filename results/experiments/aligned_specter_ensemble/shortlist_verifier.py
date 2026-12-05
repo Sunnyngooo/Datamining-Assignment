@@ -112,17 +112,19 @@ def make_priority(ids, gate, rank):
     return result
 
 
-def compare(train, test, policies, held_blocks, *, seed=42):
+def compare(train, test, policies, held_blocks, *, seed=42, priority_builder=None):
     ids, labels = train.id.to_numpy(dtype=str), train.Label.to_numpy()
     counts = matching_venue_counts(test, len(test))
     pools = {venue: np.flatnonzero(train.venue.eq(venue).to_numpy()) for venue in counts.index}
     eligible = np.flatnonzero(train.venue.isin(counts.index).to_numpy())
     rng = np.random.default_rng(seed)
     matches = []
+    if priority_builder is None:
+        priority_builder = lambda name, paper_ids, gate, rank: make_priority(paper_ids, gate, rank)
 
     def grade(scope, draw, fold, rows, halves):
         for name, (gate, rank) in policies.items():
-            priority = make_priority(ids[rows], gate[rows], rank[rows])
+            priority = priority_builder(name, ids[rows], gate[rows], rank[rows])
             scores = [compute_competition_score(labels[rows][half], priority[half], ids[rows][half])["score"]
                       for half in halves]
             matches.append({"scope": scope, "draw": draw, "fold": fold, "method": name, "score": np.mean(scores)})

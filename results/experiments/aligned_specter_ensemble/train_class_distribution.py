@@ -124,6 +124,28 @@ def hard_pair_loss(logits, gain, flags):
     return (nn.functional.softplus(-gap / .25) * active).sum() / active.sum().clamp_min(1.)
 
 
+def listwise_loss(logits, gain):
+    distribution = logits.float().softmax(dim=1)
+    expected_gain = distribution @ torch.linspace(0, 1, 5, device=logits.device)
+    predicted = expected_gain + .35 * (1 - distribution[:, 0])
+    target = gain + .35 * gain.gt(0).float()
+    return -(target.div(.25).softmax(dim=0) * predicted.div(.25).log_softmax(dim=0)).sum()
+
+
+def venue_batches(rows, venues, batch_size, rng):
+    batches, remainder = [], []
+    for venue in np.unique(venues):
+        block = rng.permutation(rows[venues == venue])
+        end = len(block) // batch_size * batch_size
+        batches.extend(block[:end].reshape(-1, batch_size))
+        remainder.extend(block[end:])
+    tail = rng.permutation(np.asarray(remainder, dtype=int))
+    end = len(tail) // batch_size * batch_size
+    batches.extend(tail[:end].reshape(-1, batch_size))
+    shuffled = [batches[i] for i in rng.permutation(len(batches))]
+    return np.concatenate((*shuffled, tail[end:]))
+
+
 def abstract_sentence(title, abstract):
     terms = set(re.findall(r"\b[a-z]{4,}\b", title.lower()))
     sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", abstract.strip())
@@ -189,7 +211,7 @@ def fit(train, test, fold_ids, fold, seed, dataset, tokenizer, device, args, sig
         return
 
     aligned._seed_everything(seed + fold * 1000)
-    full_encoder = args.hard_pairs or args.abstract_sentences
+    full_encoder = args.hard_pairs or args.abstract_sentences or args.listwise
     use_adapter = not args.no_adapter and not args.scibert and not full_encoder
     model = GradeModel(use_adapter=use_adapter, scibert=args.scibert, full_encoder=full_encoder).to(device)
     if (args.scibert or full_encoder) and args.batch <= 4:
@@ -215,6 +237,11 @@ def fit(train, test, fold_ids, fold, seed, dataset, tokenizer, device, args, sig
             epoch_rows = rows + paper_count * use_abstract
             loader = aligned._loader(Subset(dataset, epoch_rows.tolist()), tokenizer, args.batch, True, device)
             print(f"Fold {fold} epoch {epoch}: {int(use_abstract.sum())} compact abstracts", flush=True)
+        if args.listwise and epoch != 2:
+            ordered = venue_batches(rows, train.venue.iloc[rows].to_numpy(), args.batch, rng)
+            loader = aligned._loader(Subset(dataset, ordered.tolist()), tokenizer, args.batch, False, device)
+        if args.listwise and epoch == 2:
+            loader = aligned._loader(Subset(dataset, rows.tolist()), tokenizer, args.batch, True, device)
         model.train()
         opt.zero_grad(set_to_none=True)
         total_loss = torch.zeros((), device=device)
@@ -224,6 +251,8 @@ def fit(train, test, fold_ids, fold, seed, dataset, tokenizer, device, args, sig
             with torch.autocast("cuda", dtype=torch.float16, enabled=device.type == "cuda"):
                 logits = model(**inputs)
             loss = grade_loss(logits, targets[:, 0])
+            if args.listwise:
+                loss = loss + .5 * listwise_loss(logits, targets[:, 0])
             if neighbors is not None:
                 offset = idx * (args.batch // 2)
                 batch_flags = flags[offset:offset+len(targets)//2]
@@ -283,10 +312,11 @@ def main():
     parser.add_argument("--scibert", action="store_true")
     parser.add_argument("--hard-pairs", action="store_true")
     parser.add_argument("--abstract-sentences", action="store_true")
+    parser.add_argument("--listwise", action="store_true")
     args = parser.parse_args()
     if not set(args.folds) <= {1, 2, 3, 4, 5} or len(args.folds) != len(set(args.folds)):
         parser.error("Expected unique fold indices from 1 to 5")
-    if sum((args.scibert, args.hard_pairs, args.abstract_sentences)) > 1:
+    if sum((args.scibert, args.hard_pairs, args.abstract_sentences, args.listwise)) > 1:
         parser.error("Select one alternative training mode")
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA runtime missing")
@@ -313,11 +343,11 @@ def main():
         dataset, abstract_available = with_abstract_views(papers, project, tokenizer, texts, targets, dataset)
     description = {
         "model": name, "revision": revision,
-        "adapter": None if args.no_adapter or args.scibert or args.hard_pairs or args.abstract_sentences else ADAPTER,
-        "adapter_revision": None if args.no_adapter or args.scibert or args.hard_pairs or args.abstract_sentences else ADAPTER_REVISION,
+        "adapter": None if args.no_adapter or args.scibert or args.hard_pairs or args.abstract_sentences or args.listwise else ADAPTER,
+        "adapter_revision": None if args.no_adapter or args.scibert or args.hard_pairs or args.abstract_sentences or args.listwise else ADAPTER_REVISION,
         "epochs": EPOCHS, "batch": args.batch,
-        "layers": "all" if args.scibert or args.hard_pairs or args.abstract_sentences else UPPER_LAYERS,
-        "hard_pairs": args.hard_pairs, "abstract_sentences": args.abstract_sentences,
+        "layers": "all" if args.scibert or args.hard_pairs or args.abstract_sentences or args.listwise else UPPER_LAYERS,
+        "hard_pairs": args.hard_pairs, "abstract_sentences": args.abstract_sentences, "listwise": args.listwise,
         "input": "title and venue" if args.scibert else "title, venue, year, authors",
         "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
         "train_sha256": sha256((project / "data/train.csv").read_bytes()).hexdigest(),

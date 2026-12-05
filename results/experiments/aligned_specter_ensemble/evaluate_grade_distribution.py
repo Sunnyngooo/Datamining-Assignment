@@ -72,7 +72,7 @@ def policies(title, ordinal, upper, distribution):
     }
 
 
-def venue_year_details(train, test, methods, seed):
+def venue_year_details(train, test, methods, seed, *, priority_builder=None):
     groups = train.groupby(["venue", "year"], sort=True).indices
     target = test.groupby(["venue", "year"], sort=True).size()
     if any(len(groups[key]) < n for key, n in target.items()):
@@ -81,11 +81,13 @@ def venue_year_details(train, test, methods, seed):
     y = train.Label.to_numpy(dtype=int)
     ids = train.id.to_numpy(dtype=str)
     result = []
+    if priority_builder is None:
+        priority_builder = lambda name, paper_ids, gate, rank: make_priority(paper_ids, gate, rank)
     for draw in range(500):
         rows = np.concatenate([rng.choice(groups[key], int(count), replace=False) for key, count in target.items()])
         parts = np.array_split(rng.permutation(len(rows)), 2)
         for name, (gate, rank) in methods.items():
-            priority = make_priority(ids[rows], gate[rows], rank[rows])
+            priority = priority_builder(name, ids[rows], gate[rows], rank[rows])
             scores = [compute_competition_score(y[rows][part], priority[part], ids[rows][part])["score"] for part in parts]
             result.append({"scope": "venue_year_matched", "draw": draw, "fold": 0, "method": name,
                            "score": np.mean(scores), "seed": seed})
@@ -105,6 +107,23 @@ def comparisons(details, modes=MODES):
                              "wins": int(delta.gt(0).sum()), "pairs": len(delta), "win_fraction": delta.gt(0).mean(),
                              "p05_delta": delta.quantile(.05), "p95_delta": delta.quantile(.95)})
     return pd.DataFrame(rows)
+
+
+def confirm_candidate(train, test, policies, held, candidate, references, seeds):
+    names = dict.fromkeys(("title_baseline", *references, candidate))
+    subset = {name: policies[name] for name in names}
+    paired = []
+    for seed in seeds:
+        details = compare(train, test, subset, held, seed=seed)[1]
+        details = pd.concat((details, venue_year_details(train, test, subset, seed)), ignore_index=True)
+        for scope, table in details.groupby("scope"):
+            key = "fold" if scope == "strict_fold" else "draw"
+            values = table.groupby([key, "method"]).score.mean().unstack()
+            for reference in references:
+                delta = values[candidate] - values[reference]
+                paired.append(dict(seed=seed, scope=scope, reference=reference, delta=delta.mean(),
+                                   wins=int(delta.gt(0).sum()), pairs=len(delta)))
+    return pd.DataFrame(paired)
 
 
 def qualify(pairs, modes=MODES):
@@ -137,12 +156,15 @@ def write_candidate(ids, priority, winner, candidate_tag):
     return candidate
 
 
-def assess_policies(train, test, oof, deployed, held, report_dir, candidate_tag, modes=MODES, *, export_candidate=True):
+def assess_policies(train, test, oof, deployed, held, report_dir, candidate_tag, modes=MODES, *, export_candidate=True,
+                    priority_builder=None):
     ids = test.id.to_numpy(dtype=str)
-    priority = {name: make_priority(ids, *scores) for name, scores in deployed.items()}
+    if priority_builder is None:
+        priority_builder = lambda name, paper_ids, gate, rank: make_priority(paper_ids, gate, rank)
+    priority = {name: priority_builder(name, ids, *scores) for name, scores in deployed.items()}
     require_reference_matches(priority, ids)
-    draws = [compare(train, test, oof, held, seed=seed)[1].assign(seed=seed) for seed in SEEDS]
-    draws.extend(venue_year_details(train, test, oof, seed) for seed in SEEDS)
+    draws = [compare(train, test, oof, held, seed=seed, priority_builder=priority_builder)[1].assign(seed=seed) for seed in SEEDS]
+    draws.extend(venue_year_details(train, test, oof, seed, priority_builder=priority_builder) for seed in SEEDS)
     detail = pd.concat(draws, ignore_index=True)
     pairs = comparisons(detail, modes)
     report_dir.mkdir(parents=True, exist_ok=True)
