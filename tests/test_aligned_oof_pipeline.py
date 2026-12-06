@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from scripts.train_aligned_oof_specter import _load_abstract_map, _paper_text
+from scripts.experiments.train_aligned_oof_specter import _load_abstract_map, _paper_text
 
 
 class AlignedOofPipelineTests(unittest.TestCase):

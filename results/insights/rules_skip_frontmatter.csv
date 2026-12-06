@@ -1,0 +1,11 @@
+antecedent,target,n,support,confidence,lift,frontmatter,folds_found,fit_conf,held_conf,held_lift
+proceeding,SKIP,42,0.021,1.0,2.593,True,5,1.0,1.0,2.593
+conference,SKIP,39,0.019,1.0,2.593,True,5,1.0,1.0,2.593
+july,SKIP,34,0.017,1.0,2.593,True,5,1.0,1.0,2.593
+international conference,SKIP,32,0.016,1.0,2.593,True,5,1.0,1.0,2.593
+cav,SKIP,26,0.013,1.0,2.593,True,5,1.0,1.0,2.593
+international + venue=cav,SKIP,22,0.011,1.0,2.593,True,4,1.0,1.0,2.593
+international + verification,SKIP,20,0.01,1.0,2.593,True,4,1.0,1.0,2.593
+international,SKIP,39,0.019,0.975,2.528,True,5,0.975,0.98,2.541
+computer,SKIP,28,0.014,0.966,2.503,True,5,0.966,0.971,2.519
+workshop,SKIP,19,0.009,0.95,2.463,True,4,0.954,0.917,2.377

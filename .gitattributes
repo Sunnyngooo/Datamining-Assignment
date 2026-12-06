@@ -1,4 +1,4 @@
-# Preserve exact bytes for data, submissions and source covered by the manifest.
+# Giữ nguyên từng byte cho dữ liệu, bài nộp và mã nguồn có trong manifest.
 *.csv -text
-scripts/*.py -text
+scripts/**/*.py -text
 src/**/*.py -text

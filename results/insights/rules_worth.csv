@@ -1,0 +1,46 @@
+antecedent,target,n,support,confidence,lift,frontmatter,folds_found,fit_conf,held_conf,held_lift
+probabilistic + venue=kr,WORTH,26,0.013,1.0,1.628,False,5,1.0,1.0,1.628
+answer + venue=kr,WORTH,23,0.011,1.0,1.628,False,4,1.0,1.0,1.628
+answer set,WORTH,36,0.018,0.973,1.584,False,5,0.973,0.978,1.592
+neural network,WORTH,33,0.016,0.971,1.58,False,5,0.969,0.96,1.563
+network + neural,WORTH,33,0.016,0.971,1.58,False,4,0.974,0.95,1.546
+asp,WORTH,29,0.014,0.967,1.574,False,5,0.966,0.967,1.574
+answer,WORTH,48,0.024,0.96,1.563,False,5,0.961,0.969,1.578
+set programming,WORTH,24,0.012,0.96,1.563,False,5,0.961,0.971,1.581
+neural,WORTH,37,0.018,0.949,1.544,False,5,0.949,0.958,1.56
+set,WORTH,38,0.019,0.927,1.509,False,5,0.926,0.924,1.504
+logic + venue=kr,WORTH,84,0.041,0.923,1.503,False,5,0.923,0.925,1.505
+description + logic,WORTH,28,0.014,0.903,1.47,False,4,0.908,0.919,1.497
+description logic,WORTH,27,0.013,0.9,1.465,False,5,0.902,0.936,1.523
+network + venue=cav,WORTH,35,0.017,0.897,1.461,False,4,0.895,0.881,1.434
+probabilistic,WORTH,71,0.035,0.888,1.445,False,5,0.887,0.872,1.419
+description,WORTH,30,0.015,0.882,1.436,False,5,0.883,0.886,1.442
+graph,WORTH,41,0.02,0.872,1.42,False,5,0.873,0.888,1.445
+temporal,WORTH,39,0.019,0.867,1.411,False,5,0.866,0.86,1.4
+network,WORTH,51,0.025,0.864,1.407,False,5,0.863,0.852,1.387
+information,WORTH,20,0.01,0.833,1.356,False,5,0.833,0.82,1.335
+programming,WORTH,45,0.022,0.818,1.332,False,5,0.82,0.839,1.366
+framework + venue=kr,WORTH,27,0.013,0.818,1.332,False,5,0.817,0.801,1.303
+complexity + venue=kr,WORTH,22,0.011,0.815,1.326,False,5,0.817,0.838,1.364
+counting,WORTH,25,0.012,0.806,1.313,False,5,0.804,0.73,1.189
+learning,WORTH,61,0.03,0.803,1.307,False,5,0.803,0.802,1.305
+planning,WORTH,28,0.014,0.8,1.302,False,5,0.801,0.822,1.338
+argumentation,WORTH,58,0.028,0.795,1.293,False,5,0.794,0.791,1.287
+reasoning + venue=kr,WORTH,57,0.028,0.792,1.289,False,5,0.792,0.803,1.307
+logic,WORTH,179,0.088,0.789,1.284,False,5,0.788,0.785,1.278
+belief,WORTH,30,0.015,0.769,1.252,False,5,0.769,0.765,1.245
+constraint,WORTH,30,0.015,0.769,1.252,False,5,0.769,0.766,1.246
+symbolic,WORTH,21,0.01,0.75,1.221,False,5,0.75,0.747,1.215
+reasoning,WORTH,85,0.042,0.739,1.203,False,5,0.74,0.746,1.214
+framework,WORTH,47,0.023,0.734,1.195,False,5,0.733,0.706,1.15
+data,WORTH,22,0.011,0.733,1.194,False,5,0.734,0.736,1.198
+knowledge,WORTH,40,0.02,0.727,1.184,False,5,0.727,0.724,1.179
+model + venue=kr,WORTH,28,0.014,0.718,1.169,False,5,0.719,0.736,1.198
+program,WORTH,61,0.03,0.718,1.168,False,5,0.718,0.721,1.174
+model checking,WORTH,30,0.015,0.714,1.163,False,5,0.715,0.725,1.18
+checking + model,WORTH,30,0.015,0.714,1.163,False,4,0.727,0.684,1.114
+structure,WORTH,24,0.012,0.686,1.116,False,5,0.688,0.72,1.172
+linear,WORTH,28,0.014,0.683,1.112,False,5,0.685,0.708,1.153
+semantic + venue=kr,WORTH,28,0.014,0.683,1.112,False,5,0.684,0.698,1.136
+checking,WORTH,39,0.019,0.661,1.076,False,5,0.662,0.68,1.107
+language,WORTH,30,0.015,0.638,1.039,False,5,0.644,0.7,1.14

@@ -1,7 +1,12 @@
-# Shared dependencies for SPECTER2 training, offline evaluation and validation.
-# Install torch with the appropriate CUDA build separately, then transformers>=4.41,<5.
+# Phân tích, kiểm tra và tạo fold (chạy trên CPU). Đã kiểm tra với Python 3.13.
 numpy==2.2.6
 pandas==2.2.3
 scipy==1.15.3
-scikit-learn==1.6.1
-requests==2.32.3
+scikit-learn==1.6.1   # bắt buộc đúng phiên bản để scripts/make_folds.py tái tạo đúng fold
+mlxtend==0.23.4       # Apriori / luật kết hợp
+requests==2.32.3      # chỉ notebook thử nghiệm lấy abstract dùng
+pytest==8.3.4
+
+# Huấn luyện (notebooks/02_train_specter2_e4_8seed_kaggle.ipynb) chạy trên Kaggle với thư viện có sẵn.
+# Lần chạy của bài nộp final: torch 2.11.0+cu130, transformers 5.20.2 (ghi trong results/epochs_seeds/manifest.json).
+# Chạy test của các script thử nghiệm cần thêm torch và transformers>=4.41.

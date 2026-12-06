@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from scripts.train_oof_meta_stack import _top_fraction_priorities
+from scripts.experiments.train_oof_meta_stack import _top_fraction_priorities
 
 
 class MetaStackTests(unittest.TestCase):

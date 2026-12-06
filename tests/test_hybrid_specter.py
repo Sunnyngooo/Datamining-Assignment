@@ -3,7 +3,7 @@ import unittest
 import pandas as pd
 import torch
 
-from scripts.train_aligned_oof_specter_hybrid import (
+from scripts.experiments.train_aligned_oof_specter_hybrid import (
     doi_prefix,
     masked_mean_pool,
     paper_text,

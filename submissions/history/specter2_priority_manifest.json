@@ -1,0 +1,48 @@
+{
+  "model": "allenai/specter2_base with fine-tuned regression head",
+  "status": "best observed Public submission among the three shown; Private score unknown",
+  "public_score": 0.65576,
+  "score_source": "User-provided Kaggle screenshot in this conversation",
+  "threshold": 0.25,
+  "recommended_count": 333,
+  "test_count": 596,
+  "submission": "submissions/final/specter2_priority.csv",
+  "source_zip_sha256": "2c4fb013790a3657ffaa81a340104e76c47e15abae6ae70a5b45fe9f6f8d16e5",
+  "sha256": {
+    "submissions/final/specter2_priority.csv": "af4ca7e8bed6e208fdc3ec8b355acc08ce19f4d23271d638a66880d5eed793fb",
+    "results/metrics/specter2_run.json": "adb7768bde701d8bf4bf2947320082a9c945a8245689b3e55800de22ecdf7333",
+    "results/predictions/specter2_oof.csv": "582c4c683d7be9eb42bc3bfd5e31760da7ccdd32d06c82f5b31d546dc633c747",
+    "results/tables/specter2_cv_threshold_sweep.csv": "6e7140161d6385fd0ed915344de6ca5ff19581a1ff627ae94edf161c41a7e2c8"
+  },
+  "data_sha256": {
+    "data/train.csv": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a",
+    "data/Test.csv": "b66286873d06d4f92a65d6a64b009a62da7c8748df05db502d238b0cbac9f9ba"
+  },
+  "limitations": [
+    "No trained checkpoint, raw unthresholded test scores, pinned model revision or Colab package freeze was saved in the original ZIP.",
+    "OOF scores are exploratory: validation labels selected both epoch and threshold.",
+    "Best observed Public result does not establish best Private generalization."
+  ],
+  "original_training_source_sha256": {
+    "scripts/train_specter2.py": "6bd0cca7614d7666ba62d45d9b5131d8c361979078a52cb4ce3d407d3e61512d",
+    "scripts/eda.py": "a069d35fda8b543253f815266e922473deefa02434aefce285cd11e4eaa9a882",
+    "src/metrics.py": "0cfa51f7380361c66caee0cedd302737d60357689099fd5a1e7f97cdddbd8c3a",
+    "src/data/data.py": "56ca086b82d8833fc507fc4f321e781980c970d9f82288e452de47607c7927e9"
+  },
+  "original_training_source_location": "Original source ZIP identified by source_zip_sha256; historical hashes may name files removed from the current repo.",
+  "current_training_source_sha256": {
+    "scripts/train_specter2.py": "9bbb04584a9a190718fa2cc6d1de6c097c14ceaa898ae3ebb76ea2594597031e",
+    "scripts/validate_submission.py": "89dd3ae281deea2a9fb25990429d2f3602bf5443fe59a5af8bd0edc7e9455dd3",
+    "src/__init__.py": "523c7dc38007e61b7d5cf011bf8ed1ba58de80578de1705e836f8e6a0ac9beb5",
+    "src/metrics.py": "0cfa51f7380361c66caee0cedd302737d60357689099fd5a1e7f97cdddbd8c3a",
+    "src/data/__init__.py": "523c7dc38007e61b7d5cf011bf8ed1ba58de80578de1705e836f8e6a0ac9beb5",
+    "src/data/data.py": "56ca086b82d8833fc507fc4f321e781980c970d9f82288e452de47607c7927e9",
+    "src/data/text.py": "15be66095f912adc0f509a01403cbe9c5656af5e1e7e36019f02ad47fbde0b01"
+  },
+  "source_cleanup_note": "Removed experimental EDA/models. Only change to SPECTER2 training code is importing the identical title-normalization function from src/data/text.py. Final CSV unchanged.",
+  "original_training_data_sha256": {
+    "data/train.csv": "4f3a78eb18dced1934be466ac61f56a763399ffb464d7e85ada1fdbf5d129309",
+    "data/Test.csv": "61d655b2512d8bd27ec593e8a149e172e0e3283e618e1ea0b5840e5f717399d6"
+  },
+  "data_line_endings_note": "Current data files exactly match original Git commit fcd7d2e. Original Colab training snapshot used CRLF line endings; CSV content is unchanged. Historical training-byte hashes retained separately."
+}

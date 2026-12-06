@@ -1,0 +1,8 @@
+{
+  "oof": "results/epochs_seeds/oof_title_e4_8seed.csv",
+  "min_item_df": 15,
+  "min_rule_count": 15,
+  "n_clusters": 16,
+  "seed": 42,
+  "tfidf_fit": "train+test titles (unsupervised, no labels)"
+}

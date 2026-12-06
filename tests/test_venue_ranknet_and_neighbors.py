@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 import torch
 
-from scripts.train_hybrid_venue_oof import hybrid_loss
-from scripts.train_qwen_paper_oof import nearest_papers
+from scripts.experiments.train_hybrid_venue_oof import hybrid_loss
+from scripts.experiments.train_qwen_paper_oof import nearest_papers
 
 
 class VenueRankNetAndNeighborTests(unittest.TestCase):
