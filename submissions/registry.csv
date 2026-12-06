@@ -13,3 +13,5 @@ submitted/specter2_hybrid_worthwhile_top358.csv,SPECTER2 Hybrid Worthwhile,0.664
 submitted/specter2_v2_expected_hm.csv,SPECTER2 Expected HM,0.64859,unknown,42b04b544fbabf0b74d499dae6bf032094a4c9c7610825c0e75118f70c352d6e,59331067,unknown
 candidates/specter2_hybrid_ww8515_deberta5_sel_top358.csv,SPECTER2 Hybrid Worthwhile with DeBERTa 5 percent,unknown,unknown,baad6b66a7885bd82824c2e344923b1fc41dac601989825c611c428ccc37e5f1,unknown,unknown
 candidates/fusion_fusion_v1_tuned_fusion_ww8515_top358.csv,Scientific Fusion Ridge standalone (frozen embeddings + TF-IDF + metadata),0.65476,unknown,cd3819620388553ef3cf972caedb65bf6e5e4e1c1402c3208d70bed5ea562db0,unknown,uncommitted
+candidates/fusion_specter_blend_w0.45_l0_k343.csv,Rank blend 55% SPECTER2 title multiseed + 45% Fusion Ridge (top 343),0.66227,unknown,aa65ca5edcf60f7f5e2a58a5d8c691e4d2cb112b539fed94f43e301657206eaf,unknown,uncommitted
+candidates/fusion_specter_blend_w0.45_l0_k358.csv,Rank blend 55% SPECTER2 title multiseed + 45% Fusion Ridge (top 358),unknown,unknown,904aec81d190405a80a6abbba9b178b8c2a56a4fa94aaae55203d3c67af0d7ea,unknown,uncommitted

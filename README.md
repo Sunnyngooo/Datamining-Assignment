@@ -98,6 +98,7 @@ Các điểm Public dưới đây đến từ ảnh hoặc ghi nhận của nhó
 | `submission_abstract_multiseed_v3.csv` | 0.65662 | SPECTER2 có abstract, lần chạy trước khi đồng bộ fold. |
 | `blend_s2_knn_a0.9_k360.csv` | 0.65660 | SPECTER2 + kNN, chọn 360 bài. |
 | `blend_s2_tfidf_a0.9_k380.csv` | 0.65636 | SPECTER2 + TF-IDF, chọn 380 bài. |
+| [`fusion_specter_blend_w0.45_l0_k343.csv`](submissions/candidates/fusion_specter_blend_w0.45_l0_k343.csv) | 0.66227 | 55% SPECTER2 title + 45% Fusion Ridge (rank blend), top 343. OOF venue-matched +0.0028 so với title 358, thắng 4/5 fold. |
 | [`fusion_fusion_v1_tuned_fusion_ww8515_top358.csv`](submissions/candidates/fusion_fusion_v1_tuned_fusion_ww8515_top358.csv) | 0.65476 | Scientific Fusion Ridge độc lập: embedding cố định + TF-IDF + metadata, không fine-tune. OOF venue-matched 0.61989. |
 | [`specter2_priority.csv`](submissions/final/specter2_priority.csv) | 0.65576 | Artifact lịch sử, threshold 0.25, chọn 333 bài. Có [manifest](submissions/final/manifest.json) và [registry](submissions/registry.csv). |
 | `specter2_seeds_lam0.25_k380.csv` | 0.65502 | Bản đa seed trước lần chạy đồng bộ, chọn 380 bài. |
@@ -731,6 +732,25 @@ Nhánh độc lập thấp hơn SPECTER2 fine-tune khoảng 0.006–0.008 nhưng
 
 \* 100 lượt, 1 seed. OpenAlex mang tín hiệu khi đứng riêng (+0.02–0.03 so với metadata) nhưng **trùng với tín hiệu ngữ nghĩa từ title**. Inner CV gần như tắt `oa_refs` (trọng số 0–0.5) và giữ `oa_topics` ở 0.5–1. Trên fold giữ riêng, điểm giảm và chỉ thắng 1/5 fold. Không đạt tiêu chí đặt trước nên dừng hướng này, không xuất CSV. Kết quả này khớp với lượt OpenAlex trước của nhóm (số trang, trích dẫn: giảm OOF).
 
+### 06/12/2026 — Ghép Fusion Ridge với SPECTER2 title đa seed
+
+Input: `aligned_specter_oof_results.zip` (SPECTER2 title/abstract, 5 fold × 3 seed) và run `fusion_v1_tuned`. Đã kiểm tra: `folds.csv` trong ZIP trùng 2.494/2.494 với `bge_oof_folds.csv`, ID và nhãn OOF khớp với Fusion, `test_raw_title` tái tạo đúng shortlist 358 bài của bản 0.66859. Spearman OOF giữa hai nhánh 0.906. Script [`scripts/blend_fusion_specter.py`](scripts/blend_fusion_specter.py) đổi mỗi điểm sang rank trong fold (OOF) hoặc trên 596 bài (test), rồi ghép `(1 − w)·rank_title + w·rank_fusion`, trừ `λ·|rank_title − rank_fusion|` ở bước chọn. Lưới đặt trước: w ∈ {0.2, 0.3, 0.45}, λ ∈ {0, 0.25, 0.5}, k ∈ {328, 343, 358}, xếp trong shortlist theo blend hoặc theo title (54 cấu hình). Cùng giao thức `evaluate_methods` (500 lượt × seed 42/137); mốc SPECTER2 title top 358 trong giao thức này là 0.62647 / 0.62730.
+
+| Phương án | OOF venue_matched, Δ seed 42 / 137 | OOF unstratified, Δ TB | Fold giữ riêng (thắng) |
+|---|---:|---:|---:|
+| SPECTER2 title, top 358 (mốc) | 0 / 0 | 0 | 0.63100 |
+| Fusion độc lập, top 358 | −0.00882 / −0.00876 | −0.0072 | 0.62477 (2/5) |
+| 80% title + 20% abstract, top 358 | −0.00004 / −0.00007 | −0.0001 | 0.63124 (1/5) |
+| **55% title + 45% Fusion, λ = 0, top 343** | **+0.00279 / +0.00276** | +0.0024 | 0.63441 (**4/5**) |
+| 55% title + 45% Fusion, λ = 0, top 358 | +0.00174 / +0.00195 | **+0.0034** | **0.63484** (4/5) |
+| 70% title + 30% Fusion, λ = 0, top 358 | +0.00151 / +0.00160 | +0.0018 | 0.63303 (3/5) |
+
+- Chỉ **top 343, w = 0.45, λ = 0** đạt tiêu chí giữ (Δ ≥ +0.002 ở cả hai seed và thắng ≥ 3/5 fold). Thắng 74% / 71% mẫu ghép cặp. Phạt bất đồng (λ > 0) và xếp thứ tự theo title đều kém hơn xếp theo blend.
+- Kiểm tra ngoài lưới (không dùng để chọn): w = 0.55 / 0.65 cho Δ +0.0023 / +0.0018 ở top 343, nên w ≈ 0.45 là đỉnh thật chứ không nằm ở biên lưới.
+- Lưu ý: chọn 1/54 cấu hình nên Δ +0.0028 có thiên lệch lạc quan. Top 343 chỉ thắng top 358 trên mẫu theo tỷ lệ venue. Trên mẫu ngẫu nhiên và fold giữ riêng, top 358 nhỉnh hơn. Mức tăng ở cả hai k nhỏ hơn nhiều so với độ nhiễu Public (SD ≈ 0.02).
+- Đã nộp 06/12/2026 (TIẾN MAI CHUNG): **Public 0.66227** cho bản top 343. Cao hơn Fusion độc lập 0.65476 khoảng **+0.0075**, nhưng thấp hơn bản 0.66879 khoảng **−0.0065**, ngược với Δ OOF +0.0027. Hai bản trùng phần lớn shortlist nhưng thứ tự bên trong khác nhiều, nên đây là một quan sát trên 298 bài, chưa phải kết luận. Không thay bản chính.
+- CSV (đã chạy `validate_submission.py`): [`fusion_specter_blend_w0.45_l0_k343.csv`](submissions/candidates/fusion_specter_blend_w0.45_l0_k343.csv), trùng 331/343 bài với shortlist 0.66879. [`fusion_specter_blend_w0.45_l0_k358.csv`](submissions/candidates/fusion_specter_blend_w0.45_l0_k358.csv), trùng 339/358. Kết quả local ở `results/experiments/fusion_ridge/blend_specter/` (`decision.csv`, `summary.csv`, `manifest.json` có hash input).
+
 ### Artifact và cách cập nhật nhật ký
 
 - `aligned_specter_oof_results.zip` là kết quả GPU T4 của 30 lượt train, gồm 15 lượt title và 15 lượt có abstract. Có dự đoán trên 2.494 bài OOF, 596 bài test và test score riêng cho từng fold. Để tái tạo CSV 0.66859, lấy trung bình `raw_gain` theo ID từ `test_fold_raw_title_multiseed.csv`, xếp giảm dần theo gain, xử lý hòa bằng ID dạng chuỗi, gán priority từ 358 xuống 1 cho 358 bài đầu và 0 cho các bài còn lại. Đọc điểm từng fold để tránh sai thứ tự do làm tròn trong CSV trung bình.
@@ -758,8 +778,8 @@ Nhánh Scientific Fusion Ridge (Python 3.13, `torch 2.14.1+cu126`, `transformers
 .\.venv\Scripts\python.exe scripts\extract_embeddings.py --models minilm specter2 bge_large qwen3_06b --batch-size 8
 # 2) Ridge OOF + test + đánh giá + CSV (CPU ~9 phút với --tune-blocks)
 .\.venv\Scripts\python.exe scripts\train_fusion_ridge.py --run-name fusion_v1_tuned --tune-blocks --write-submission --submit-method fusion_ww8515
-# 3) Ghép với OOF SPECTER2 (CSV có cột id + điểm, ví dụ raw_gain)
-.\.venv\Scripts\python.exe scripts\train_fusion_ridge.py --run-name blend_v1 --tune-blocks --reference-oof <oof.csv> --reference-test <test.csv> --reference-col raw_gain --write-submission
+# 3) Ghép với OOF SPECTER2 từ aligned_specter_oof_results.zip đã giải nén (không train lại, ~1.5 phút)
+.\.venv\Scripts\python.exe scripts\blend_fusion_specter.py --specter-dir ..\aligned_specter_oof_results --write-candidate
 ```
 
 Kết quả nằm ở `results/experiments/fusion_ridge/<run-name>/`: `oof.csv`, `test.csv`, `test_fold.csv`, `summary.csv`, `manifest.json` (alpha, trọng số khối từng fold, hash dữ liệu/fold/abstract, phiên bản). Không cần mạng ngoài Hugging Face; abstract và fold đọc trực tiếp từ `results/experiments/aligned_specter_gpu_input.zip`.
