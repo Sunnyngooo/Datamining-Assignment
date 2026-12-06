@@ -1,23 +1,23 @@
-# Bài nộp Kaggle
+# Kaggle submissions
 
-| Thư mục / file | Nội dung |
+| Directory / file | Contents |
 |---|---|
-| [`final/`](final/) | Hai bản được chọn làm final và [`manifest.json`](final/manifest.json) (SHA-256, cấu hình, ID submission) |
-| [`history/`](history/) | Mọi CSV khác của nhóm còn giữ được: đã nộp và chưa nộp |
-| [`registry.csv`](registry.csv) | Sổ đăng ký: 24 lần nộp lên Kaggle (tác giả, thời gian, Public, ID submission, SHA-256) và các file chưa nộp |
+| [`final/`](final/) | The two submissions selected as the finals, and [`manifest.json`](final/manifest.json) (SHA-256, configuration, submission ID) |
+| [`history/`](history/) | Every other CSV the team still has: submitted and not submitted |
+| [`registry.csv`](registry.csv) | The registry: 24 submissions to Kaggle (author, time, Public, submission ID, SHA-256) and the files that were not submitted |
 
-## Hai bản final
+## The two final submissions
 
-| Vai trò | File | Public | Vì sao chọn |
+| Role | File | Public | Why it was selected |
 |---|---|---:|---|
-| **Chính** | [`final/submission_title_e4_8seed_top358.csv`](final/submission_title_e4_8seed_top358.csv) | 0.66049 | OOF tốt nhất trong các phương án đạt tiêu chí định trước (+0.0026 / +0.0028 so với mốc, thắng 3/5 fold); tái lập hoàn toàn từ [`notebooks/02_train_specter2_e4_8seed_kaggle.ipynb`](../notebooks/02_train_specter2_e4_8seed_kaggle.ipynb) |
-| Phụ | [`final/aligned_specter_upper_tail_rerank_top358_trial.csv`](final/aligned_specter_upper_tail_rerank_top358_trial.csv) | 0.66879 | Public cao nhất của nhóm; khác bản chính 13/358 bài, dùng để chia rủi ro trên Private |
+| **Primary** | [`final/submission_title_e4_8seed_top358.csv`](final/submission_title_e4_8seed_top358.csv) | 0.66049 | Best OOF among the options that met the acceptance criterion set in advance (+0.0026 / +0.0028 versus the baseline, wins 3/5 folds); fully reproducible from [`notebooks/02_train_specter2_e4_8seed_kaggle.ipynb`](../notebooks/02_train_specter2_e4_8seed_kaggle.ipynb) |
+| Secondary | [`final/aligned_specter_upper_tail_rerank_top358_trial.csv`](final/aligned_specter_upper_tail_rerank_top358_trial.csv) | 0.66879 | The team's highest Public score; differs from the primary final submission by 13/358 papers, and is used to split the risk on Private |
 
-Hai bản chênh 0.008 Public, nằm trong mức nhiễu của một nửa 298 bài. Phân tích: [`docs/handoffs/2026-12-06_handoff.md`](../docs/handoffs/2026-12-06_handoff.md), mục 4.
+The two submissions differ by 0.008 on Public, which is within the noise of a 298-paper half. Analysis: [`docs/handoffs/2026-12-06_handoff.md`](../docs/handoffs/2026-12-06_handoff.md), section 4.
 
-## Ghi chú về `registry.csv`
+## Notes on `registry.csv`
 
-- `file` để trống: CSV đó không còn trong repo (chỉ có tên và điểm trên Kaggle).
-- `status = chưa nộp`: CSV có trong repo nhưng chưa từng được nộp.
-- `two_head_meta_stack_top333.csv` được nộp hai lần với cùng một file.
-- `private_score` được điền sau khi cuộc thi kết thúc.
+- An empty `file`: that CSV is no longer in the repo (only the name and the score remain on Kaggle).
+- `status = not submitted`: the CSV is in the repo but has never been submitted.
+- `two_head_meta_stack_top333.csv` was submitted twice with the same file.
+- `private_score` is filled in after the competition ends.

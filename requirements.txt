@@ -1,12 +1,12 @@
-# Phân tích, kiểm tra và tạo fold (chạy trên CPU). Đã kiểm tra với Python 3.13.
+# Analysis, checks and fold creation (runs on CPU). Verified with Python 3.13.
 numpy==2.2.6
 pandas==2.2.3
 scipy==1.15.3
-scikit-learn==1.6.1   # bắt buộc đúng phiên bản để scripts/make_folds.py tái tạo đúng fold
-mlxtend==0.23.4       # Apriori / luật kết hợp
-requests==2.32.3      # chỉ notebook thử nghiệm lấy abstract dùng
+scikit-learn==1.6.1   # exact version required so scripts/make_folds.py reproduces the folds
+mlxtend==0.23.4       # Apriori / association rules
+requests==2.32.3      # used only by the archived abstract-retrieval notebook
 pytest==8.3.4
 
-# Huấn luyện (notebooks/02_train_specter2_e4_8seed_kaggle.ipynb) chạy trên Kaggle với thư viện có sẵn.
-# Lần chạy của bài nộp final: torch 2.11.0+cu130, transformers 5.20.2 (ghi trong results/epochs_seeds/manifest.json).
-# Chạy test của các script thử nghiệm cần thêm torch và transformers>=4.41.
+# Training (notebooks/02_train_specter2_e4_8seed_kaggle.ipynb) runs on Kaggle with the preinstalled libraries.
+# Run that produced the final submission: torch 2.11.0+cu130, transformers 5.20.2 (recorded in results/epochs_seeds/manifest.json).
+# Tests of the experiment scripts need torch and transformers>=4.41 in addition.

@@ -33,7 +33,7 @@ sys.path.insert(0, str(PROJECT_ROOT))
 from src.data.data import load_input  # noqa: E402
 
 TEST_VENUES = ["cav", "lics", "kr", "lpnmr"]
-SEEDS = [42, 123, 456, 7, 2024, 31337, 777, 1001]   # cùng thứ tự với notebook
+SEEDS = [42, 123, 456, 7, 2024, 31337, 777, 1001]   # same order as the notebook
 EPOCHS = [3, 4, 5]
 N_FOLDS, N_SELECT, N_ROWS = 5, 358, 596
 EVAL_SEEDS, EVAL_SAMPLES = [42, 137], 500
@@ -84,7 +84,7 @@ def main() -> None:
                 tst += d["test"][-1] / N_FOLDS
         return oof / len(seeds), tst / len(seeds)
 
-    # Rút mẫu giống hệt notebook
+    # Sample exactly as the notebook does
     counts = test["venue"].value_counts().reindex(TEST_VENUES).fillna(0).astype(int).to_dict()
     pools = {v: np.flatnonzero(venue == v) for v in TEST_VENUES}
     draws = {}
@@ -97,7 +97,7 @@ def main() -> None:
             draws[seed].append((idx, half[: len(idx) // 2], half[len(idx) // 2:]))
 
     def halves(select, order, k=N_SELECT):
-        """Điểm từng nửa (Public-like, Private-like) cho mọi danh sách giả lập."""
+        """Score of each half (Public-like, Private-like) for every simulated list."""
         out = {}
         for seed in EVAL_SEEDS:
             h = []
@@ -111,7 +111,7 @@ def main() -> None:
 
     tv = np.isin(venue, TEST_VENUES)
     fold_ids = None
-    # fold của từng bài lấy từ chính các file npz
+    # each paper's fold is taken from the npz files themselves
     fold_ids = np.zeros(n_train, int)
     for f in range(1, N_FOLDS + 1):
         fold_ids[np.load(args.runs / f"e3_s42_f{f}.npz")["val_idx"]] = f
@@ -161,7 +161,7 @@ def main() -> None:
     with pd.option_context("display.width", 250):
         print(configs.to_string(index=False))
 
-    # Public vs Private: chênh lệch e4_8seed - e3_3seed trên hai nửa của cùng danh sách
+    # Public vs Private: e4_8seed - e3_3seed gap on the two halves of the same list
     d_pub = np.concatenate([best[0][s][:, 0] - base[0][s][:, 0] for s in EVAL_SEEDS])
     d_pri = np.concatenate([best[0][s][:, 1] - base[0][s][:, 1] for s in EVAL_SEEDS])
     bad = d_pub <= -0.006
@@ -177,17 +177,17 @@ def main() -> None:
     (args.out / "public_private.json").write_text(json.dumps(pp, indent=2))
     print(json.dumps(pp, indent=2))
 
-    # Khác biệt trên test giữa e4_8seed và bản tham chiếu (0.66879)
+    # Test-set difference between e4_8seed and the reference submission (0.66879)
     ref = pd.read_csv(args.reference, dtype={"id": str})
     ref_sel = set(ref.loc[ref["priority"] > 0, "id"])
     e4_sel = set(test["id"].to_numpy()[np.argsort(-t(4), kind="stable")[:N_SELECT]])
-    diff = pd.concat([test.loc[test["id"].isin(e4_sel - ref_sel), ["id", "venue", "title"]].assign(change="vào (chỉ e4_8seed chọn)"),
-                      test.loc[test["id"].isin(ref_sel - e4_sel), ["id", "venue", "title"]].assign(change="ra (chỉ bản tham chiếu chọn)")])
+    diff = pd.concat([test.loc[test["id"].isin(e4_sel - ref_sel), ["id", "venue", "title"]].assign(change="in (selected only by e4_8seed)"),
+                      test.loc[test["id"].isin(ref_sel - e4_sel), ["id", "venue", "title"]].assign(change="out (selected only by the reference submission)")])
     diff.to_csv(args.out / "test_differences.csv", index=False, lineterminator="\n")
-    print(f"\ne4_8seed khác bản tham chiếu {len(e4_sel - ref_sel)} bài vào / {len(ref_sel - e4_sel)} bài ra")
+    print(f"\ne4_8seed differs from the reference submission by {len(e4_sel - ref_sel)} papers in / {len(ref_sel - e4_sel)} papers out")
     print(diff.groupby(["change", "venue"]).size().to_string())
 
-    # Phạt độ bất đồng giữa seed (thiết kế ban đầu: s_ens − λ · disagreement), giữ k = 358
+    # Seed-disagreement penalty (original design: s_ens − λ · disagreement), keeping k = 358
     per_seed, per_seed_test = np.zeros((len(SEEDS), n_train)), np.zeros((len(SEEDS), n_test))
     for i, s in enumerate(SEEDS):
         for f in range(1, N_FOLDS + 1):
@@ -209,19 +209,19 @@ def main() -> None:
         lam_rows.append(r)
     lam_df = pd.DataFrame(lam_rows).round(5)
     lam_df.to_csv(args.out / "disagreement_penalty.csv", index=False, lineterminator="\n")
-    print(f"\nĐộ lệch chuẩn giữa 8 seed: OOF {spread.mean():.4f}, test {test_spread.mean():.4f} "
-          "(test nhỏ hơn vì mỗi seed đã là trung bình 5 fold)")
+    print(f"\nStandard deviation across 8 seeds: OOF {spread.mean():.4f}, test {test_spread.mean():.4f} "
+          "(test is smaller because each seed is already a mean of 5 folds)")
     print(lam_df.to_string(index=False))
 
-    # Ca lỗi tiêu biểu (OOF, 4 venue của test, chọn 60% mỗi fold như khi chấm)
+    # Representative error cases (OOF, the 4 test venues, select 60% of each fold the way scoring does)
     tvdf = train.loc[tv, ["id", "venue", "year", "title", "Label"]].copy()
     tvdf["pred_gain"], tvdf["fold"] = g(4)[tv], fold_ids[tv]
     tvdf["selected"] = False
     for f in range(1, N_FOLDS + 1):
         m = tvdf["fold"].eq(f)
         tvdf.loc[tvdf[m].nlargest(round(m.sum() * N_SELECT / N_ROWS), "pred_gain").index, "selected"] = True
-    wrong_in = tvdf[tvdf["selected"] & tvdf["Label"].eq(1)].nlargest(8, "pred_gain").assign(error="chọn nhầm: nhãn 1 nhưng điểm rất cao")
-    missed = tvdf[~tvdf["selected"] & tvdf["Label"].ge(4)].nsmallest(8, "pred_gain").assign(error="bỏ sót: nhãn 4–5 nhưng điểm rất thấp")
+    wrong_in = tvdf[tvdf["selected"] & tvdf["Label"].eq(1)].nlargest(8, "pred_gain").assign(error="false selection: label 1 but a very high score")
+    missed = tvdf[~tvdf["selected"] & tvdf["Label"].ge(4)].nsmallest(8, "pred_gain").assign(error="missed worthwhile paper: label 4–5 but a very low score")
     cases = pd.concat([wrong_in, missed])[["error", "id", "venue", "year", "Label", "pred_gain", "title"]].round(4)
     cases.to_csv(args.out / "error_cases.csv", index=False, lineterminator="\n")
     with pd.option_context("display.max_colwidth", 70, "display.width", 200):

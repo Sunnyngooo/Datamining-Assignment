@@ -22,7 +22,7 @@ import pandas as pd
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import insight_rules_clusters as M  # noqa: E402
 
-SMOOTH = 10  # số bài "ảo" kéo tỷ lệ của cụm nhỏ về tỷ lệ venue
+SMOOTH = 10  # pseudo-count that pulls a small cluster's rate toward the venue rate
 
 
 def cluster_rate(fit: pd.DataFrame, rows: pd.DataFrame) -> np.ndarray:
@@ -36,11 +36,11 @@ def cluster_rate(fit: pd.DataFrame, rows: pd.DataFrame) -> np.ndarray:
 
 
 def write_submission(test: pd.DataFrame, score: np.ndarray, path: Path) -> None:
-    score = score + np.random.default_rng(M.SEED).uniform(0, 1e-9, len(score))  # phá hòa điểm ổn định
+    score = score + np.random.default_rng(M.SEED).uniform(0, 1e-9, len(score))  # stable tie-break
     sub = pd.DataFrame({"id": test["id"].astype(int), "priority": M.top_k(score, M.N_SELECT).round(9)})
     assert len(sub) == 596 and sub["id"].is_unique and (sub["priority"] > 0).sum() == M.N_SELECT
     sub.to_csv(path, index=False, lineterminator="\n")
-    print("Đã ghi", path)
+    print("Wrote", path)
 
 
 def main() -> None:
@@ -62,7 +62,7 @@ def main() -> None:
     labels, venue = tv["Label"].to_numpy(), tv["venue"].to_numpy()
     counts = test["venue"].value_counts().reindex(M.TEST_VENUES).fillna(0).astype(int).to_dict()
 
-    # ---- OOF cho KMeans recommender
+    # ---- OOF for the KMeans recommender
     oof_cluster = np.zeros(len(tv))
     for f in range(1, 6):
         fit, val = tv["fold"].ne(f), tv["fold"].eq(f)
@@ -70,11 +70,11 @@ def main() -> None:
     rule_scores = pd.read_csv(out / "rule_recommender_scores.csv", index_col=0)
     jitter = np.random.default_rng(M.SEED).uniform(0, 1e-9, len(tv))
     km = {s: M.venue_matched(oof_cluster + jitter, labels, venue, counts, s) for s in (42, 137)}
-    print("OOF theo tỷ lệ venue (seed 42 / 137):")
+    print("Venue-matched OOF (sampling seed 42 / 137):")
     print(rule_scores.round(4).to_string())
-    print(f"KMeans (tỷ lệ đáng đọc của cụm × venue) {km[42]:.4f} {km[137]:.4f}")
+    print(f"KMeans (worthwhile rate of the cluster × venue) {km[42]:.4f} {km[137]:.4f}")
 
-    # ---- File nộp: fit trên toàn bộ train của các venue test
+    # ---- Submission files: fit on all train papers of the test venues
     oh_train, vocab = M.build_transactions(tv)
     rules = M.mine_rules(oh_train)
     oh_test, _ = M.build_transactions(test, vocab=vocab)

@@ -1,107 +1,107 @@
-# CO3029 — Gợi ý thứ tự đọc bài báo (Paper Reading Priority)
+# CO3029 — Paper Reading Priority
 
-Bài tập lớn môn Khai phá dữ liệu (CO3029). Hệ thống gán một **priority** cho từng bài trong 596 bài test, quyết định bài nào được gợi ý và đọc theo thứ tự nào. Điểm của cuộc thi là trung bình điều hòa giữa **relevance** (bài tốt đứng đầu) và **coverage** (không bỏ sót bài đáng đọc).
+Course project for Data Mining (CO3029). The system assigns a **priority** to each of the 596 test papers, deciding which papers are recommended and the order in which they are read. The competition score is the harmonic mean of **relevance** (good papers ranked first) and **coverage** (no missed worthwhile paper).
 
-**Hệ thống cuối cùng:** fine-tune `allenai/specter2_base` trên tiêu đề và metadata, với hai đầu ra: **hồi quy** điểm hữu ích `(Label − 1)/4` và **phân loại** phụ `Label > 1`. Mô hình được train 4 epoch × 8 seed × 5 fold, lấy trung bình theo seed, rồi gợi ý **358/596 bài** có điểm dự đoán cao nhất.
+**Final system:** fine-tune `allenai/specter2_base` on the title and the metadata, with two outputs: a **regression** of the usefulness score `(Label − 1)/4` and an auxiliary **classification** of `Label > 1`. The model is trained for 4 epochs × 8 seeds × 5 folds, the predictions are averaged across seeds, and the **358/596 papers** with the highest predicted scores are recommended.
 
-## Nhóm
+## Team
 
-| Thông tin | Giá trị |
+| Information | Value |
 |---|---|
-| Tên nhóm trên Kaggle | TODO |
-| Thành viên (họ tên – MSSV – đóng góp) | TODO |
-| Commit cuối dùng cho report | TODO |
+| Kaggle team name | TODO |
+| Members (full name – MSSV – contribution) | TODO |
+| Last commit used for the report | TODO |
 
-## Kết quả
+## Results
 
-| Bản nộp | OOF (seed lấy mẫu 42 / 137) | Public | ID submission |
+| Submission | OOF (sampling seed 42 / 137) | Public | Submission ID |
 |---|---:|---:|---|
-| **Final chính:** [`submission_title_e4_8seed_top358.csv`](submissions/final/submission_title_e4_8seed_top358.csv) | **0.62762 / 0.62639** | 0.66049 | TODO |
-| Final phụ: [`aligned_specter_upper_tail_rerank_top358_trial.csv`](submissions/final/aligned_specter_upper_tail_rerank_top358_trial.csv) | mốc so sánh | 0.66879 | 59290828 |
-| Baseline: luật kết hợp (Apriori) | 0.5606 / 0.5582 | không nộp | — |
-| Baseline: KMeans (tỷ lệ đáng đọc của cụm) | 0.5332 / 0.5307 | không nộp | — |
-| Baseline: chỉ tỷ lệ đáng đọc theo venue | 0.5008 / 0.4979 | không nộp | — |
+| **Primary final submission:** [`submission_title_e4_8seed_top358.csv`](submissions/final/submission_title_e4_8seed_top358.csv) | **0.62762 / 0.62639** | 0.66049 | TODO |
+| Secondary final submission: [`aligned_specter_upper_tail_rerank_top358_trial.csv`](submissions/final/aligned_specter_upper_tail_rerank_top358_trial.csv) | comparison baseline | 0.66879 | 59290828 |
+| Baseline: association rules (Apriori) | 0.5606 / 0.5582 | not submitted | — |
+| Baseline: KMeans (worthwhile rate of the cluster) | 0.5332 / 0.5307 | not submitted | — |
+| Baseline: venue base rate only | 0.5008 / 0.4979 | not submitted | — |
 
-Bản chính được chọn theo OOF chứ không theo Public. Lý do: Public chỉ chấm trên 298 bài; hai bản final chỉ khác nhau 13/358 bài; và tương quan giữa chênh lệch trên Public và trên Private đo được chỉ **+0.06**. Xem [bàn giao 06/12](docs/handoffs/2026-12-06_handoff.md) và [`submissions/README.md`](submissions/README.md).
+The primary final submission was selected by OOF rather than by Public. The reason: Public scores only 298 papers; the two final submissions differ by only 13/358 papers; and the measured correlation between the gap on Public and the gap on Private is only **+0.06**. See the [2026-12-06 hand-over](docs/handoffs/2026-12-06_handoff.md) and [`submissions/README.md`](submissions/README.md).
 
-## Phương pháp
+## Method
 
 ```
 train.csv / Test.csv (title, venue, year, authors)
-        │  src/data/data.py: đọc và sửa 485 dòng Test.csv bị lệch cột
+        │  src/data/data.py: read and fix 485 Test.csv rows with shifted columns
         ▼
-"Title: … [SEP] Venue: …; Year: …; Authors: …"   (tối đa 128 token)
+"Title: … [SEP] Venue: …; Year: …; Authors: …"   (at most 128 tokens)
         │
         ▼
-SPECTER2 fine-tune, 2 đầu ra
-  • hồi quy gain = (Label−1)/4          (MSE)          ← dùng để xếp hạng
-  • phân loại Label > 1                 (BCE × 0.2)    ← mục tiêu phụ khi train
-4 epoch × 8 seed × 5 fold (data/folds/bge_oof_folds.csv)
+SPECTER2 fine-tune, 2 outputs
+  • regression gain = (Label−1)/4          (MSE)          ← used for ranking
+  • classification Label > 1               (BCE × 0.2)    ← auxiliary objective while training
+4 epochs × 8 seeds × 5 folds (data/folds/bge_oof_folds.csv)
         │
         ▼
-Trung bình gain theo 8 seed (mỗi seed = trung bình 5 mô hình fold)
+Average gain across the 8 seeds (each seed = average of the 5 fold models)
         │
         ▼
-Chọn 358/596 bài có gain cao nhất → priority = gain − min + 1; các bài còn lại priority = 0
+Select the 358/596 papers with the highest gain → priority = gain − min + 1; the remaining papers have priority = 0
 ```
 
-| Phương pháp của môn | Vai trò |
+| Course method | Role |
 |---|---|
-| **Hồi quy** | Đầu ra chính của SPECTER2; trực tiếp tạo ra priority |
-| **Phân loại** | Đầu ra phụ (`Label > 1`), huấn luyện cùng để encoder học ranh giới "đáng đọc" |
-| **Luật kết hợp (Apriori)** | Phân tích sở thích theo cụm từ tiêu đề; baseline gợi ý dựa trên luật ([`insight_rules_clusters.py`](scripts/insight_rules_clusters.py)) |
-| **Phân cụm (KMeans)** | Bản đồ chủ đề và phân tích lỗi theo cụm; baseline gợi ý theo cụm |
+| **Regression** | Primary output of SPECTER2; it produces the priority directly |
+| **Classification** | Auxiliary output (`Label > 1`), trained jointly so the encoder learns the "worthwhile" boundary |
+| **Association rules (Apriori)** | Preference analysis by title phrases; a recommendation baseline based on the rules ([`insight_rules_clusters.py`](scripts/insight_rules_clusters.py)) |
+| **Clustering (KMeans)** | A topic map and error analysis by cluster; a recommendation baseline by cluster |
 
-Các nhánh trong thiết kế ban đầu (TF-IDF Ridge, embedding đông lạnh + metadata, kNN-gain, ensemble nhiều nhánh, phạt độ bất đồng giữa seed) đều đã được thử và bị loại vì không vượt tiêu chí. Kết quả từng nhánh: [bàn giao 06/12](docs/handoffs/2026-12-06_handoff.md) và [nhật ký thử nghiệm](docs/experiment_log.md).
+The branches in the initial design (TF-IDF Ridge, frozen embeddings + metadata, kNN-gain, a multi-branch ensemble, seed-disagreement penalty) were all tried and rejected because they did not pass the acceptance criterion. Results for each branch: the [2026-12-06 hand-over](docs/handoffs/2026-12-06_handoff.md) and the [experiment log](docs/experiment_log.md).
 
-## Cấu trúc repo
+## Repository structure
 
 ```
-├── data/                    Dữ liệu Kaggle, fold, và data/cleaned/ — xem data/README.md
+├── data/                    Kaggle data, folds, and data/cleaned/ — see data/README.md
 ├── notebooks/
-│   ├── 01_eda.ipynb                              Phân tích dữ liệu
-│   └── 02_train_specter2_e4_8seed_kaggle.ipynb   Pipeline chính (train trên Kaggle)
-├── scripts/                 make_folds, phân tích OOF, insight, validate (đường chạy chính)
-├── experiments/             Thử nghiệm đã loại, mỗi chủ đề một thư mục — xem experiments/README.md
-├── src/                     Đọc dữ liệu (data/), chuẩn hóa tiêu đề, metric của cuộc thi (metrics.py)
+│   ├── 01_eda.ipynb                              Data analysis
+│   └── 02_train_specter2_e4_8seed_kaggle.ipynb   Main pipeline (train on Kaggle)
+├── scripts/                 make_folds, OOF analysis, insights, validation (main pipeline)
+├── experiments/             Archived (rejected) experiments, one directory per topic — see experiments/README.md
+├── src/                     Data loading (data/), title normalization, the competition metric (metrics.py)
 ├── results/
-│   ├── model/               Output notebook 02 (runs/, OOF, summary, manifest)
-│   ├── analysis/            So sánh cấu hình, Public vs Private, ca lỗi
-│   └── insights/            Bảng luật kết hợp, bảng cụm, điểm baseline
-├── submissions/             final/, history/, registry.csv — xem submissions/README.md
-├── docs/                    Nhật ký thử nghiệm và các bản bàn giao
-├── reports/                 Report cuối kỳ
-└── tests/                   Unit test của đường chạy chính (metric, file nộp)
+│   ├── model/               Notebook 02 output (runs/, OOF, summary, manifest)
+│   ├── analysis/            Configuration comparison, Public vs Private, error cases
+│   └── insights/            Association-rule tables, cluster tables, baseline scores
+├── submissions/             final/, history/, registry.csv — see submissions/README.md
+├── docs/                    Experiment log and the hand-overs
+├── reports/                 Final report
+└── tests/                   Unit tests of the main pipeline (metric, submission file)
 ```
 
-## Tái lập
+## Reproduction
 
-### 1. Môi trường
+### 1. Environment
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-- Phần phân tích chạy trên CPU, đã kiểm tra với Python 3.13 và đúng các phiên bản trong `requirements.txt`. **`scikit-learn==1.6.1` là bắt buộc** để tạo lại fold giống hệt.
-- Phần train chạy trên Kaggle với thư viện có sẵn. Lần chạy của bản final dùng torch 2.11.0+cu130 và transformers 5.20.2 (ghi trong `results/model/manifest.json`).
-- Seed: train dùng 42, 123, 456, 7, 2024, 31337, 777, 1001 (seed thực của mỗi mô hình = seed + 1000 × fold); fold dùng `random_state=42`; đánh giá OOF dùng seed lấy mẫu 42 và 137; KMeans dùng `random_state=42`.
+- The analysis part runs on CPU and was checked with Python 3.13 and the exact versions in `requirements.txt`. **`scikit-learn==1.6.1` is required** to recreate the folds identically.
+- Training runs on Kaggle with the preinstalled libraries. The final-submission run used torch 2.11.0+cu130 and transformers 5.20.2 (recorded in `results/model/manifest.json`).
+- Seeds: training uses 42, 123, 456, 7, 2024, 31337, 777, 1001 (the actual seed of each model = seed + 1000 × fold); folds use `random_state=42`; OOF evaluation uses sampling seeds 42 and 137; KMeans uses `random_state=42`.
 
-### 2. Fold
+### 2. Folds
 
 ```bash
-python scripts/make_folds.py        # kỳ vọng: "Khớp với data/folds/bge_oof_folds.csv: 100.0%"
+python scripts/make_folds.py        # expected: "Match with data/folds/bge_oof_folds.csv: 100.0%"
 ```
 
 ### 3. Train (Kaggle, GPU)
 
-1. Tạo một Kaggle Dataset ở chế độ **Private**, gồm `data/train.csv`, `data/Test.csv` và `data/folds/bge_oof_folds.csv`.
-2. Import [`notebooks/02_train_specter2_e4_8seed_kaggle.ipynb`](notebooks/02_train_specter2_e4_8seed_kaggle.ipynb), Add Input là dataset vừa tạo.
-3. Settings: Accelerator **GPU T4 x1**, **Internet On** (để tải SPECTER2 từ Hugging Face).
-4. **Save Version → Save & Run All**. Lần chạy ngày 06/12 mất **1.84 giờ** cho 120 lượt train (3 cấu hình epoch × 8 seed × 5 fold). Muốn chỉ tái tạo bản final thì đặt `EPOCH_CONFIGS = [4]` để giảm còn 40 lượt.
-5. Tải `co3029_epochs_seeds_results.zip` từ tab Output và giải nén: thư mục `runs/` → `results/model/runs/`, các file trong `results/` → `results/model/`, file `submission_title_e4_8seed_top358.csv` → `submissions/final/`.
+1. Create a Kaggle Dataset in **Private** mode, containing `data/train.csv`, `data/Test.csv`, and `data/folds/bge_oof_folds.csv`.
+2. Import [`notebooks/02_train_specter2_e4_8seed_kaggle.ipynb`](notebooks/02_train_specter2_e4_8seed_kaggle.ipynb). Add Input is the dataset just created.
+3. Settings: Accelerator **GPU T4 x1**, **Internet On** (to download SPECTER2 from Hugging Face).
+4. **Save Version → Save & Run All**. The run on 2026-12-06 took **1.84 hours** for 120 training runs (3 epoch configurations × 8 seeds × 5 folds). To reproduce only the final submission, set `EPOCH_CONFIGS = [4]`, which reduces this to 40 runs.
+5. Download `co3029_epochs_seeds_results.zip` from the Output tab and extract it: the `runs/` directory → `results/model/runs/`, the files in `results/` → `results/model/`, and the file `submission_title_e4_8seed_top358.csv` → `submissions/final/`.
 
-### 4. Đánh giá, phân tích và kiểm tra (CPU, dưới 1 phút)
+### 4. Evaluation, analysis, and checks (CPU, under 1 minute)
 
 ```bash
 python scripts/analyze_epochs_seeds.py
@@ -109,43 +109,43 @@ python scripts/simulate_public_noise.py
 python scripts/insight_rules_clusters.py
 python scripts/export_taught_baselines.py
 python scripts/validate_submission.py --submission submissions/final/submission_title_e4_8seed_top358.csv --test data/Test.csv
-pytest -q               # 12 passed nếu chưa cài torch; 22 passed nếu có torch và transformers
+pytest -q               # 12 passed if torch is not installed; 22 passed if torch and transformers are installed
 ```
 
-Kết quả kỳ vọng (từ các file `.npz` có sẵn trong repo):
+Expected results (from the `.npz` files already in the repo):
 
-| Đại lượng | Giá trị | Ở đâu |
+| Quantity | Value | Where |
 |---|---|---|
-| OOF e4_8seed (seed lấy mẫu 42 / 137) | 0.62762 / 0.62639 | `results/analysis/configs.csv` |
-| Δ e4_8seed so với mốc e3_3seed | +0.00259 / +0.00275, thắng 3/5 fold | như trên |
-| Tương quan chênh lệch Public–Private | 0.056 | `analysis/public_private.json` |
-| Độ lệch chuẩn điểm Public (298 bài) | 0.0215 | output `simulate_public_noise.py` |
-| Apriori / KMeans (OOF, seed 42) | Apriori 0.5606 (giống nhau trên mọi nền tảng); KMeans ≈ 0.533 trên Linux, 0.528 trên Windows | `results/insights/rule_recommender_scores.csv`, output `export_taught_baselines.py` |
-| Bản final chính khác bản phụ | 13 bài vào / 13 bài ra | `analysis/test_differences.csv` |
+| OOF e4_8seed (sampling seed 42 / 137) | 0.62762 / 0.62639 | `results/analysis/configs.csv` |
+| Δ e4_8seed versus the e3_3seed baseline | +0.00259 / +0.00275, wins 3/5 folds | same as above |
+| Correlation of the Public–Private gap | 0.056 | `analysis/public_private.json` |
+| Standard deviation of the Public score (298 papers) | 0.0215 | output of `simulate_public_noise.py` |
+| Apriori / KMeans (OOF, seed 42) | Apriori 0.5606 (matches across platforms); KMeans ≈ 0.533 on Linux, 0.528 on Windows | `results/insights/rule_recommender_scores.csv`, output of `export_taught_baselines.py` |
+| Primary final submission differs from the secondary final submission | 13 papers in / 13 papers out | `analysis/test_differences.csv` |
 
-Bảng trong `results/insights/` được tạo trên Linux (Python 3.13, đúng phiên bản trong `requirements.txt`). Phần KMeans/SVD có thể lệch nhẹ giữa các nền tảng: vài bài ở ranh giới đổi cụm, silhouette lệch khoảng ±0.01; kết luận theo cụm không đổi. Chạy lại script sẽ ghi đè bảng đã commit; khôi phục bằng `git checkout -- results/insights`.
+The tables in `results/insights/` were created on Linux (Python 3.13, versions in `requirements.txt`). KMeans/SVD can shift slightly across platforms: a few boundary papers change cluster, silhouette about ±0.01; cluster conclusions unchanged. Rerunning the script overwrites committed tables; restore with `git checkout -- results/insights`.
 
-### 5. Kiểm tra file nộp
+### 5. Checking the submission file
 
-Dùng `scripts/validate_submission.py` như trên (kỳ vọng `VALID: 596 unique test IDs`). SHA-256 của hai bản final nằm trong [`submissions/final/manifest.json`](submissions/final/manifest.json).
+Use `scripts/validate_submission.py` as above (expected `VALID: 596 unique test IDs`). The SHA-256 of the two final submissions is in [`submissions/final/manifest.json`](submissions/final/manifest.json).
 
-## Đánh giá cục bộ
+## Local evaluation
 
-- **OOF theo tỷ lệ venue của test:** từ dự đoán OOF của các bài thuộc 4 venue có trong test, rút 500 danh sách × 596 bài theo đúng số bài mỗi venue của test (seed 42 và 137), chọn top 358, chấm bằng metric chính thức trên hai nửa 298 bài (giống Public/Private) rồi lấy trung bình. Mọi phương án được so sánh trên **cùng** các danh sách này.
-- **Outer fold:** điểm riêng của từng fold, dùng để đếm số fold thắng.
-- **Tiêu chí nhận một phương án (đặt trước khi chạy):** Δ ≥ +0.001 ở **cả hai** seed lấy mẫu **và** thắng ≥ 3/5 fold so với phương án đang dùng.
-- Metric được cài trong [`src/metrics.py`](src/metrics.py) và được kiểm tra bằng `tests/test_metrics.py`.
+- **Venue-matched OOF:** from the OOF predictions of the papers that belong to the 4 venues present in the test set, draw 500 lists × 596 papers matching the test set's paper count per venue (sampling seeds 42 and 137), select the top 358, score them with the official metric on two halves of 298 papers (like Public/Private), then take the mean. Every option is compared on the **same** lists.
+- **Outer fold:** each fold's own score, used to count how many folds are won.
+- **Acceptance criterion for an option (set before the run):** Δ ≥ +0.001 on **both** sampling seeds **and** wins ≥ 3/5 folds against the option currently in use.
+- The metric is implemented in [`src/metrics.py`](src/metrics.py) and checked by `tests/test_metrics.py`.
 
-## Phần cứng, thời gian và giới hạn
+## Hardware, time, and limits
 
-- Train: Kaggle GPU T4, khoảng 1.8 giờ. Phân tích: CPU, dưới 1 phút.
-- Train lại trên GPU có thể làm điểm lệch nhỏ, do tính toán trên CUDA không hoàn toàn tất định. Muốn khớp đúng từng byte thì dùng các file `.npz` và CSV đã lưu.
-- Notebook cần Internet để tải SPECTER2.
-- **Bản final phụ (0.66879) không tái lập hoàn toàn được từ repo:** nó dùng kết quả OOF của các lần chạy trước, lưu ngoài repo. Quy trình tạo ra nó được ghi trong [nhật ký thử nghiệm](docs/experiment_log.md).
-- **Dùng metadata của test không kèm nhãn:** phân tích KMeans fit TF-IDF trên tiêu đề của cả train và test. Pipeline chính không dùng thông tin này.
+- Training: Kaggle GPU T4, about 1.8 hours. Analysis: CPU, under 1 minute.
+- Retraining on a GPU can shift the scores slightly, because computation on CUDA is not fully deterministic. To match byte for byte, use the saved `.npz` and CSV files.
+- The notebook needs Internet to download SPECTER2.
+- **The secondary final submission (0.66879) cannot be fully reproduced from the repo:** it uses OOF results from earlier runs, stored outside the repo. The procedure that produced it is recorded in the [experiment log](docs/experiment_log.md).
+- **Using test metadata without labels:** the KMeans analysis fits TF-IDF on the titles of both train and test. The main pipeline does not use this information.
 
-## Tài liệu
+## Documentation
 
-- [Bàn giao 06/12/2026](docs/handoffs/2026-12-06_handoff.md): thử nghiệm epoch/seed, phân tích nhiễu Public, Apriori, KMeans, các quyết định đã chốt.
-- [Bàn giao 05/12/2026](docs/handoffs/2026-12-05_handoff.md) và [nhật ký thử nghiệm](docs/experiment_log.md): toàn bộ các hướng đã thử trước đó.
-- [`data/README.md`](data/README.md): nguồn dữ liệu, cách đọc, fold, dữ liệu bên ngoài.
+- [Hand-over 2026-12-06](docs/handoffs/2026-12-06_handoff.md): epoch/seed experiments, Public noise analysis, Apriori, KMeans, and the decisions that were locked in.
+- [Hand-over 2026-12-05](docs/handoffs/2026-12-05_handoff.md) and the [experiment log](docs/experiment_log.md): every direction tried before that.
+- [`data/README.md`](data/README.md): the data source, how to read the data, the folds, and external data.

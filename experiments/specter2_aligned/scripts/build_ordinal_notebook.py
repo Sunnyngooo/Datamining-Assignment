@@ -41,11 +41,11 @@ def make_notebook():
                    "language": "python", "sourceType": "notebook"},
     })
     nb.cells = [
-        nbformat.v4.new_markdown_cell("""# SPECTER2 ordinal với 5 fold
+        nbformat.v4.new_markdown_cell("""# SPECTER2 ordinal with 5 folds
 
-Dự đoán bốn xác suất vượt ngưỡng nhãn từ 1 đến 4, rồi lấy trung bình để xếp hạng theo gain kỳ vọng. Mỗi fold chạy ba epoch với một seed. Dữ liệu và fold lấy từ bundle đã xác thực.
+Predict four probabilities of crossing the label thresholds from 1 to 4, then average them to rank by expected gain. Each fold runs three epochs with one seed. Data and folds come from the verified bundle.
 
-Bản so sánh dùng 80% điểm SPECTER2 title và 20% điểm ordinal, cùng chọn 358 bài. Notebook đối chiếu trên OOF và xuất CSV khi vượt mốc đã đặt ở cả hai cách lấy mẫu và ít nhất bốn fold. Xem `ordinal_decision.json` trong Output.
+The comparison uses 80% SPECTER2 title score and 20% ordinal score, and both select 358 papers. The notebook compares them on OOF and writes a CSV when the preset bar is cleared on both sampling methods and at least four folds. See `ordinal_decision.json` in Output.
 """),
         gpu.cells[1],
         gpu.cells[2],

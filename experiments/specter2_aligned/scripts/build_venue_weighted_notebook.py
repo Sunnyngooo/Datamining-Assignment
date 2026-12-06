@@ -17,11 +17,11 @@ SLUG = "lancheese1906/co3029-specter-venue-weighted"
 def main():
     source = Path(__file__).with_name("train_venue_weighted_specter.py").read_text(encoding="utf-8")
     nb = nbformat.read(ROOT / "experiments/specter2_aligned/notebooks/losses_and_calibration/train_aligned_specter_ordinal_kaggle.ipynb", as_version=4)
-    nb.cells[0].source = """# SPECTER2 cân trọng số venue
+    nb.cells[0].source = """# SPECTER2 with venue loss weights
 
-Mỗi fold chạy hai lượt từ cùng model revision và seed. Hai lượt dùng cùng title và metadata, cùng loss và 3 epoch. Chỉ một lượt cân trọng số loss theo căn bậc hai của tỷ lệ venue trong test chia cho tỷ lệ trong fold fit.
+Each fold runs two passes from the same model revision and seed. Both passes use the same title and metadata, the same loss and 3 epochs. Only one pass weights the loss by the square root of the test venue rate divided by the fit-fold venue rate.
 
-Fine-tune hai lớp cuối và hai head. Notebook giữ dự đoán OOF và test của cả hai lượt trong thư mục Output `venue_results` để so sánh với bản xếp lại 0.66879 trên máy local.
+Fine-tune the last two layers and both heads. The notebook keeps the OOF and test predictions of both passes in the Output directory `venue_results` so they can be compared with the 0.66879 reranked submission on a local machine.
 """
     nb.cells[4].source = """from pathlib import Path
 import os, subprocess, sys

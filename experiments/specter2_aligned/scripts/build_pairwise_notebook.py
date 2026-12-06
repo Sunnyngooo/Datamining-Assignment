@@ -18,11 +18,11 @@ HERE = Path(__file__).resolve().parent
 def build():
     notebook = make_notebook()
     script = (HERE / "train_pairwise_deberta.py").read_text(encoding="utf-8")
-    notebook.cells[0].source = """# DeBERTa pairwise trên 5 fold
+    notebook.cells[0].source = """# DeBERTa pairwise on 5 folds
 
-Mỗi bài được mã hóa độc lập từ title, venue và year. Trong lúc train, loss học thứ tự giữa các bài có nhãn khác nhau và ưu tiên cặp cùng venue. Khi dự đoán, model chấm từng bài một.
+Each paper is encoded on its own from title, venue and year. During training the loss learns the order between papers with different labels and prefers same-venue pairs. At prediction time the model scores one paper at a time.
 
-Hai lớp cuối của DeBERTa được fine-tune trong 3 epoch. Các fold dùng chung bundle dữ liệu và tách các bản ghi có chung DOI với validation khỏi tập fit. Kết quả cuối so sánh model độc lập và một bản ghép 75% điểm title SPECTER2 + 25% DeBERTa, cùng chọn 358 bài. Xem `pairwise_decision.json` trong Output.
+The last two DeBERTa layers are fine-tuned for 3 epochs. The folds share one data bundle and keep records that share a DOI with validation out of the fit set. The final result compares the standalone model with a blend of 75% SPECTER2 title score + 25% DeBERTa, both selecting 358 papers. See `pairwise_decision.json` in Output.
 """
     # Kaggle torch remains in place. Hugging Face's DeBERTa tokenizer reads SentencePiece.
     setup = notebook.cells[3]

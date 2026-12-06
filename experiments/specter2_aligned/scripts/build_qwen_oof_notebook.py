@@ -17,7 +17,7 @@ def main():
     source = ROOT.joinpath("experiments/specter2_aligned/scripts/train_qwen_paper_oof.py").read_text(encoding="utf-8")
     cells = [{"cell_type": "markdown", "metadata": {}, "source": [
         "# Qwen2.5-3B QLoRA — 5 fold CO3029\n",
-        "So sánh title, ba hàng xóm có nhãn từ tập fit và kNN độc lập. Các file lưu xác suất cho cả năm nhãn.\n"]}]
+        "Compare the title, three labelled neighbours from the fit set, and a standalone kNN. The files store probabilities for all five labels.\n"]}]
     blocks = [
         '''from pathlib import Path
 from hashlib import sha256

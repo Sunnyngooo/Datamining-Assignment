@@ -26,9 +26,9 @@ def main():
         stage_name = "codex_specter_hard_pairs"
     source = Path(__file__).with_name("train_class_distribution.py").read_text(encoding="utf-8")
     nb = nbformat.read(ROOT / "experiments/specter2_aligned/notebooks/losses_and_calibration/train_aligned_specter_ordinal_kaggle.ipynb", as_version=4)
-    nb.cells[0].source = """# SPECTER2 dự đoán phân phối năm nhãn
+    nb.cells[0].source = """# SPECTER2 predicts the five-label distribution
 
-Fine-tune adapter phân loại và bốn lớp encoder cuối. Head softmax dự đoán đồng thời năm nhãn. Loss gồm cross-entropy và loss phụ cho bốn ngưỡng thứ tự. Chạy 5 fold × 3 epoch, một seed mỗi fold. Output gồm phân phối nhãn OOF và test theo từng fold.
+Fine-tune the classification adapter and the last four encoder layers. A softmax head predicts all five labels at once. The loss is cross-entropy plus an auxiliary loss on the four ordinal thresholds. Run 5 folds × 3 epochs, one seed per fold. The output is the OOF and test label distribution for each fold.
 """
     setup = nb.cells[3].source
     nb.cells[3].source = setup.replace("'transformers==4.46.3'", "'transformers==4.45.2', 'adapters==1.0.1'")
@@ -73,9 +73,9 @@ assert len(signatures) == 1
 print('Complete: five validated grade distributions.', flush=True)
 """
     if args.hard_pairs:
-        nb.cells[0].source = """# SPECTER2 học từ cặp tiêu đề gần và khác nhãn
+        nb.cells[0].source = """# SPECTER2 learns from nearby titles with different labels
 
-Fine-tune toàn bộ SPECTER2 trong 5 fold × 3 epoch. Tạo cặp trong tập fit theo cosine TF-IDF của title, cùng venue và một bài nhãn 1 đối diện một bài nhãn từ 3 trở lên. Model học phân phối năm nhãn và thêm loss xếp cặp cho các cặp đã ghép. File OOF và test giữ phân phối đầy đủ theo từng fold.
+Fine-tune all of SPECTER2 for 5 folds × 3 epochs. Build pairs inside the fit set by title TF-IDF cosine, the same venue, and a label-1 paper opposite a paper with label 3 or higher. The model learns the five-label distribution and adds a pairwise ranking loss for the paired papers. The OOF and test files keep the full distribution for each fold.
 """
         worker = nb.cells[5]
         assert "    proc = subprocess.Popen" in worker.source

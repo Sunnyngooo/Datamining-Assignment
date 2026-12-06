@@ -75,7 +75,7 @@ def _source_files() -> list[tuple[str, Path]]:
         (f"project/{relative}", PROJECT_ROOT / relative)
         for relative in relative_paths
     ]
-    # Giữ nguyên đường dẫn bên trong bundle để các notebook Kaggle cũ vẫn chạy được.
+    # Keep the paths inside the bundle unchanged so the existing Kaggle notebooks still run.
     files.append((
         "project/scripts/train_aligned_oof_specter.py",
         PROJECT_ROOT / "experiments" / "specter2_aligned" / "scripts" / "train_aligned_oof_specter.py",

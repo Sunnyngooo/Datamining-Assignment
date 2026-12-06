@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-TEST_VENUE_COUNTS = {"cav": 221, "lics": 187, "kr": 151, "lpnmr": 37}   # số bài mỗi venue trong Test.csv
+TEST_VENUE_COUNTS = {"cav": 221, "lics": 187, "kr": 151, "lpnmr": 37}   # papers per venue in Test.csv
 N_SELECT, N_ITER, SEED = 358, 3000, 0
 
 
@@ -41,7 +41,7 @@ def main() -> None:
     oof = pd.read_csv(args.oof)
     oof = oof[oof["venue"].isin(TEST_VENUE_COUNTS)].reset_index(drop=True)
     rng = np.random.default_rng(SEED)
-    s = oof["priority_score"].to_numpy(float) + rng.uniform(0, 1e-6, len(oof))   # phá hòa điểm
+    s = oof["priority_score"].to_numpy(float) + rng.uniform(0, 1e-6, len(oof))   # tie-break
     y = oof["Label"].to_numpy()
     venues = oof["venue"].to_numpy()
 
@@ -52,12 +52,12 @@ def main() -> None:
         ss, yy = s[idx], y[idx]
         thr = np.sort(ss)[-N_SELECT]
         pr = np.where(ss >= thr, ss, 0)
-        half = rng.permutation(len(idx))[: len(idx) // 2]          # một nửa ngẫu nhiên = "Public"
+        half = rng.permutation(len(idx))[: len(idx) // 2]          # a random half = "Public"
         base = score(pr[half], yy[half])
         public_scores.append(base)
         sel, uns = np.flatnonzero(pr > 0), np.flatnonzero(pr == 0)
         for m in deltas:
-            # đổi m bài sát ngưỡng: bỏ m bài thấp nhất trong danh sách, thêm m bài cao nhất ngoài danh sách
+            # swap m papers near the threshold: drop the m lowest in the list, add the m highest outside the list
             lo = sel[np.argsort(ss[sel])[: 3 * m]]
             hi = uns[np.argsort(-ss[uns])[: 3 * m]]
             out, inn = rng.choice(lo, m, replace=False), rng.choice(hi, m, replace=False)

@@ -1,30 +1,30 @@
-# Dữ liệu
+# Data
 
-| Đường dẫn | Nội dung | Dùng bởi |
+| Path | Contents | Used by |
 |---|---|---|
-| `raw/` | File gốc tải từ Kaggle (`train.csv`, `Test.csv`, `Submission.csv`), dòng kết thúc CRLF. **Không sửa.** | Lưu làm bản gốc |
-| `train.csv`, `Test.csv`, `Submission.csv` | Cùng nội dung với `raw/`, chỉ đổi kết thúc dòng sang LF | Toàn bộ code (`src/data/data.py`) |
-| `folds/bge_oof_folds.csv` | **5 fold chính** (cột `id`, `fold` = 1–5) | Pipeline chính và mọi thử nghiệm "aligned" |
-| `folds/folds.csv` | Fold cũ (0–4, chia khác) từ notebook chuẩn bị dữ liệu đầu tiên | Một số notebook thử nghiệm cũ |
-| `cleaned/` | Dữ liệu đã làm sạch kèm abstract lấy từ Semantic Scholar (`abstracts_cache.jsonl`). Giữ ở `data/` vì notebook của `lexical_and_stacking`, `specter2_first_runs` và script của `specter2_aligned` cùng đọc. | Các thử nghiệm abstract (không dùng trong pipeline chính) |
+| `raw/` | Original files downloaded from Kaggle (`train.csv`, `Test.csv`, `Submission.csv`), with CRLF line endings. **Do not edit.** | Kept as the original copy |
+| `train.csv`, `Test.csv`, `Submission.csv` | The same contents as `raw/`, with only the line endings changed to LF | All of the code (`src/data/data.py`) |
+| `folds/bge_oof_folds.csv` | **5 main folds** (columns `id`, `fold` = 1–5) | The main pipeline and every "aligned" experiment |
+| `folds/folds.csv` | Old folds (0–4, a different split) from the first data-preparation notebook | Some old experiment notebooks |
+| `cleaned/` | Cleaned data with abstracts fetched from Semantic Scholar (`abstracts_cache.jsonl`). Kept under `data/` because the notebooks of `lexical_and_stacking` and `specter2_first_runs`, and the scripts of `specter2_aligned`, all read it. | The abstract experiments (not used in the main pipeline) |
 
-## Đọc dữ liệu
+## Reading the data
 
-Luôn đọc bằng `src.data.data.load_input`. `Test.csv` có **485 dòng** mà danh sách tác giả không nằm trong ngoặc kép, nên bị tách thành nhiều cột. Hàm này ghép lại các dòng đó: tìm đúng một cặp venue/năm làm mốc và kiểm tra cột cuối là DOI hoặc URL. File không khớp định dạng sẽ báo lỗi thay vì đọc sai im lặng.
+Always read with `src.data.data.load_input`. `Test.csv` has **485 rows** whose author list is not inside quotes, so those rows are split into extra columns. This function reassembles those rows: it finds exactly one venue/year pair to use as the anchor and checks that the last column is a DOI or URL. A file that does not match the format raises an error instead of being read incorrectly in silence.
 
-## Fold
+## Folds
 
-`folds/bge_oof_folds.csv` = `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)`, phân tầng theo `Label` và nhóm theo tiêu đề đã chuẩn hóa (tiêu đề trống thì mỗi bài một nhóm). Nhờ vậy các bài trùng tiêu đề không bao giờ nằm ở cả phần học lẫn phần chấm thử. Tạo lại hoặc kiểm tra:
+`folds/bge_oof_folds.csv` = `StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)`, stratified by `Label` and grouped by the normalized title (if the title is empty, each paper is its own group). Papers with a duplicate title therefore never sit in both the training portion and the held-out scoring portion. Recreate or check:
 
 ```bash
-python scripts/make_folds.py           # kiểm tra file đang có
-python scripts/make_folds.py --write   # ghi lại file
+python scripts/make_folds.py           # check the file that is already there
+python scripts/make_folds.py --write   # rewrite the file
 ```
 
-Cần đúng `scikit-learn==1.6.1`; với phiên bản này file được tái tạo giống hệt từng byte.
+The exact version `scikit-learn==1.6.1` is required; with this version the file is reproduced identically, byte for byte.
 
-## Dữ liệu bên ngoài
+## External data
 
-- Mô hình ngôn ngữ huấn luyện sẵn `allenai/specter2_base` (Hugging Face, revision `3447645e1def9117997203454fa4495937bfbd83`), tải khi chạy notebook.
-- Abstract trong `cleaned/` (Semantic Scholar API) và dữ liệu OpenAlex chỉ dùng trong các thử nghiệm đã loại; pipeline chính không dùng.
-- Phân tích KMeans fit TF-IDF trên tiêu đề của cả train và test (không dùng nhãn). Rules của môn yêu cầu khai báo việc dùng metadata của test như vậy.
+- The pretrained language model `allenai/specter2_base` (Hugging Face, revision `3447645e1def9117997203454fa4495937bfbd83`), downloaded when the notebook runs.
+- The abstracts in `cleaned/` (Semantic Scholar API) and the OpenAlex data are used only in the archived (rejected) experiments; the main pipeline does not use them.
+- The KMeans analysis fits TF-IDF on the titles of both train and test (labels are not used). The course Rules require this use of test metadata to be declared.

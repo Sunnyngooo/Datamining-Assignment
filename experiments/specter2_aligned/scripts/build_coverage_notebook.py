@@ -16,9 +16,9 @@ SLUG = "lancheese1906/co3029-specter-coverage"
 def main():
     source = Path(__file__).with_name("train_specter_coverage.py").read_text(encoding="utf-8")
     nb = nbformat.read(ROOT / "experiments/specter2_aligned/notebooks/losses_and_calibration/train_aligned_specter_ordinal_kaggle.ipynb", as_version=4)
-    nb.cells[0].source = """# SPECTER2 chuyên chọn bài đáng đọc
+    nb.cells[0].source = """# SPECTER2 specialised for selecting worthwhile papers
 
-Fine-tune hai lớp cuối SPECTER2 với mục tiêu nhị phân `Label > 1`. Dùng cùng bundle và 5 fold của bản title, loại DOI trùng với validation khỏi tập fit và train 3 epoch. Output gồm xác suất OOF và test của từng fold để đánh giá bước chọn bài riêng khỏi bước xếp thứ tự.
+Fine-tune the last two SPECTER2 layers with the binary target `Label > 1`. Use the same bundle and 5 folds as the title submission, drop DOIs that also appear in validation from the fit set, and train for 3 epochs. The output is the OOF and test probability of each fold, so the selection step can be scored apart from the ranking step.
 """
     nb.cells[4].source = """from pathlib import Path
 import os, subprocess, sys

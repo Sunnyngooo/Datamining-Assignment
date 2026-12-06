@@ -1,4 +1,4 @@
-cluster,chủ đề (từ đặc trưng),n_train,n_test,tỷ lệ đáng đọc,nhãn TB,tỷ lệ được chọn,chọn nhầm (nhãn 1 trong số được chọn),bỏ sót (đáng đọc bị loại),lệch dự đoán (gain dự đoán - thật)
+cluster,topic (characteristic terms),n_train,n_test,worthwhile rate,mean label,selection rate,false selection (label 1 among selected),missed worthwhile paper,prediction bias (predicted gain - true)
 6,"answer, set, answer set, set programming, programming, set program",54,24,0.963,3.944,0.907,0.0,0.058,0.027
 3,"logic, logic programming, programming, description, description logic, first-order",172,46,0.82,2.773,0.89,0.124,0.05,0.038
 14,"reasoning, automated, agent, representation, stream, contextual",87,30,0.782,2.816,0.839,0.164,0.103,0.02

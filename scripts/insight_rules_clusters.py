@@ -35,13 +35,13 @@ from src.data.data import load_input  # noqa: E402
 TEST_VENUES = ["cav", "lics", "kr", "lpnmr"]
 N_SELECT, N_TEST_ROWS = 358, 596
 SEED = 42
-MIN_ITEM_DF = 15          # một từ/cụm từ phải xuất hiện trong >= 15 tiêu đề mới thành item
-MIN_RULE_COUNT = 15       # luật phải dựa trên >= 15 bài
+MIN_ITEM_DF = 15          # a word or phrase must appear in >= 15 titles before it becomes an item
+MIN_RULE_COUNT = 15       # a rule must be based on >= 15 papers
 N_CLUSTERS = 16
 SVD_DIMS = 30
 FRONTMATTER = {"proceeding", "conference", "international", "symposium", "workshop", "annual",
                "volume", "july", "june", "august", "cav", "lics", "ieee", "acm", "lncs", "edition",
-               "computer"}  # "Computer Aided Verification - 3xth International Conference" (tên kỷ yếu)
+               "computer"}  # "Computer Aided Verification - 3xth International Conference" (proceedings title)
 EXTRA_STOP = {"using", "based", "via", "towards", "toward", "new", "approach", "approaches",
               "study", "case", "paper", "results", "revisited", "short", "extended", "abstract"}
 STOP = set(ENGLISH_STOP_WORDS) | EXTRA_STOP
@@ -88,7 +88,7 @@ def tokens(title: str) -> list[str]:
     for w in words:
         w = w.strip("-")
         if len(w) > 4 and w.endswith("s") and not w.endswith(("ss", "is", "us")):
-            w = w[:-1]                         # gộp số nhiều đơn giản: networks → network
+            w = w[:-1]                         # simple plural fold: networks → network
         if len(w) >= 3 and w not in STOP:
             out.append(w)
     return out
@@ -123,19 +123,19 @@ def mine_rules(onehot: pd.DataFrame) -> pd.DataFrame:
     rules = association_rules(freq, metric="confidence", min_threshold=0.0)
     rules = rules[rules["consequents"].isin([frozenset({"WORTH"}), frozenset({"SKIP"})])]
     rules = rules[~rules["antecedents"].map(lambda a: bool(a & {"WORTH", "SKIP"}))]
-    # bỏ luật chỉ gồm venue (đó là tỷ lệ nền theo venue, không phải chủ đề)
+    # drop rules that contain only the venue (that is the venue base rate, not a topic)
     rules = rules[rules["antecedents"].map(lambda a: any(not x.startswith("venue=") for x in a))]
     rules = rules.assign(
         target=rules["consequents"].map(lambda c: next(iter(c))),
         antecedent=rules["antecedents"].map(lambda a: " + ".join(sorted(a))),
         n=(rules["support"] * len(onehot)).round().astype(int),
     )
-    # bỏ luật thừa: vừa có cụm 2 từ vừa có chính từ đơn của nó ("answer + answer set")
+    # drop redundant rules that contain both a bigram and its own unigram ("answer + answer set")
     def redundant(a):
         bigrams = [x for x in a if " " in x]
         return any(w in a for b in bigrams for w in b.split())
     rules = rules[~rules["antecedents"].map(redundant)]
-    # bỏ luật không cải thiện: có luật con (ít điều kiện hơn) cùng đích với độ tin cậy gần bằng
+    # drop rules that do not improve: a child rule (fewer conditions) has the same target and nearly the same confidence
     best = {}
     for a, t, c in zip(rules["antecedents"], rules["target"], rules["confidence"]):
         best[(a, t)] = c
@@ -149,7 +149,7 @@ def mine_rules(onehot: pd.DataFrame) -> pd.DataFrame:
 
 
 def rule_score(onehot: pd.DataFrame, rules: pd.DataFrame, base: pd.Series) -> np.ndarray:
-    """Itemset-based recommender: P(worth) = trung bình độ tin cậy của các luật khớp (luật SKIP → 1 - conf)."""
+    """Itemset-based recommender: P(worth) = mean confidence of the matching rules (a SKIP rule contributes 1 - conf)."""
     est = np.zeros(len(onehot)); cnt = np.zeros(len(onehot))
     for _, r in rules.iterrows():
         cols = r["antecedent"].split(" + ")
@@ -157,7 +157,7 @@ def rule_score(onehot: pd.DataFrame, rules: pd.DataFrame, base: pd.Series) -> np
             continue
         m = onehot[cols].all(axis=1).to_numpy()
         p = r["confidence"] if r["target"] == "WORTH" else 1 - r["confidence"]
-        w = abs(np.log(r["lift"]))           # luật càng "lệch nền" càng nặng ký
+        w = abs(np.log(r["lift"]))           # a rule that departs further from the base rate gets more weight
         est[m] += w * p; cnt[m] += w
     fallback = base.to_numpy()
     return np.where(cnt > 0, (est + fallback * 0.5) / (cnt + 0.5), fallback)
@@ -170,7 +170,7 @@ def main() -> None:
     ap.add_argument("--test", type=Path, default=PROJECT_ROOT / "data" / "Test.csv")
     ap.add_argument("--folds", type=Path, default=PROJECT_ROOT / "data" / "folds" / "bge_oof_folds.csv")
     ap.add_argument("--oof", type=Path, default=PROJECT_ROOT / "results/model/oof_title_e4_8seed.csv",
-                    help="OOF CSV với cột id, raw_gain")
+                    help="OOF CSV with columns id, raw_gain")
     ap.add_argument("--out", type=Path, default=PROJECT_ROOT / "results" / "insights")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
@@ -185,14 +185,14 @@ def main() -> None:
     tv = train[train["venue"].isin(TEST_VENUES)].reset_index(drop=True)
     labels, venue = tv["Label"].to_numpy(), tv["venue"].to_numpy()
     test_counts = test["venue"].value_counts().reindex(TEST_VENUES).fillna(0).astype(int).to_dict()
-    print(f"{len(tv)} bài train thuộc venue của test; tỷ lệ đáng đọc nền = {(labels > 1).mean():.3f}")
+    print(f"{len(tv)} train papers in the test venues; worthwhile base rate = {(labels > 1).mean():.3f}")
 
     # ============ 1. Apriori ============
     onehot, vocab = build_transactions(tv)
-    print(f"{len(vocab)} item từ/cụm từ (xuất hiện >= {MIN_ITEM_DF} tiêu đề)")
+    print(f"{len(vocab)} word/phrase items (appearing in >= {MIN_ITEM_DF} titles)")
     rules_all = mine_rules(onehot)
 
-    # Độ ổn định: khai phá trên 4 fold, đo lại độ tin cậy trên fold còn lại
+    # Stability: mine on 4 folds, remeasure confidence on the held-out fold
     held = []
     oof_rule_score = np.zeros(len(tv))
     for f in range(1, 6):
@@ -211,8 +211,8 @@ def main() -> None:
     held = pd.DataFrame(held)
     stab = (held.groupby(["antecedent", "target"])[["fold", "fit_conf", "held_conf"]]
                 .apply(lambda g: pd.Series({"folds_found": g["fold"].nunique(),
-                                            "fit_conf": g["fit_conf"].mean(),      # độ tin cậy trên 4 fold dùng để khai phá
-                                            "held_conf": g["held_conf"].mean()}))  # đo lại trên fold giữ riêng
+                                            "fit_conf": g["fit_conf"].mean(),      # confidence on the 4 folds used for mining
+                                            "held_conf": g["held_conf"].mean()}))  # remeasured on the held-out fold
                 .reset_index())
     rules_all = rules_all.merge(stab, on=["antecedent", "target"], how="left")
     rules_all["folds_found"] = rules_all["folds_found"].fillna(0).astype(int)
@@ -227,23 +227,23 @@ def main() -> None:
     for name, mask in groups.items():
         t = stable[mask].sort_values(["lift", "n"], ascending=False).drop_duplicates("antecedent")
         t.round(3).to_csv(args.out / f"rules_{name}.csv", index=False, lineterminator="\n")
-        print(f"\nLuật ổn định — {name} ({len(t)} luật, top 12 theo lift):")
+        print(f"\nStable rules — {name} ({len(t)} rules, top 12 by lift):")
         print(t.head(12)[["antecedent", "n", "confidence", "lift", "fit_conf", "held_conf", "held_lift"]].round(3).to_string(index=False))
     rules_all.round(4).to_csv(args.out / "rules_all.csv", index=False, lineterminator="\n")
 
-    # Recommender chỉ dựa trên luật (baseline của phương pháp itemset), chấm bằng metric của đề
+    # Rule-only recommender (itemset-method baseline), scored with the assignment metric
     tv["rule_score"] = oof_rule_score
     venue_base = tv.groupby("venue")["Label"].apply(lambda x: (x > 1).mean())
     baselines = {
-        "chỉ tỷ lệ nền theo venue": tv["venue"].map(venue_base).to_numpy() + np.random.default_rng(SEED).uniform(0, 1e-6, len(tv)),
-        "luật kết hợp (Apriori)": oof_rule_score,
+        "venue base rate only": tv["venue"].map(venue_base).to_numpy() + np.random.default_rng(SEED).uniform(0, 1e-6, len(tv)),
+        "association rules (Apriori)": oof_rule_score,
         "SPECTER2 e4_8seed": tv["raw_gain"].to_numpy(),
     }
     rank = lambda x: pd.Series(x).rank(pct=True).to_numpy()
-    baselines["90% SPECTER2 + 10% luật (rank)"] = 0.9 * rank(baselines["SPECTER2 e4_8seed"]) + 0.1 * rank(oof_rule_score)
+    baselines["90% SPECTER2 + 10% rules (rank)"] = 0.9 * rank(baselines["SPECTER2 e4_8seed"]) + 0.1 * rank(oof_rule_score)
     scores = {k: {s: venue_matched(v, labels, venue, test_counts, s) for s in (42, 137)} for k, v in baselines.items()}
     sc = pd.DataFrame(scores).T.rename(columns={42: "OOF_42", 137: "OOF_137"}).round(5)
-    print("\nSo sánh recommender (OOF theo tỷ lệ venue, top 358):")
+    print("\nRecommender comparison (venue-matched OOF, top 358):")
     print(sc.to_string())
     sc.to_csv(args.out / "rule_recommender_scores.csv", lineterminator="\n")
 
@@ -267,7 +267,7 @@ def main() -> None:
     n_train = len(train)
     train["cluster"], test["cluster"] = cl[:n_train], cl[n_train:]
     tvc = train[train["venue"].isin(TEST_VENUES)].copy()
-    # mô hình chọn bài trong từng fold như khi chấm: top 60% theo raw_gain
+    # the model selects papers in each fold the way scoring does: top 60% by raw_gain
     tvc["selected"] = False
     for f in range(1, 6):
         m = tvc["fold"].eq(f)
@@ -278,15 +278,15 @@ def main() -> None:
     rows = []
     for c, g in tvc.groupby("cluster"):
         rows.append({
-            "cluster": c, "chủ đề (từ đặc trưng)": top_terms[c], "n_train": len(g),
+            "cluster": c, "topic (characteristic terms)": top_terms[c], "n_train": len(g),
             "n_test": int((test["cluster"] == c).sum()),
-            "tỷ lệ đáng đọc": g["worth"].mean(), "nhãn TB": g["Label"].mean(),
-            "tỷ lệ được chọn": g["selected"].mean(),
-            "chọn nhầm (nhãn 1 trong số được chọn)": (g["selected"] & ~g["worth"]).sum() / max(g["selected"].sum(), 1),
-            "bỏ sót (đáng đọc bị loại)": (~g["selected"] & g["worth"]).sum() / max(g["worth"].sum(), 1),
-            "lệch dự đoán (gain dự đoán - thật)": (g["raw_gain"] - g["gain"]).mean(),
+            "worthwhile rate": g["worth"].mean(), "mean label": g["Label"].mean(),
+            "selection rate": g["selected"].mean(),
+            "false selection (label 1 among selected)": (g["selected"] & ~g["worth"]).sum() / max(g["selected"].sum(), 1),
+            "missed worthwhile paper": (~g["selected"] & g["worth"]).sum() / max(g["worth"].sum(), 1),
+            "prediction bias (predicted gain - true)": (g["raw_gain"] - g["gain"]).mean(),
         })
-    clusters = pd.DataFrame(rows).sort_values("tỷ lệ đáng đọc", ascending=False).round(3)
+    clusters = pd.DataFrame(rows).sort_values("worthwhile rate", ascending=False).round(3)
     clusters.to_csv(args.out / "clusters.csv", index=False, lineterminator="\n")
     pd.concat([train[["id", "venue", "cluster"]].assign(split="train"),
                test[["id", "venue", "cluster"]].assign(split="test")]).to_csv(args.out / "cluster_assignments.csv", index=False, lineterminator="\n")

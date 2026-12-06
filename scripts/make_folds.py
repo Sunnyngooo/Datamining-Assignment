@@ -46,18 +46,18 @@ def main() -> None:
     ap.add_argument("--write", action="store_true", help="write the fold file instead of verifying it")
     args = ap.parse_args()
     if sklearn.__version__ != REQUIRED_SKLEARN:
-        sys.exit(f"Cần scikit-learn=={REQUIRED_SKLEARN} để tái tạo đúng fold (đang có {sklearn.__version__}).")
+        sys.exit(f"Need scikit-learn=={REQUIRED_SKLEARN} to reproduce the folds exactly (found {sklearn.__version__}).")
 
     train, _ = load_input(PROJECT_ROOT / "data" / "train.csv", train_flag=True)
     folds = build_folds(train)
     if args.write:
         FOLDS_PATH.parent.mkdir(parents=True, exist_ok=True)
         folds.to_csv(FOLDS_PATH, index=False, lineterminator="\n")
-        print(f"Đã ghi {FOLDS_PATH} — số bài mỗi fold: {folds['fold'].value_counts().sort_index().tolist()}")
+        print(f"Wrote {FOLDS_PATH} — papers per fold: {folds['fold'].value_counts().sort_index().tolist()}")
         return
     committed = pd.read_csv(FOLDS_PATH, dtype={"id": str}).set_index("id")["fold"]
     match = (folds.set_index("id")["fold"] == committed.reindex(folds["id"]).to_numpy()).mean()
-    print(f"Khớp với {FOLDS_PATH.relative_to(PROJECT_ROOT)}: {match:.1%}")
+    print(f"Match with {FOLDS_PATH.relative_to(PROJECT_ROOT)}: {match:.1%}")
     if match < 1:
         sys.exit(1)
 
