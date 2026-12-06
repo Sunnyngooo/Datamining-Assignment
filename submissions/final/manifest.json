@@ -46,6 +46,6 @@
     "data/Test.csv": "b66286873d06d4f92a65d6a64b009a62da7c8748df05db502d238b0cbac9f9ba",
     "data/folds/bge_oof_folds.csv": "44dca73361041c9ff9ca1006f5267e791e3a4ad1d226059a2a11daeb9dac8649",
     "notebooks/02_train_specter2_e4_8seed_kaggle.ipynb": "57790c4d65815603a3663d9756097daab43eae437753f9fa70ded00a14d27676",
-    "results/epochs_seeds/summary.csv": "965db4f892cea7d1bc1ad84e91d422e8e34f5dd91d4f76eb388106260f979d2c"
+    "results/model/summary.csv": "965db4f892cea7d1bc1ad84e91d422e8e34f5dd91d4f76eb388106260f979d2c"
   }
 }

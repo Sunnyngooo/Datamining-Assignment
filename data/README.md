@@ -6,7 +6,7 @@
 | `train.csv`, `Test.csv`, `Submission.csv` | Cùng nội dung với `raw/`, chỉ đổi kết thúc dòng sang LF | Toàn bộ code (`src/data/data.py`) |
 | `folds/bge_oof_folds.csv` | **5 fold chính** (cột `id`, `fold` = 1–5) | Pipeline chính và mọi thử nghiệm "aligned" |
 | `folds/folds.csv` | Fold cũ (0–4, chia khác) từ notebook chuẩn bị dữ liệu đầu tiên | Một số notebook thử nghiệm cũ |
-| `cleaned/` | Dữ liệu đã làm sạch kèm abstract lấy từ Semantic Scholar (`abstracts_cache.jsonl`) | Các thử nghiệm abstract (không dùng trong pipeline chính) |
+| `cleaned/` | Dữ liệu đã làm sạch kèm abstract lấy từ Semantic Scholar (`abstracts_cache.jsonl`). Giữ ở `data/` vì notebook của `lexical_and_stacking`, `specter2_first_runs` và script của `specter2_aligned` cùng đọc. | Các thử nghiệm abstract (không dùng trong pipeline chính) |
 
 ## Đọc dữ liệu
 

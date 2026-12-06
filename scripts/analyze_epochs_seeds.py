@@ -5,7 +5,7 @@ The evaluation protocol is identical to the notebook: 500 OOF lists of 596 paper
 test venue mix (seeds 42 and 137), top 358 selected on the whole list, two 298-paper halves scored
 with the official metric and averaged.
 
-Outputs (results/epochs_seeds/analysis/):
+Outputs (results/analysis/):
   configs.csv          — every configuration/variant vs the e3_3seed replica and vs e4_8seed
   test_differences.csv — papers that differ between e4_8seed and the reference submission
   public_private.json  — how much one 298-paper half (Public) says about the other (Private)
@@ -14,7 +14,7 @@ Outputs (results/epochs_seeds/analysis/):
 
 Usage:
     python scripts/analyze_epochs_seeds.py \
-        --runs results/epochs_seeds/runs \
+        --runs results/model/runs \
         --reference submissions/final/aligned_specter_upper_tail_rerank_top358_trial.csv
 """
 
@@ -60,12 +60,12 @@ def top_k(score, k):
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--runs", type=Path, default=PROJECT_ROOT / "results/epochs_seeds/runs")
+    ap.add_argument("--runs", type=Path, default=PROJECT_ROOT / "results/model/runs")
     ap.add_argument("--train", type=Path, default=PROJECT_ROOT / "data/train.csv")
     ap.add_argument("--test", type=Path, default=PROJECT_ROOT / "data/Test.csv")
     ap.add_argument("--reference", type=Path,
                     default=PROJECT_ROOT / "submissions/final/aligned_specter_upper_tail_rerank_top358_trial.csv")
-    ap.add_argument("--out", type=Path, default=PROJECT_ROOT / "results/epochs_seeds/analysis")
+    ap.add_argument("--out", type=Path, default=PROJECT_ROOT / "results/analysis")
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
@@ -157,7 +157,7 @@ def main() -> None:
             r["fold_wins_vs_e4_8seed"] = int((fs > best[1]).sum())
         rows.append(r)
     configs = pd.DataFrame(rows).round(5)
-    configs.to_csv(args.out / "configs.csv", index=False)
+    configs.to_csv(args.out / "configs.csv", index=False, lineterminator="\n")
     with pd.option_context("display.width", 250):
         print(configs.to_string(index=False))
 
@@ -183,7 +183,7 @@ def main() -> None:
     e4_sel = set(test["id"].to_numpy()[np.argsort(-t(4), kind="stable")[:N_SELECT]])
     diff = pd.concat([test.loc[test["id"].isin(e4_sel - ref_sel), ["id", "venue", "title"]].assign(change="vào (chỉ e4_8seed chọn)"),
                       test.loc[test["id"].isin(ref_sel - e4_sel), ["id", "venue", "title"]].assign(change="ra (chỉ bản tham chiếu chọn)")])
-    diff.to_csv(args.out / "test_differences.csv", index=False)
+    diff.to_csv(args.out / "test_differences.csv", index=False, lineterminator="\n")
     print(f"\ne4_8seed khác bản tham chiếu {len(e4_sel - ref_sel)} bài vào / {len(ref_sel - e4_sel)} bài ra")
     print(diff.groupby(["change", "venue"]).size().to_string())
 
@@ -208,7 +208,7 @@ def main() -> None:
         r["test_papers_changed"] = len(set(np.argsort(-(t(4) - lam * test_spread), kind="stable")[:N_SELECT]) - base_sel)
         lam_rows.append(r)
     lam_df = pd.DataFrame(lam_rows).round(5)
-    lam_df.to_csv(args.out / "disagreement_penalty.csv", index=False)
+    lam_df.to_csv(args.out / "disagreement_penalty.csv", index=False, lineterminator="\n")
     print(f"\nĐộ lệch chuẩn giữa 8 seed: OOF {spread.mean():.4f}, test {test_spread.mean():.4f} "
           "(test nhỏ hơn vì mỗi seed đã là trung bình 5 fold)")
     print(lam_df.to_string(index=False))
@@ -223,7 +223,7 @@ def main() -> None:
     wrong_in = tvdf[tvdf["selected"] & tvdf["Label"].eq(1)].nlargest(8, "pred_gain").assign(error="chọn nhầm: nhãn 1 nhưng điểm rất cao")
     missed = tvdf[~tvdf["selected"] & tvdf["Label"].ge(4)].nsmallest(8, "pred_gain").assign(error="bỏ sót: nhãn 4–5 nhưng điểm rất thấp")
     cases = pd.concat([wrong_in, missed])[["error", "id", "venue", "year", "Label", "pred_gain", "title"]].round(4)
-    cases.to_csv(args.out / "error_cases.csv", index=False)
+    cases.to_csv(args.out / "error_cases.csv", index=False, lineterminator="\n")
     with pd.option_context("display.max_colwidth", 70, "display.width", 200):
         print("\n" + cases.to_string(index=False))
 

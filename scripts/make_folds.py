@@ -52,7 +52,7 @@ def main() -> None:
     folds = build_folds(train)
     if args.write:
         FOLDS_PATH.parent.mkdir(parents=True, exist_ok=True)
-        folds.to_csv(FOLDS_PATH, index=False)
+        folds.to_csv(FOLDS_PATH, index=False, lineterminator="\n")
         print(f"Đã ghi {FOLDS_PATH} — số bài mỗi fold: {folds['fold'].value_counts().sort_index().tolist()}")
         return
     committed = pd.read_csv(FOLDS_PATH, dtype={"id": str}).set_index("id")["fold"]

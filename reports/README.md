@@ -9,5 +9,5 @@ Số liệu cho từng mục rubric:
 | 3. Phân tích dữ liệu | [`notebooks/01_eda.ipynb`](../notebooks/01_eda.ipynb), [`data/README.md`](../data/README.md) |
 | 4. Insight | [`results/insights/`](../results/insights/) (luật kết hợp, bảng cụm) |
 | 5. Thiết kế và cài đặt | [`notebooks/02_train_specter2_e4_8seed_kaggle.ipynb`](../notebooks/02_train_specter2_e4_8seed_kaggle.ipynb), [`README.md`](../README.md#phương-pháp) |
-| 6. Đánh giá, phân tích lỗi | [`results/epochs_seeds/analysis/`](../results/epochs_seeds/analysis/) (cấu hình, λ, Public vs Private, ca lỗi), [`results/insights/clusters.csv`](../results/insights/clusters.csv) |
+| 6. Đánh giá, phân tích lỗi | [`results/analysis/`](../results/analysis/) (cấu hình, λ, Public vs Private, ca lỗi), [`results/insights/clusters.csv`](../results/insights/clusters.csv) |
 | 6. Các phương án đã loại | [`docs/handoffs/2026-12-06_handoff.md`](../docs/handoffs/2026-12-06_handoff.md), [`docs/experiment_log.md`](../docs/experiment_log.md) |

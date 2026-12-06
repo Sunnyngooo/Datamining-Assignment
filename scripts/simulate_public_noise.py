@@ -1,6 +1,6 @@
 """Simulate how noisy a 298-paper Public score is, and how far swapping a few boundary papers moves it.
 
-Uses the out-of-fold predictions of the first SPECTER2 model (results/experiments/specter2_v1/specter2_oof.csv),
+Uses the out-of-fold predictions of the first SPECTER2 model (experiments/specter2_first_runs/results/specter2_oof.csv),
 restricted to the four venues present in the test set. Only the size of the noise matters here,
 not the absolute score of that older model.
 
@@ -35,7 +35,7 @@ def score(priority: np.ndarray, label: np.ndarray) -> float:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--oof", type=Path, default=PROJECT_ROOT / "results/experiments/specter2_v1/specter2_oof.csv")
+    ap.add_argument("--oof", type=Path, default=PROJECT_ROOT / "experiments/specter2_first_runs/results/specter2_oof.csv")
     args = ap.parse_args()
 
     oof = pd.read_csv(args.oof)

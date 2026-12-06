@@ -1,8 +1,8 @@
 # CO3029 — Nhật ký thử nghiệm (README cũ, trước 06/12/2026)
 
 > **Tài liệu lưu trữ.** Đây là README cũ của nhóm, giữ nguyên nội dung làm nhật ký thử nghiệm. Ngày 06/12/2026 repo được sắp xếp lại:
-> notebook và script thử nghiệm chuyển vào `notebooks/experiments/` và `scripts/experiments/`; CSV đã nộp chuyển vào `submissions/history/`
-> (hai bản final ở `submissions/final/`); kết quả SPECTER2 đầu tiên chuyển vào `results/experiments/specter2_v1/`.
+> thử nghiệm nằm trong `experiments/` (bốn chủ đề: `lexical_and_stacking`, `specter2_first_runs`, `specter2_aligned`, `audits_h1_h2_h3`); CSV đã nộp ở `submissions/history/`
+> (hai bản final ở `submissions/final/`); output đường chạy chính ở `results/model/` và `results/analysis/`; kết quả SPECTER2 đầu tiên ở `experiments/specter2_first_runs/results/`.
 > **Các liên kết đã được cập nhật theo vị trí mới**, nhưng đường dẫn viết trong văn bản và trong các lệnh mẫu vẫn là vị trí cũ.
 > Mục "Bản nên dùng hiện tại" bên dưới đã lỗi thời: xem [README](../README.md) và [bàn giao 06/12](handoffs/2026-12-06_handoff.md).
 
@@ -175,7 +175,7 @@ Giao thức mới lấy 500 danh sách OOF, mỗi danh sách 596 bài theo tỷ 
 
 Cutoff thích ứng thắng **4/5 fold** khi chấm trong từng nhóm giữ riêng, nhưng chỉ thắng **32,4%** danh sách theo tỷ lệ venue của test. Khi tăng số bài từ 358 lên 387, coverage tăng từ **0.78607** lên **0.82779**, còn relevance giảm từ **0.52084** xuống **0.50304**. Giữ bản 358 bài. Thử nghiệm chưa nộp Kaggle và không xuất CSV mới.
 
-Chạy lại bằng [`scripts/evaluate_adaptive_cutoff.py`](../scripts/experiments/evaluate_adaptive_cutoff.py). Báo cáo local được lưu ở `results/experiments/adaptive_cutoff/` gồm `summary.csv`, `paired_halves.csv`, `test_expected_curve.csv` và `decision.json`.
+Chạy lại bằng [`scripts/evaluate_adaptive_cutoff.py`](../experiments/lexical_and_stacking/scripts/evaluate_adaptive_cutoff.py). Báo cáo local được lưu ở `experiments/lexical_and_stacking/results/adaptive_cutoff/` gồm `summary.csv`, `paired_halves.csv`, `test_expected_curve.csv` và `decision.json`.
 
 ### 03/12/2026 — Kiểm tra shortlist và xếp lại theo xác suất nhãn 4–5
 
@@ -192,7 +192,7 @@ Giữ tỷ lệ 358/596. Train các model logistic trong từng fold gốc, dùn
 
 Lọc frontmatter bắt đúng 19 bài nhãn 1 trong train. Cả 4 mục bị nhận diện trong test đều đã nằm ngoài top 358, nên cách lọc này tạo cùng kết quả với bản title gốc. Bản xếp lại thắng 64,0% danh sách theo tỷ lệ venue của test và 67,4% danh sách ngẫu nhiên, với mức tăng trung bình nhỏ. CSV thử sau đó đạt **Public 0.66879**, cao hơn bản title gốc **0.00020**. Bản ordinal có trung bình cao hơn trong phép thử mẫu ghép cặp và thắng 2/5 fold giữ riêng.
 
-Chạy lại bằng [`shortlist_verifier.py`](../results/experiments/aligned_specter_ensemble/shortlist_verifier.py) với ZIP SPECTER2, ZIP BGE và output của [notebook ordinal](https://www.kaggle.com/code/lancheese1906/co3029-specter-ordinal-oof). Kết quả local nằm trong `results/experiments/aligned_specter_ensemble/shortlist_verifier/`.
+Chạy lại bằng [`shortlist_verifier.py`](../experiments/specter2_aligned/scripts/shortlist_verifier.py) với ZIP SPECTER2, ZIP BGE và output của [notebook ordinal](https://www.kaggle.com/code/lancheese1906/co3029-specter-ordinal-oof). Kết quả local nằm trong `experiments/specter2_aligned/results/shortlist_verifier/`.
 
 ### 03/12/2026 — Ghép cách chọn ordinal với cách xếp nhãn 4–5
 
@@ -206,7 +206,7 @@ So sánh ba cách ghép với bản title, title + ordinal 80/20 và bản xếp
 | Title → ordinal 80/20 + hiệu chỉnh nhãn 4–5 | 0.62618 / 0.62706 | −0.00003 / −0.00004 | 3/5 ở cả hai seed |
 | Ordinal 80/20 → ordinal 80/20 + hiệu chỉnh nhãn 4–5 | 0.62704 / 0.62757 | +0.00083 / +0.00046 | 3/5 rồi 2/5 |
 
-Bản ghép dùng ordinal để chọn và title đã hiệu chỉnh để xếp đạt trung bình cao nhất ở hai bộ mẫu cùng tỷ lệ venue. Phần tăng so với ordinal độc lập chỉ khoảng 0.00003–0.00004 và bản ghép thắng 2/5 fold giữ riêng trước bản xếp lại. Chưa đủ ổn định để xuất CSV mới. Chạy lại bằng [`ensemble_best_components.py`](../results/experiments/aligned_specter_ensemble/ensemble_best_components.py), báo cáo local trong `results/experiments/aligned_specter_ensemble/ensemble_best_components/`.
+Bản ghép dùng ordinal để chọn và title đã hiệu chỉnh để xếp đạt trung bình cao nhất ở hai bộ mẫu cùng tỷ lệ venue. Phần tăng so với ordinal độc lập chỉ khoảng 0.00003–0.00004 và bản ghép thắng 2/5 fold giữ riêng trước bản xếp lại. Chưa đủ ổn định để xuất CSV mới. Chạy lại bằng [`ensemble_best_components.py`](../experiments/specter2_aligned/scripts/ensemble_best_components.py), báo cáo local trong `experiments/specter2_aligned/results/ensemble_best_components/`.
 
 ### 03/12/2026 — Học trọng số ensemble theo từng bài
 
@@ -219,7 +219,7 @@ Thử thay tỷ lệ cố định bằng Ridge học trọng số ordinal và ab
 | Trọng số chung học bằng Ridge | 0.62654 / 0.62709 | 0.63191 / 0.63246 | 2/5 ở cả hai seed |
 | Trọng số theo từng bài | 0.62653 / 0.62704 | 0.63161 / 0.63225 | 1/5 ở cả hai seed |
 
-Trọng số theo từng bài giảm MSE dự đoán gain từ 0.06219 xuống 0.06122 trên 2.038 bài OOF cùng venue với test, nhưng điểm metric giảm ở mẫu ngẫu nhiên và các fold giữ riêng. Trên test, cách này thay 6/358 bài, với trọng số trung bình khoảng 62,5% title, 27,7% ordinal và 9,8% abstract. Dừng hướng này, chưa xuất CSV và chưa nộp Kaggle. Chạy lại bằng [`contextual_mixture.py`](../results/experiments/aligned_specter_ensemble/contextual_mixture.py), báo cáo local trong `results/experiments/aligned_specter_ensemble/contextual_mixture/`.
+Trọng số theo từng bài giảm MSE dự đoán gain từ 0.06219 xuống 0.06122 trên 2.038 bài OOF cùng venue với test, nhưng điểm metric giảm ở mẫu ngẫu nhiên và các fold giữ riêng. Trên test, cách này thay 6/358 bài, với trọng số trung bình khoảng 62,5% title, 27,7% ordinal và 9,8% abstract. Dừng hướng này, chưa xuất CSV và chưa nộp Kaggle. Chạy lại bằng [`contextual_mixture.py`](../experiments/specter2_aligned/scripts/contextual_mixture.py), báo cáo local trong `experiments/specter2_aligned/results/contextual_mixture/`.
 
 ### 03/12/2026 — Lan truyền điểm trên đồ thị bài báo
 
@@ -233,7 +233,7 @@ Dựng đồ thị 20 bài gần nhất theo cosine của embedding tiêu đề 
 | Chọn bằng 85% title + 15% kNN | 0.62544 / 0.62635 | 0.63285 / 0.63322 |
 | Chọn bằng 85% title + 15% đồ thị | 0.62599 / 0.62679 | 0.63295 / 0.63343 |
 
-Hai bản ghép vẫn xếp thứ tự theo model nhãn 4–5. Bản đồ thị thắng bản kNN khi ghép với title, nhưng thấp hơn bản 0.66879 khoảng 0.00022–0.00031 trên mẫu cùng tỷ lệ venue và chỉ thắng 2/5 fold giữ riêng. Nếu áp dụng lên test, bản đồ thị thay 4 trong 358 bài. Dừng hướng này và chưa xuất CSV. Chạy lại bằng [`topic_graph.py`](../results/experiments/aligned_specter_ensemble/topic_graph.py), báo cáo local trong `results/experiments/aligned_specter_ensemble/topic_graph/`.
+Hai bản ghép vẫn xếp thứ tự theo model nhãn 4–5. Bản đồ thị thắng bản kNN khi ghép với title, nhưng thấp hơn bản 0.66879 khoảng 0.00022–0.00031 trên mẫu cùng tỷ lệ venue và chỉ thắng 2/5 fold giữ riêng. Nếu áp dụng lên test, bản đồ thị thay 4 trong 358 bài. Dừng hướng này và chưa xuất CSV. Chạy lại bằng [`topic_graph.py`](../experiments/specter2_aligned/scripts/topic_graph.py), báo cáo local trong `experiments/specter2_aligned/results/topic_graph/`.
 
 ### 03/12/2026 — Học điểm chọn và xếp bài theo relevance và coverage
 
@@ -246,7 +246,7 @@ Huấn luyện hai đầu ra trên điểm title, ordinal, kernel và metadata. 
 | Học cả chọn và xếp bài | 0.62624 / 0.62727 | 0.63303 / 0.63344 | 3/5 rồi 4/5 |
 | Giữ danh sách title, chỉ học thứ tự | 0.62599 / 0.62686 | 0.63243 / 0.63293 | 2/5 rồi 3/5 |
 
-Model học cả hai bước nhỉnh hơn bản 0.66879 khoảng 0.00002–0.00016 trên các mẫu cùng tỷ lệ venue, nhưng thấp hơn bản ghép cố định 0.00034–0.00084 ở hai bộ mẫu đó. Nếu áp dụng lên test, nó thay 3 trong 358 bài. Chưa xuất CSV, chưa nộp Kaggle. Chạy lại bằng [`direct_metric_ranker.py`](../results/experiments/aligned_specter_ensemble/direct_metric_ranker.py), báo cáo local trong `results/experiments/aligned_specter_ensemble/direct_metric_ranker/`.
+Model học cả hai bước nhỉnh hơn bản 0.66879 khoảng 0.00002–0.00016 trên các mẫu cùng tỷ lệ venue, nhưng thấp hơn bản ghép cố định 0.00034–0.00084 ở hai bộ mẫu đó. Nếu áp dụng lên test, nó thay 3 trong 358 bài. Chưa xuất CSV, chưa nộp Kaggle. Chạy lại bằng [`direct_metric_ranker.py`](../experiments/specter2_aligned/scripts/direct_metric_ranker.py), báo cáo local trong `experiments/specter2_aligned/results/direct_metric_ranker/`.
 
 ### 03/12/2026 — Cân trọng số lúc train theo tỷ lệ venue của test
 
@@ -262,7 +262,7 @@ So sánh fit thường và fit có trọng số theo `sqrt(tỷ lệ venue trong
 
 Ghép kernel cân trọng số nhỉnh hơn ghép kernel thường. So với bản xếp lại 0.66879, mức tăng trên mẫu cùng tỷ lệ venue chỉ 0.00004–0.00008 và thắng 2/5 fold giữ riêng ở cả hai seed. Chưa xuất CSV từ đối chứng local.
 
-Thử nghiệm chính fine-tune hai lớp cuối của SPECTER2 với **5 cặp fold**, cùng seed, dữ liệu, loss và 3 epoch. Chỉ thay trọng số loss giữa hai lượt trong mỗi cặp. [Notebook Kaggle](https://www.kaggle.com/code/lancheese1906/co3029-specter-venue-weighted) ban đầu ở trạng thái chờ GPU. Khi kiểm tra lại, Kaggle báo phiên đã hủy và chưa có kết quả GPU. Script đối chiếu là [`evaluate_venue_weighted.py`](../results/experiments/aligned_specter_ensemble/evaluate_venue_weighted.py), dùng `--local-kernel-control` để chạy lại đối chứng local.
+Thử nghiệm chính fine-tune hai lớp cuối của SPECTER2 với **5 cặp fold**, cùng seed, dữ liệu, loss và 3 epoch. Chỉ thay trọng số loss giữa hai lượt trong mỗi cặp. [Notebook Kaggle](https://www.kaggle.com/code/lancheese1906/co3029-specter-venue-weighted) ban đầu ở trạng thái chờ GPU. Khi kiểm tra lại, Kaggle báo phiên đã hủy và chưa có kết quả GPU. Script đối chiếu là [`evaluate_venue_weighted.py`](../experiments/specter2_aligned/scripts/evaluate_venue_weighted.py), dùng `--local-kernel-control` để chạy lại đối chứng local.
 
 ### 03/12/2026 — Chẩn đoán phần chọn bài hay phần xếp thứ tự
 
@@ -274,7 +274,7 @@ Dùng 500 danh sách OOF theo tỷ lệ venue của test, mỗi danh sách 596 b
 | Oracle xếp lại cùng 358 bài | 0.64612 | 0.54877 | 0.78647 |
 | Oracle chọn và xếp lại 358 bài | 0.75302 | 0.60890 | 0.98763 |
 
-CAV và LICS chiếm khoảng 84% số bài nhãn ≥ 2 bị bỏ sót trong các danh sách này. Phần lớn dư địa quan sát được nằm ở bước chọn bài. Hướng tiếp theo là kiểm tra model chọn bài trên các ca CAV/LICS gần cutoff, với cách xếp thứ tự giữ nguyên giữa hai bản so sánh. Chạy lại chẩn đoán bằng [`diagnose_top358.py`](../results/experiments/aligned_specter_ensemble/diagnose_top358.py), báo cáo local trong `results/experiments/aligned_specter_ensemble/top358_diagnosis/`.
+CAV và LICS chiếm khoảng 84% số bài nhãn ≥ 2 bị bỏ sót trong các danh sách này. Phần lớn dư địa quan sát được nằm ở bước chọn bài. Hướng tiếp theo là kiểm tra model chọn bài trên các ca CAV/LICS gần cutoff, với cách xếp thứ tự giữ nguyên giữa hai bản so sánh. Chạy lại chẩn đoán bằng [`diagnose_top358.py`](../experiments/specter2_aligned/scripts/diagnose_top358.py), báo cáo local trong `experiments/specter2_aligned/results/top358_diagnosis/`.
 
 ### 03/12/2026 — Chọn lại bài CAV/LICS sát ranh giới top 358
 
@@ -287,7 +287,7 @@ Train logistic phân biệt `Label = 1` với `Label > 1` trên các bài CAV/LI
 | Model CAV/LICS, chỉ đổi nếu xác suất tăng ≥ 0.10 và raw gain giảm ≤ 0.05 | 0.62555 / 0.62652 | 0.63222 / 0.63269 | 2 |
 | Model chọn bài chung, áp dụng cùng điều kiện đổi | 0.62589 / 0.62683 | 0.63307 / 0.63354 | 3 |
 
-Phương án ghép rank tăng **0.00026–0.00032** ở mẫu cùng tỷ lệ venue, nhưng giảm ở mẫu lấy ngẫu nhiên. Trung bình trên một danh sách 596 bài, nó đưa thêm khoảng **0.25–0.26 bài nhãn 4–5**, còn số bài CAV/LICS nhãn ≥ 2 không tăng. Coverage giữ xấp xỉ 0.786. Vì mục tiêu lấy lại bài đáng đọc chưa đạt, chưa xuất CSV mới. Chạy lại bằng [`cav_lics_margin.py`](../results/experiments/aligned_specter_ensemble/cav_lics_margin.py), báo cáo local trong `results/experiments/aligned_specter_ensemble/cav_lics_margin/`.
+Phương án ghép rank tăng **0.00026–0.00032** ở mẫu cùng tỷ lệ venue, nhưng giảm ở mẫu lấy ngẫu nhiên. Trung bình trên một danh sách 596 bài, nó đưa thêm khoảng **0.25–0.26 bài nhãn 4–5**, còn số bài CAV/LICS nhãn ≥ 2 không tăng. Coverage giữ xấp xỉ 0.786. Vì mục tiêu lấy lại bài đáng đọc chưa đạt, chưa xuất CSV mới. Chạy lại bằng [`cav_lics_margin.py`](../experiments/specter2_aligned/scripts/cav_lics_margin.py), báo cáo local trong `experiments/specter2_aligned/results/cav_lics_margin/`.
 
 ### 03/12/2026 — Fine-tune SPECTER2 riêng cho coverage
 
@@ -307,7 +307,7 @@ Train nhánh nhị phân `Label > 1` từ cùng revision SPECTER2 và cùng 5 fo
 | Chỉ đổi bài CAV/LICS sát cutoff bằng rank coverage | 0.62464 / 0.62559 | 0.78192 / 0.78237 |
 | 80% rank gain + 20% rank xác suất head gốc | 0.62634 / 0.62727 | 0.78639 / 0.78684 |
 
-Nhánh coverage không lấy lại thêm bài đáng đọc. Ghép head gốc nhỉnh hơn mốc trong mẫu cùng tỷ lệ venue, nhưng chỉ thắng 1/5 fold giữ riêng. Dừng thử nghiệm, chưa xuất CSV và chưa nộp Kaggle. Chạy lại bằng [`evaluate_coverage.py`](../results/experiments/aligned_specter_ensemble/evaluate_coverage.py), báo cáo local trong `results/experiments/aligned_specter_ensemble/coverage_kaggle_output/`.
+Nhánh coverage không lấy lại thêm bài đáng đọc. Ghép head gốc nhỉnh hơn mốc trong mẫu cùng tỷ lệ venue, nhưng chỉ thắng 1/5 fold giữ riêng. Dừng thử nghiệm, chưa xuất CSV và chưa nộp Kaggle. Chạy lại bằng [`evaluate_coverage.py`](../experiments/specter2_aligned/scripts/evaluate_coverage.py), báo cáo local trong `experiments/specter2_aligned/results/coverage_kaggle_output/`.
 
 ### 03/12/2026 — Mã hóa riêng phần đầu và cuối abstract
 
@@ -322,7 +322,7 @@ Mã hóa 96 từ đầu và 96 từ cuối bằng MiniLM cố định, tối đa
 | Chọn bằng 80% SPECTER2 title + 20% kernel có abstract | 0.62564 / 0.62658 | 0.63317 / 0.63355 |
 | Chỉ dùng chênh điểm do thêm abstract để hiệu chỉnh bước chọn | 0.62587 / 0.62674 | 0.63301 / 0.63343 |
 
-Abstract cải thiện kernel độc lập trên các mẫu cùng tỷ lệ venue, nhưng khi dùng để chọn bài cho SPECTER2, cả hai cách đều thấp hơn mốc 0.66879 trên các mẫu đó và fold giữ riêng. Ghép toàn bộ điểm kernel sẽ thay 7/358 bài test, chỉ dùng chênh điểm sẽ thay 1/358. Chưa xuất CSV và chưa nộp Kaggle. Chạy lại bằng [`abstract_sections.py`](../results/experiments/aligned_specter_ensemble/abstract_sections.py), báo cáo local trong `results/experiments/aligned_specter_ensemble/abstract_sections/`.
+Abstract cải thiện kernel độc lập trên các mẫu cùng tỷ lệ venue, nhưng khi dùng để chọn bài cho SPECTER2, cả hai cách đều thấp hơn mốc 0.66879 trên các mẫu đó và fold giữ riêng. Ghép toàn bộ điểm kernel sẽ thay 7/358 bài test, chỉ dùng chênh điểm sẽ thay 1/358. Chưa xuất CSV và chưa nộp Kaggle. Chạy lại bằng [`abstract_sections.py`](../experiments/specter2_aligned/scripts/abstract_sections.py), báo cáo local trong `experiments/specter2_aligned/results/abstract_sections/`.
 
 ### 03/12/2026 — Chuyển suất chọn giữa các venue gần cutoff
 
@@ -334,7 +334,7 @@ Hiệu chỉnh gain và `P(Label > 1)` bằng Ridge và logistic trên các nhó
 | Đổi suất để tăng coverage | 0.62608 / 0.62707 | 0.63242 / 0.63302 | 0.78615 / 0.78665 |
 | Đổi suất theo điểm tổng ước tính | 0.62621 / 0.62725 | 0.63262 / 0.63311 | 0.78636 / 0.78693 |
 
-Đổi theo điểm tổng lấy lại một ít coverage, nhưng mức tăng bị bù bởi relevance giảm. Điểm theo tỷ lệ venue gần như hòa ở seed 42 và chỉ tăng 0.00014 ở seed 137. Điểm ngẫu nhiên giảm ở cả hai seed. Trên test, phương án chính đề xuất chuyển 3 suất từ LICS sang CAV (+1) và LPNMR (+2). Chưa xuất CSV và chưa nộp Kaggle. Chạy lại bằng [`venue_slot_trades.py`](../results/experiments/aligned_specter_ensemble/venue_slot_trades.py), báo cáo local trong `results/experiments/aligned_specter_ensemble/venue_slot_trades/`.
+Đổi theo điểm tổng lấy lại một ít coverage, nhưng mức tăng bị bù bởi relevance giảm. Điểm theo tỷ lệ venue gần như hòa ở seed 42 và chỉ tăng 0.00014 ở seed 137. Điểm ngẫu nhiên giảm ở cả hai seed. Trên test, phương án chính đề xuất chuyển 3 suất từ LICS sang CAV (+1) và LPNMR (+2). Chưa xuất CSV và chưa nộp Kaggle. Chạy lại bằng [`venue_slot_trades.py`](../experiments/specter2_aligned/scripts/venue_slot_trades.py), báo cáo local trong `experiments/specter2_aligned/results/venue_slot_trades/`.
 
 ### 03/12/2026 — Embedding SPECTER2 với adapter phân loại
 
@@ -352,7 +352,7 @@ Mã hóa cùng 3.090 tiêu đề bằng SPECTER2 base cố định, bật hoặc
 | 80% title + 20% kernel từ base | 0.62600 / 0.62680 |
 | 80% title + 20% kernel từ adapter | 0.62528 / 0.62617 |
 
-Adapter cải thiện cả hai nhánh độc lập khoảng 0.004–0.005 OOF. Sau khi ghép, hai nhánh adapter đều thấp hơn cách ghép tương ứng của base trên mẫu cùng tỷ lệ venue. Ghép head tuyến tính từ adapter thắng 4/5 rồi 3/5 fold giữ riêng, nhưng điểm trung bình cùng tỷ lệ venue giảm khoảng 0.00024–0.00026 so với 0.66879. Chưa xuất CSV và chưa nộp Kaggle. Chạy bằng [`specter_adapter_ablation.py`](../results/experiments/aligned_specter_ensemble/specter_adapter_ablation.py), thêm `--linear-probe` cho đối chứng tuyến tính. Lần này dùng `adapters==1.0.1` và `transformers==4.45.2` trong đường dẫn dependency riêng, không đổi môi trường chính. Báo cáo local trong `results/experiments/aligned_specter_ensemble/specter_adapter_ablation/`.
+Adapter cải thiện cả hai nhánh độc lập khoảng 0.004–0.005 OOF. Sau khi ghép, hai nhánh adapter đều thấp hơn cách ghép tương ứng của base trên mẫu cùng tỷ lệ venue. Ghép head tuyến tính từ adapter thắng 4/5 rồi 3/5 fold giữ riêng, nhưng điểm trung bình cùng tỷ lệ venue giảm khoảng 0.00024–0.00026 so với 0.66879. Chưa xuất CSV và chưa nộp Kaggle. Chạy bằng [`specter_adapter_ablation.py`](../experiments/specter2_aligned/scripts/specter_adapter_ablation.py), thêm `--linear-probe` cho đối chứng tuyến tính. Lần này dùng `adapters==1.0.1` và `transformers==4.45.2` trong đường dẫn dependency riêng, không đổi môi trường chính. Báo cáo local trong `experiments/specter2_aligned/results/specter_adapter_ablation/`.
 
 ### 03/12/2026 — Fine-tune adapter với phân phối năm nhãn
 
@@ -365,7 +365,7 @@ Fine-tune adapter phân loại và bốn lớp encoder cuối của SPECTER2, m�
 | Ghép 35% vào bước chọn | 0.62601 / 0.62697 | 0.63331 / 0.63175 |
 | Ghép 35% vào cả chọn và xếp | 0.62626 / 0.62729 | 0.63374 / 0.63212 |
 
-Bản ghép cả chọn và xếp chỉ tăng 0.00005–0.00018 ở kiểm tra theo tỷ lệ venue và thắng 1/5 fold giữ riêng ở mỗi seed. AUC `Label > 1` của nhánh độc lập là 0.78841, so với 0.80785 của head hiện tại. Lần này chưa xuất CSV. Xem [`evaluate_grade_distribution.py`](../results/experiments/aligned_specter_ensemble/evaluate_grade_distribution.py) và báo cáo local trong `results/experiments/aligned_specter_ensemble/grade_distribution_kaggle_output/`.
+Bản ghép cả chọn và xếp chỉ tăng 0.00005–0.00018 ở kiểm tra theo tỷ lệ venue và thắng 1/5 fold giữ riêng ở mỗi seed. AUC `Label > 1` của nhánh độc lập là 0.78841, so với 0.80785 của head hiện tại. Lần này chưa xuất CSV. Xem [`evaluate_grade_distribution.py`](../experiments/specter2_aligned/scripts/evaluate_grade_distribution.py) và báo cáo local trong `experiments/specter2_aligned/results/grade_distribution_kaggle_output/`.
 
 ### 03/12/2026 — Fine-tune SciBERT trên tiêu đề và venue
 
@@ -378,7 +378,7 @@ Fine-tune toàn bộ SciBERT trong 3 epoch trên 5 fold, seed 42, bằng RTX 305
 | Ghép 35% vào bước chọn | 0.62485 / 0.62571 | 0.63194 / 0.63040 |
 | Ghép 35% vào cả chọn và xếp | 0.62496 / 0.62594 | 0.63233 / 0.63075 |
 
-Bản ghép cả chọn và xếp thắng 3/5 fold giữ riêng ở mỗi seed nhưng giảm trung bình 0.00117–0.00125 ở mẫu cùng tỷ lệ venue. AUC `Label > 1` là 0.80329. Chưa xuất CSV nộp. Dùng `train_class_distribution.py --scibert` để train và `evaluate_grade_distribution.py --candidate-tag scibert` để chấm. Báo cáo local trong `results/experiments/aligned_specter_ensemble/scibert_local_output/`.
+Bản ghép cả chọn và xếp thắng 3/5 fold giữ riêng ở mỗi seed nhưng giảm trung bình 0.00117–0.00125 ở mẫu cùng tỷ lệ venue. AUC `Label > 1` là 0.80329. Chưa xuất CSV nộp. Dùng `train_class_distribution.py --scibert` để train và `evaluate_grade_distribution.py --candidate-tag scibert` để chấm. Báo cáo local trong `experiments/specter2_aligned/results/scibert_local_output/`.
 
 ### 03/12/2026 — Hiệu chỉnh điểm theo venue và năm
 
@@ -390,7 +390,7 @@ Trong mỗi fold, dùng nhãn phần fit để ước lượng độ lệch gain
 | Cộng một nửa hiệu chỉnh | 0.62688 / 0.62785 | 0.63355 / 0.63232 |
 | Cộng toàn bộ hiệu chỉnh | 0.62648 / 0.62751 | 0.63343 / 0.63239 |
 
-Bản cộng một nửa tăng 0.00067–0.00074 với mẫu cùng tỷ lệ venue, nhưng giảm 0.00111–0.00127 với fold giữ riêng, thắng 2/5 fold ở mỗi seed. Chưa xuất CSV nộp. Chạy lại bằng [`venue_year_calibration.py`](../results/experiments/aligned_specter_ensemble/venue_year_calibration.py).
+Bản cộng một nửa tăng 0.00067–0.00074 với mẫu cùng tỷ lệ venue, nhưng giảm 0.00111–0.00127 với fold giữ riêng, thắng 2/5 fold ở mỗi seed. Chưa xuất CSV nộp. Chạy lại bằng [`venue_year_calibration.py`](../experiments/specter2_aligned/scripts/venue_year_calibration.py).
 
 ### 03/12/2026 — Thêm thông tin thư mục từ OpenAlex
 
@@ -403,7 +403,7 @@ Tra [OpenAlex](https://help.openalex.org/api/) bằng DOI gốc hoặc ID của 
 | Cộng 35% chênh lệch do thêm OpenAlex | 0.62556 / 0.62650 | 0.63195 / 0.63062 |
 | Cộng 70% chênh lệch do thêm OpenAlex | 0.62488 / 0.62583 | 0.63117 / 0.62983 |
 
-RMSE gain trên các bài khớp thuộc venue test giảm từ 0.31863 xuống 0.31482 khi thêm OpenAlex. Cả ba cách ghép đều giảm điểm bài thi trên OOF. Chưa xuất CSV nộp. Báo cáo, hash snapshot và các bản ghi đã lấy nằm trong `results/experiments/aligned_specter_ensemble/openalex_bibliography/`. Chạy `fetch_openalex_metadata.py` với DOI và thêm `--known-works` cho các ID có sẵn, sau đó chạy `openalex_bibliography.py`.
+RMSE gain trên các bài khớp thuộc venue test giảm từ 0.31863 xuống 0.31482 khi thêm OpenAlex. Cả ba cách ghép đều giảm điểm bài thi trên OOF. Chưa xuất CSV nộp. Báo cáo, hash snapshot và các bản ghi đã lấy nằm trong `experiments/specter2_aligned/results/openalex_bibliography/`. Chạy `fetch_openalex_metadata.py` với DOI và thêm `--known-works` cho các ID có sẵn, sau đó chạy `openalex_bibliography.py`.
 
 ### 03/12/2026 — Học từ cặp tiêu đề dễ nhầm và ghép ba encoder
 
@@ -432,7 +432,7 @@ Trên dự đoán OOF của SPECTER2 gốc và ba encoder mới, fit logistic ch
 | Ghép 35% gain từ hai head | 0.62562 / 0.62627 | 0.63237 / 0.63085 |
 | Ghép 35% gain và hiệu chỉnh bước chọn theo xác suất | 0.62548 / 0.62611 | 0.63178 / 0.63033 |
 
-Bản ghép gain thắng 3/5 fold giữ riêng ở mỗi seed và giảm điểm ở cả hai phép lấy mẫu. Chưa xuất CSV nộp. Chạy lại bằng [`hurdle_ensemble.py`](../results/experiments/aligned_specter_ensemble/hurdle_ensemble.py).
+Bản ghép gain thắng 3/5 fold giữ riêng ở mỗi seed và giảm điểm ở cả hai phép lấy mẫu. Chưa xuất CSV nộp. Chạy lại bằng [`hurdle_ensemble.py`](../experiments/specter2_aligned/scripts/hurdle_ensemble.py).
 
 ### 03/12/2026 — Đối chứng SPECTER2 cân trọng số venue trên GPU local
 
@@ -461,7 +461,7 @@ Chọn 358 bài theo `60% title + 20% ordinal + 20% SPECTER2 học cặp khó`. 
 | Ghép ordinal và cặp khó, thêm hiệu chỉnh theo năm | **0.62834 / 0.62927** | **0.63425 / 0.63320** |
 | Ghép ordinal và hiệu chỉnh theo năm | 0.62698 / 0.62785 | 0.63349 / 0.63244 |
 
-Với nhánh cặp khó seed 42, bản đủ bốn thành phần tăng 0.00213–0.00216 và thắng 74.0%–77.8% số mẫu cùng tỷ lệ venue. Điểm khớp cả venue và năm cũng tăng 0.00139–0.00143. Bản này thắng 3/5 rồi 2/5 fold giữ riêng, dưới yêu cầu 3/5 ở mỗi lượt lấy mẫu. Chưa xuất CSV nộp. Chạy lại bằng [`ensemble_calibrated_rank.py`](../results/experiments/aligned_specter_ensemble/ensemble_calibrated_rank.py). Báo cáo local trong `ensemble_calibrated_rank/`.
+Với nhánh cặp khó seed 42, bản đủ bốn thành phần tăng 0.00213–0.00216 và thắng 74.0%–77.8% số mẫu cùng tỷ lệ venue. Điểm khớp cả venue và năm cũng tăng 0.00139–0.00143. Bản này thắng 3/5 rồi 2/5 fold giữ riêng, dưới yêu cầu 3/5 ở mỗi lượt lấy mẫu. Chưa xuất CSV nộp. Chạy lại bằng [`ensemble_calibrated_rank.py`](../experiments/specter2_aligned/scripts/ensemble_calibrated_rank.py). Báo cáo local trong `ensemble_calibrated_rank/`.
 
 Thử thêm 35% chênh gain giữa hai lượt train SPECTER2 có và không cân trọng số venue. OOF cùng tỷ lệ venue tăng lên **0.62878 / 0.62960**, đồng thời OOF khớp venue và năm tăng lên **0.63457 / 0.63331**. Bản này thắng 2/5 fold giữ riêng ở cả hai lượt. Chạy `ensemble_calibrated_rank.py --with-venue-delta --report-only` để tái tạo báo cáo `ensemble_calibrated_rank_venue/`.
 
@@ -491,7 +491,7 @@ Cố định bản hiệu chỉnh năm ở bước chọn và venue ở bước 
 | 9049 | 0.62623 | 0.62771 | +0.00148 | 67.4% | +0.00141 |
 | 12983 | 0.62599 | 0.62769 | +0.00170 | 68.8% | +0.00155 |
 
-Điểm tăng khoảng 0.00170 theo venue, dưới mức 0.002 của lượt xác nhận. Trung bình qua các cách chia, ba fold nhỉnh hơn nhưng fold 1 giảm 0.00751 và kéo chênh lệch trung bình của năm fold xuống dưới 0. Chưa xuất CSV nộp. Chạy lại bằng [`confirm_calibrated_candidate.py`](../results/experiments/aligned_specter_ensemble/confirm_calibrated_candidate.py), báo cáo trong `calibrated_candidate_confirmation/`.
+Điểm tăng khoảng 0.00170 theo venue, dưới mức 0.002 của lượt xác nhận. Trung bình qua các cách chia, ba fold nhỉnh hơn nhưng fold 1 giảm 0.00751 và kéo chênh lệch trung bình của năm fold xuống dưới 0. Chưa xuất CSV nộp. Chạy lại bằng [`confirm_calibrated_candidate.py`](../experiments/specter2_aligned/scripts/confirm_calibrated_candidate.py), báo cáo trong `calibrated_candidate_confirmation/`.
 
 ### 03/12/2026 — Hiệu chỉnh bước chọn theo tỷ lệ đáng đọc từng venue và năm
 
@@ -502,7 +502,7 @@ Cố định bản hiệu chỉnh năm ở bước chọn và venue ở bước 
 | Chỉ hiệu chỉnh theo xác suất đáng đọc | 0.62680 / 0.62758 | 0.63278 / 0.63158 | 2/5 và 3/5 |
 | Hiệu chỉnh cả gain và xác suất trên bước chọn | 0.62826 / 0.62909 | 0.63433 / 0.63323 | 3/5 và 2/5 |
 
-Chưa xuất CSV nộp. Chạy lại bằng [`venue_year_coverage.py`](../results/experiments/aligned_specter_ensemble/venue_year_coverage.py), báo cáo trong `venue_year_coverage/`.
+Chưa xuất CSV nộp. Chạy lại bằng [`venue_year_coverage.py`](../experiments/specter2_aligned/scripts/venue_year_coverage.py), báo cáo trong `venue_year_coverage/`.
 
 ### 03/12/2026 — Giảm hiệu chỉnh ở nhóm venue và năm có ước lượng bất định
 
@@ -513,7 +513,7 @@ Ngoài hệ số dựa trên số bài fit, nhân mức hiệu chỉnh với `d�
 | Hiệu chỉnh năm có co theo bất định ở bước chọn | 0.62793 / 0.62867 | 0.63392 / 0.63273 | 3/5 và 4/5 |
 | Hiệu chỉnh năm có co theo bất định ở chọn và xếp | 0.62806 / 0.62883 | 0.63402 / 0.63284 | 3/5 và 3/5 |
 
-Hai phương án đều tăng điểm trung bình trên fold giữ riêng ở mỗi lượt lấy mẫu. Bản thứ hai tăng 0.00185 / 0.00172 trên mẫu cùng tỷ lệ venue. Chưa xuất CSV nộp theo tiêu chí ban đầu. Chạy lại bằng [`venue_year_reliability.py`](../results/experiments/aligned_specter_ensemble/venue_year_reliability.py), báo cáo trong `venue_year_reliability/`.
+Hai phương án đều tăng điểm trung bình trên fold giữ riêng ở mỗi lượt lấy mẫu. Bản thứ hai tăng 0.00185 / 0.00172 trên mẫu cùng tỷ lệ venue. Chưa xuất CSV nộp theo tiêu chí ban đầu. Chạy lại bằng [`venue_year_reliability.py`](../experiments/specter2_aligned/scripts/venue_year_reliability.py), báo cáo trong `venue_year_reliability/`.
 
 ### 03/12/2026 — SPECTER2 với một câu từ abstract đã xác minh
 
@@ -533,7 +533,7 @@ Fine-tune toàn bộ SPECTER2 trên 5 fold, 3 epoch, seed 42. Với 1.642 bài t
 
 Bản đạt tiêu chí dùng tổ hợp title, ordinal và hai seed của nhánh cặp khó. Bước chọn cộng hiệu chỉnh năm có co theo bất định và `0.25 × clip(Δgain + 0.5 × ΔP(Label > 1), −0.12, 0.12)` từ abstract. Bước xếp cộng hiệu chỉnh năm, phần chênh do cân venue và `0.25 × clip(Δgain, −0.12, 0.12)`. Mỗi `Δ` đo trên cùng model khi thêm câu abstract. Trên hai lượt lấy mẫu, bản này thắng 74.2% và 72.0% số mẫu theo venue, đồng thời tăng 0.00159 và 0.00129 khi khớp cả venue lẫn năm. Chọn 358 bài trong 596 ID, thay 10 bài so với mốc 0.66879. Kết quả là OOF trên các fold dùng chung trong nhật ký.
 
-Train bằng `train_class_distribution.py --abstract-sentences`, chấm và tạo CSV bằng [`compact_abstract_delta.py`](../results/experiments/aligned_specter_ensemble/compact_abstract_delta.py). Báo cáo local trong `compact_abstract_output/` và `compact_abstract_delta/`. [CSV thử đã xác thực](../submissions/history/aligned_specter_compact_abstract_abstract_utility_reliable_year_top358_trial.csv)
+Train bằng `train_class_distribution.py --abstract-sentences`, chấm và tạo CSV bằng [`compact_abstract_delta.py`](../experiments/specter2_aligned/scripts/compact_abstract_delta.py). Báo cáo local trong `compact_abstract_output/` và `compact_abstract_delta/`. [CSV thử đã xác thực](../submissions/history/aligned_specter_compact_abstract_abstract_utility_reliable_year_top358_trial.csv)
 
 Kết quả nộp theo ảnh Kaggle của nhóm là **Public 0.66851**, thấp hơn bản xếp lại nhãn 4–5 **0.00028**. Bản xếp lại nhãn 4–5 vẫn dẫn đầu Public với **0.66879**. Điểm Private của bản thử chưa có.
 
@@ -554,7 +554,7 @@ Fit hai head logistic theo cặp trên điểm OOF của title, ordinal, kernel,
 | Hiệu chỉnh bước xếp | 0.62609 / 0.62698 | 0.63289 / 0.63177 | 3/5 và 4/5 |
 | Hiệu chỉnh cả hai bước | 0.62641 / 0.62732 | 0.63294 / 0.63125 | 2/5 và 2/5 |
 
-Chưa xuất CSV mới. Chạy lại bằng [`pairwise_score_correction.py`](../results/experiments/aligned_specter_ensemble/pairwise_score_correction.py).
+Chưa xuất CSV mới. Chạy lại bằng [`pairwise_score_correction.py`](../experiments/specter2_aligned/scripts/pairwise_score_correction.py).
 
 ### 04/12/2026 — Kernel chủ đề có tương tác venue và năm
 
@@ -567,7 +567,7 @@ Fit kernel Ridge dự đoán gain và xác suất đáng đọc, dùng BGE + TF-
 | Cộng chênh so với kernel đối chứng | 0.62463 / 0.62526 | 0.63126 / 0.63013 |
 | Cộng chênh và hiệu chỉnh theo năm | 0.62542 / 0.62606 | 0.63184 / 0.63093 |
 
-Cả bốn cách đều giảm OOF trung bình so với mốc 0.66879. Chưa xuất CSV mới. Chạy lại bằng [`venue_topic_kernel.py`](../results/experiments/aligned_specter_ensemble/venue_topic_kernel.py).
+Cả bốn cách đều giảm OOF trung bình so với mốc 0.66879. Chưa xuất CSV mới. Chạy lại bằng [`venue_topic_kernel.py`](../experiments/specter2_aligned/scripts/venue_topic_kernel.py).
 
 ### 04/12/2026 — Tối ưu danh sách có đúng 358 bài
 
@@ -578,7 +578,7 @@ Giữ thứ tự đọc do model dự đoán và dùng quy hoạch động để
 | Tối ưu trên thứ tự của bản 0.66879 | 0.62634 / 0.62722 | 0.63275 / 0.63115 | 1/5 và 2/5 |
 | Tối ưu trên thứ tự của bản abstract 0.66851 | 0.62790 / 0.62886 | 0.63409 / 0.63246 | 2/5 và 2/5 |
 
-Bản tối ưu trên thứ tự abstract thấp hơn chính bản abstract trên cả hai lượt OOF theo venue. Chưa xuất CSV mới. Chạy lại bằng [`optimize_fixed_shortlist.py`](../results/experiments/aligned_specter_ensemble/optimize_fixed_shortlist.py).
+Bản tối ưu trên thứ tự abstract thấp hơn chính bản abstract trên cả hai lượt OOF theo venue. Chưa xuất CSV mới. Chạy lại bằng [`optimize_fixed_shortlist.py`](../experiments/specter2_aligned/scripts/optimize_fixed_shortlist.py).
 
 ### 04/12/2026 — Hiệu chỉnh phân phối năm nhãn theo venue và năm
 
@@ -600,7 +600,7 @@ Bản hiệu chỉnh cả chọn và xếp nhỉnh nhất trên mẫu khớp đ�
 | 130363 | +0.00255 | +0.00042 | 4/5 |
 | 174001 | +0.00227 | +0.00054 | 3/5 |
 
-Ba lượt này chia lại cùng dữ liệu OOF. So với bản 0.66879, CSV thay 11 bài trong 358 bài được chọn. So với bản abstract, CSV thay 3 bài. Lượt nộp `59344759` ngày 04/12/2026 đạt **Public 0.66640**, giảm **0.00239** so với bản chính và **0.00211** so với bản abstract. Điểm Private chưa có. Giữ bản chính 0.66879. Chạy lại bằng [`calibrate_grade_priors.py`](../results/experiments/aligned_specter_ensemble/calibrate_grade_priors.py) với `--confirm`. [CSV đã nộp](../submissions/history/aligned_specter_grade_prior_grade_prior_ensemble_top358_trial.csv)
+Ba lượt này chia lại cùng dữ liệu OOF. So với bản 0.66879, CSV thay 11 bài trong 358 bài được chọn. So với bản abstract, CSV thay 3 bài. Lượt nộp `59344759` ngày 04/12/2026 đạt **Public 0.66640**, giảm **0.00239** so với bản chính và **0.00211** so với bản abstract. Điểm Private chưa có. Giữ bản chính 0.66879. Chạy lại bằng [`calibrate_grade_priors.py`](../experiments/specter2_aligned/scripts/calibrate_grade_priors.py) với `--confirm`. [CSV đã nộp](../submissions/history/aligned_specter_grade_prior_grade_prior_ensemble_top358_trial.csv)
 
 ### 04/12/2026 — Fine-tune SPECTER2 học thứ tự theo nhóm bài
 
@@ -613,11 +613,11 @@ Fine-tune toàn bộ encoder trên RTX 3050, 5 fold, 3 epoch, seed 42. Cộng lo
 | Ghép 20% vào chọn và xếp của bản abstract | 0.62799 / 0.62876 | 0.63383 / 0.63236 | 4/5 và 4/5 |
 | Ghép 20% chỉ vào bước chọn của bản abstract | 0.62787 / 0.62865 | 0.63356 / 0.63207 | 4/5 và 4/5 |
 
-Hai bản ghép listwise với abstract có nhiều fold thắng, nhưng OOF theo venue thấp hơn bản abstract gốc ở cả hai lượt. Chưa xuất CSV mới. Train bằng `train_class_distribution.py --listwise` và chấm bằng [`evaluate_listwise.py`](../results/experiments/aligned_specter_ensemble/evaluate_listwise.py).
+Hai bản ghép listwise với abstract có nhiều fold thắng, nhưng OOF theo venue thấp hơn bản abstract gốc ở cả hai lượt. Chưa xuất CSV mới. Train bằng `train_class_distribution.py --listwise` và chấm bằng [`evaluate_listwise.py`](../experiments/specter2_aligned/scripts/evaluate_listwise.py).
 
 ### 04/12/2026 — So sánh Hybrid RankNet cùng venue và Qwen3B QLoRA
 
-Hybrid so ba lượt train title có cùng 5 fold, seed 42, 2 epoch và batch hiệu dụng 16. Bản đối chứng giữ DOI prefix và RankNet trên mọi cặp trong batch. Bản thứ hai bỏ DOI prefix khỏi input và chỉ tính RankNet với cặp cùng venue. Bản thứ ba thêm trọng số 0.35 cho các bài ICLP trong loss. Cả ba lượt vẫn dùng DOI để lọc trùng với fold validation. Mỗi lượt được chấm với gain thuần và với luật chọn 85% rank gain + 15% rank xác suất đáng đọc, vẫn xếp thứ tự theo gain. Train bằng [`train_hybrid_venue_oof.py`](../scripts/experiments/train_hybrid_venue_oof.py).
+Hybrid so ba lượt train title có cùng 5 fold, seed 42, 2 epoch và batch hiệu dụng 16. Bản đối chứng giữ DOI prefix và RankNet trên mọi cặp trong batch. Bản thứ hai bỏ DOI prefix khỏi input và chỉ tính RankNet với cặp cùng venue. Bản thứ ba thêm trọng số 0.35 cho các bài ICLP trong loss. Cả ba lượt vẫn dùng DOI để lọc trùng với fold validation. Mỗi lượt được chấm với gain thuần và với luật chọn 85% rank gain + 15% rank xác suất đáng đọc, vẫn xếp thứ tự theo gain. Train bằng [`train_hybrid_venue_oof.py`](../experiments/specter2_aligned/scripts/train_hybrid_venue_oof.py).
 
 | Cấu hình Hybrid | Gain thuần, OOF theo venue 42 / 137 | Chọn 85/15, OOF theo venue 42 / 137 | Chọn 85/15, OOF khớp venue và năm 42 / 137 |
 |---|---:|---:|---:|
@@ -645,7 +645,7 @@ Thử QLoRA local trên RTX 3050 4 GB. Batch 2 qua smoke test nhưng mất kho�
 | Ghép 20% Qwen title với SPECTER2 0.66879 | 0.62270 | — |
 | Ghép 20% Qwen có hàng xóm với SPECTER2 0.66879 | 0.62240 | — |
 
-Câu hỏi về lợi ích của retrieval được kiểm tra trực tiếp trên cùng fold: Qwen dùng hàng xóm tốt hơn Qwen title độc lập, nhưng thấp hơn kNN. Cả hai bản ghép đều chưa cải thiện mốc. Bảng này chấm riêng fold 1. Báo cáo local trong `qwen_full_local/fold_diagnostics.csv`. Mã chấm chung là [`evaluate_hybrid_and_qwen.py`](../results/experiments/aligned_specter_ensemble/evaluate_hybrid_and_qwen.py).
+Câu hỏi về lợi ích của retrieval được kiểm tra trực tiếp trên cùng fold: Qwen dùng hàng xóm tốt hơn Qwen title độc lập, nhưng thấp hơn kNN. Cả hai bản ghép đều chưa cải thiện mốc. Bảng này chấm riêng fold 1. Báo cáo local trong `qwen_full_local/fold_diagnostics.csv`. Mã chấm chung là [`evaluate_hybrid_and_qwen.py`](../experiments/specter2_aligned/scripts/evaluate_hybrid_and_qwen.py).
 
 Trên 500 mẫu cùng tỷ lệ venue lấy trong fold 1 và chấm theo hai nửa, ghép 20% Qwen title vào mốc hiệu chỉnh phân phối nhãn giảm **0.00276** và thắng **92/500** mẫu. Ghép 20% Qwen có hàng xóm giảm **0.00089**, thắng **198/500** mẫu. Đây là kiểm tra độ nhạy khi chia lại cùng fold, dữ liệu gốc vẫn chỉ từ một fold. Báo cáo local trong `qwen_full_local/fold1_paired_venue.csv`.
 
@@ -669,11 +669,11 @@ Phiên Kaggle đầu thất bại trước khi train vì `bitsandbytes==0.46.1` 
 
 Dừng thử nghiệm Qwen ở pilot theo lựa chọn của nhóm. Hai fold đầu có đủ dự đoán của cả hai nhánh còn fold 3 chỉ có dự đoán của nhánh title. Kết luận so sánh dùng hai fold đầu. Hybrid đã chấm đủ năm fold. Hai hướng thử chưa cho mức tăng OOF đủ để xuất CSV mới và chưa có điểm Kaggle Public hoặc Private.
 
-Xem [bảng điểm Hybrid qua 5 fold](../results/experiments/aligned_specter_ensemble/hybrid_venue_output/paired_comparisons.csv) và [bảng tóm tắt pilot Qwen](../results/experiments/aligned_specter_ensemble/qwen_full_local/fold12_paired_venue.csv).
+Xem [bảng điểm Hybrid qua 5 fold](../experiments/specter2_aligned/results/hybrid_venue_output/paired_comparisons.csv) và [bảng tóm tắt pilot Qwen](../experiments/specter2_aligned/results/qwen_full_local/fold12_paired_venue.csv).
 
 ### 04/12/2026 — SPECTER2 Hybrid, SciNCL, DeBERTa-v3-base và ghép worthwhile
 
-Thử nghiệm trên cùng 5 fold BGE, 3 seed `(42, 123, 456)`, cố định 3 epoch bằng [`scripts/train_aligned_oof_specter_hybrid.py`](../scripts/experiments/train_aligned_oof_specter_hybrid.py). Thay loss sang `MSE + 0.2·BCE + 0.1·RankNet` (batch 16), ghép `[CLS] + MeanPool` (1.536 chiều), Multi-Sample Dropout 5 nhánh (`0.1`–`0.5`) và thêm `DOI prefix` vào chuỗi đầu vào.
+Thử nghiệm trên cùng 5 fold BGE, 3 seed `(42, 123, 456)`, cố định 3 epoch bằng [`scripts/train_aligned_oof_specter_hybrid.py`](../experiments/specter2_aligned/scripts/train_aligned_oof_specter_hybrid.py). Thay loss sang `MSE + 0.2·BCE + 0.1·RankNet` (batch 16), ghép `[CLS] + MeanPool` (1.536 chiều), Multi-Sample Dropout 5 nhánh (`0.1`–`0.5`) và thêm `DOI prefix` vào chuỗi đầu vào.
 
 | Phương án (top 358, cùng tỷ lệ venue, seed 42 / 137) | OOF `venue_matched` | OOF `unstratified` | Thắng fold giữ riêng | Ghi chú |
 |---|---:|---:|---:|---|
@@ -683,18 +683,18 @@ Thử nghiệm trên cùng 5 fold BGE, 3 seed `(42, 123, 456)`, cố định 3 e
 | `malteos/scincl` Hybrid (`title`) | 0.62155 / — | 0.62806 / — | — | Blend 5–50% không thắng rõ |
 | `microsoft/deberta-v3-base` Hybrid (LLRD 0.9, FP32) | 0.58566 / — | 0.59250 / — | — | Độc lập yếu; ghép 5% vào bước chọn đạt 0.62887 / 0.62960 (thắng 2/5 fold) |
 
-Chấm bằng [`scripts/evaluate_hybrid_aux.py`](../scripts/experiments/evaluate_hybrid_aux.py) và [`scripts/evaluate_blend.py`](../scripts/experiments/evaluate_blend.py). Nhánh `abstract_multiseed` tiếp tục thấp hơn `title_multiseed` trên cả SPECTER2 (`0.62252`) lẫn SciNCL (`0.61397`). Lưu ý `DOI prefix` `10.24963` giảm tỷ lệ từ 18.5% (train test-venues) xuống 9.9% (test).
+Chấm bằng [`scripts/evaluate_hybrid_aux.py`](../experiments/audits_h1_h2_h3/scripts/evaluate_hybrid_aux.py) và [`scripts/evaluate_blend.py`](../experiments/lexical_and_stacking/scripts/evaluate_blend.py). Nhánh `abstract_multiseed` tiếp tục thấp hơn `title_multiseed` trên cả SPECTER2 (`0.62252`) lẫn SciNCL (`0.61397`). Lưu ý `DOI prefix` `10.24963` giảm tỷ lệ từ 18.5% (train test-venues) xuống 9.9% (test).
 
 ### 05/12/2026 — Audit A1–A5 và hiệu chỉnh cấu trúc kỷ yếu (H1)
 
-Chạy kiểm tra chẩn đoán [`scripts/audit_a1_a5.py`](../scripts/experiments/audit_a1_a5.py) trên OOF `SPECTER2 Hybrid` (`aligned_specter_hybrid_oof_results.zip`) để tìm nút thắt ngoài văn bản tiêu đề:
+Chạy kiểm tra chẩn đoán [`scripts/audit_a1_a5.py`](../experiments/audits_h1_h2_h3/scripts/audit_a1_a5.py) trên OOF `SPECTER2 Hybrid` (`aligned_specter_hybrid_oof_results.zip`) để tìm nút thắt ngoài văn bản tiêu đề:
 
 - **A1 (Bài sót trong `CAV ∪ LICS`):** 64.7% bài dương bị sót ngoài top 60% là `Label 2` (29.8% `Label 3`, 5.5% `Label 4`, 0% `Label 5`). Pairwise AUC: `1 vs 4–5 = 0.9342`, `1 vs 3 = 0.7868`, `1 vs 2 = 0.6909`, `1 vs >1 = 0.7860` (ranh giới 1–2 vẫn còn tín hiệu).
 - **A3 (Cấu trúc kỷ yếu — tín hiệu mới):** Phần dư (`Label - SPECTER2`) trong `CAV ∪ LICS` có **`vol_icc = 0.0564`** theo mã quyển DOI (vượt ngưỡng `0.02`) và tự tương quan **`id` liền kề lag-1 `r = +0.0773` (`p = 0.008`)**.
 - **A4 (Từ khóa `CAV ∪ LICS`):** 7 cụm có `|z| > 3.0` (`p = 0.0`): nhóm dương mạnh gồm *probabilistic (+4.28), learning (+3.48), neural (+3.31), networks (+3.20), logic (+3.04)*; nhóm âm gồm *computer (-3.36), quantum (-3.04), homotopy (-2.13), smt (-2.11)*.
 - **A5 (Độ phủ ngoài):** 69.3% bài test có tác giả từng xuất hiện trong train; 68.1% bài `CAV ∪ LICS` trong test có DOI `10.xxxx` hợp lệ (đủ điều kiện khai thác OpenAlex).
 
-Từ kết quả A3, [`scripts/probe_h1_proceedings.py`](../scripts/experiments/probe_h1_proceedings.py) cộng thêm điều chỉnh phần dư kỷ yếu (`0.5 × vol_shrunk_res + 0.5 × id_nbr_w3_res` trong cửa sổ `id ±3`, fit hoàn toàn trên `outer-train` sau khi loại validation, trùng title và trùng DOI):
+Từ kết quả A3, [`scripts/probe_h1_proceedings.py`](../experiments/audits_h1_h2_h3/scripts/probe_h1_proceedings.py) cộng thêm điều chỉnh phần dư kỷ yếu (`0.5 × vol_shrunk_res + 0.5 × id_nbr_w3_res` trong cửa sổ `id ±3`, fit hoàn toàn trên `outer-train` sau khi loại validation, trùng title và trùng DOI):
 
 | Phương án (`h1_direct_on_ww`, top 358) | OOF `venue_matched` (seed 42 / 137) | Tỷ lệ thắng (`win%`) | OOF `unstratified` | Thắng fold giữ riêng |
 |---|---:|---:|---:|---:|
@@ -707,12 +707,12 @@ Từ kết quả A3, [`scripts/probe_h1_proceedings.py`](../scripts/experiments/
 
 Kiểm chứng hai hướng mở rộng sạch metadata ngoài `id`/`DOI prefix` trên cùng 5 fold aligned, mặc định ghép trên nền `SPECTER2 title_multiseed` sạch (`Public 0.66859`: OOF `venue_matched` `0.62612 / 0.62702`, `unstratified` `0.63259 / 0.63306`, `outer_fold` `0.63100`):
 
-- **H3 — OpenAlex Bibliographic Coupling** ([`scripts/run_h3_openalex_coupling.py`](../scripts/experiments/run_h3_openalex_coupling.py), `results/experiments/h3_openalex/summary.csv` (chỉ có trên máy chạy thử, không có trong repo)):
+- **H3 — OpenAlex Bibliographic Coupling** ([`scripts/run_h3_openalex_coupling.py`](../experiments/audits_h1_h2_h3/scripts/run_h3_openalex_coupling.py), `experiments/audits_h1_h2_h3/results/h3_openalex/summary.csv` (chỉ có trên máy chạy thử, không có trong repo)):
   - Lấy `1.813` bản ghi DOI từ OpenAlex (`11.032` token `ref`/`rel`/`topic`), độ phủ `>= 8` refs trong `CAV ∪ LICS` đạt **64.9%** (`Train = 57.3%`, `Test = 59.6%`).
   - Dùng `TruncatedSVD(128)` + cosine kernel trên phần dư từng venue trong outer-train. **Partial Spearman** với phần dư SPECTER2 trong `CAV ∪ LICS` (`n = 817`) chỉ đạt **`-0.0056`**.
   - `h3_rank_blend_95_5` chỉ nhỉnh ở `venue_matched` (`0.62639 / 0.62734`, `+0.00028 / +0.00032`), nhưng giảm trên `unstratified` (`0.63251 / 0.63301`, `-0.00009 / -0.00005`) và thua **`4/5` outer folds** (`1/5` wins, `0.63063`, `-0.00038`); các trọng số `>= 10%` đều giảm. **Quyết định:** Dừng H3, không xuất CSV.
 
-- **H2 — Frozen LLM (`Qwen3-Embedding-4B` + 8 genre logits `Qwen2.5-7B-Instruct`)** ([`notebooks/extract_h2_qwen_embedding_kaggle.ipynb`](../notebooks/experiments/extract_h2_qwen_embedding_kaggle.ipynb), [`scripts/evaluate_h2_frozen_llm.py`](../scripts/experiments/evaluate_h2_frozen_llm.py), `results/experiments/h2_frozen_llm_eval_seed42/summary.csv` (chỉ có trên máy chạy thử, không có trong repo), `results/experiments/h2_frozen_llm_eval/summary.csv` (chỉ có trên máy chạy thử, không có trong repo)):
+- **H2 — Frozen LLM (`Qwen3-Embedding-4B` + 8 genre logits `Qwen2.5-7B-Instruct`)** ([`notebooks/extract_h2_qwen_embedding_kaggle.ipynb`](../experiments/specter2_aligned/notebooks/other_encoders/extract_h2_qwen_embedding_kaggle.ipynb), [`scripts/evaluate_h2_frozen_llm.py`](../experiments/audits_h1_h2_h3/scripts/evaluate_h2_frozen_llm.py), `experiments/audits_h1_h2_h3/results/h2_frozen_llm_eval_seed42/summary.csv` (chỉ có trên máy chạy thử, không có trong repo), `experiments/audits_h1_h2_h3/results/h2_frozen_llm_eval/summary.csv` (chỉ có trên máy chạy thử, không có trong repo)):
   - Trích xuất embedding đóng băng trên chuỗi `Title | Venue | Year | Authors`, sau đó fit `PCA(256) + RidgeCV / LogisticRegression` trong từng outer-fold. Các nhánh dùng 8 genre logits (`h2_genre_stack`: `-0.00238 / -0.00211`; `blend_sp85_h2emb10_genre5`: `+0.00122 / +0.00126`, `2/5` folds) đều kém hơn chỉ dùng embedding.
 
 | Phương án H2 (top 358, `pca256`, seed 42 / 137) | `venue_matched` (win%) | `unstratified` (win%) | `outer_fold` (wins) | Ghi chú |
@@ -721,7 +721,7 @@ Kiểm chứng hai hướng mở rộng sạch metadata ngoài `id`/`DOI prefix`
 | `blend_sp85_h2emb15` (85% SP + 15% H2) | `0.62792 / 0.62884` (71.8% / 74.2%) | `0.63407 / 0.63453` | `0.63247` (3/5) | Tăng cả `relevance` & `coverage` |
 | `sel_sp80_h2worth10_spworth10_ord_sp` | `0.62816 / 0.62908` (76.4% / 76.6%) | `0.63449 / 0.63497` | `0.63307` (3/5) | Đẩy `coverage` bằng `P(Label > 1)` |
 
-- **Audit chống Overfit H2 ([`scripts/audit_h2_generalization.py`](../scripts/experiments/audit_h2_generalization.py), `results/experiments/h2_generalization_audit/report.json` (chỉ có trên máy chạy thử, không có trong repo), `results/experiments/h2_generalization_audit/pca_sweep.csv` (chỉ có trên máy chạy thử, không có trong repo)) — Cảnh báo nhóm KHÔNG đi theo hướng này:**
+- **Audit chống Overfit H2 ([`scripts/audit_h2_generalization.py`](../experiments/audits_h1_h2_h3/scripts/audit_h2_generalization.py), `experiments/audits_h1_h2_h3/results/h2_generalization_audit/report.json` (chỉ có trên máy chạy thử, không có trong repo), `experiments/audits_h1_h2_h3/results/h2_generalization_audit/pca_sweep.csv` (chỉ có trên máy chạy thử, không có trong repo)) — Cảnh báo nhóm KHÔNG đi theo hướng này:**
   1. **Adversarial Validation (`Train` test-venues vs `Test.csv`):** **`adv_auc_pca64 = 0.6654`**, **`adv_auc_pca256 = 0.7607`** (vượt ngưỡng `<= 0.65`). Do prompt chứa `Venue | Year | Authors`, các chiều PCA cao phân biệt rất mạnh Train và Test thay vì chỉ mang ngữ nghĩa khoa học chung.
   2. **Khử `(Venue × Year)` & Forward Holdout (`<= 2019` fit → `> 2019` test):**
      - Trong từng nhóm `(venue, year)` cố định (`n = 1.261`, `27.927` cặp `CAV ∪ LICS`): `Spearman(H2, sp_residual)` bị âm (**`-0.0218`** ở `pca128`, **`-0.0416`** ở `pca256`); pairwise accuracy ở `pca256` giảm từ `0.77939` xuống **`0.77771` (`-0.00168`)**.
@@ -748,9 +748,9 @@ Chạy tại thư mục gốc repo. Các kiểm tra CSV và đánh giá OOF khô
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
-`evaluate.py` đọc OOF đã lưu và threshold của lần chạy tốt nhất, không train hoặc tìm threshold mới. Kết quả nằm trong [`reports/evaluation/`](../results/experiments/specter2_v1/evaluation): điểm từng fold, trung bình/độ lệch chuẩn, phân tích venue, nhãn và ví dụ lỗi.
+`evaluate.py` đọc OOF đã lưu và threshold của lần chạy tốt nhất, không train hoặc tìm threshold mới. Kết quả nằm trong [`reports/evaluation/`](../experiments/specter2_first_runs/results/evaluation): điểm từng fold, trung bình/độ lệch chuẩn, phân tích venue, nhãn và ví dụ lỗi.
 
-Để chạy lại bản SPECTER2 lịch sử 0.65576 trên Colab, mở [`notebooks/test/train_specter2_priority_colab.ipynb`](../notebooks/experiments/train_specter2_priority_v1_colab.ipynb), chọn T4 GPU và chạy toàn bộ notebook. Bản này kèm mã nguồn và dữ liệu. Xem mục đồng bộ fold bên dưới để chạy lại phương pháp của bản 0.66859.
+Để chạy lại bản SPECTER2 lịch sử 0.65576 trên Colab, mở [`notebooks/test/train_specter2_priority_colab.ipynb`](../experiments/specter2_first_runs/notebooks/train_specter2_priority_v1_colab.ipynb), chọn T4 GPU và chạy toàn bộ notebook. Bản này kèm mã nguồn và dữ liệu. Xem mục đồng bộ fold bên dưới để chạy lại phương pháp của bản 0.66859.
 
 Để chạy từ checkout với kernel/môi trường CUDA có PyTorch phù hợp:
 
@@ -759,7 +759,7 @@ python -m pip install "transformers>=4.41,<5"
 python scripts/train_specter2.py --threshold 0.25 --output submissions/candidates/specter2_priority.csv
 ```
 
-[`notebooks/test/train_specter2_priority.ipynb`](../notebooks/experiments/train_specter2_priority_v1.ipynb) là notebook chạy từ checkout. Cài PyTorch CUDA theo môi trường máy; `requirements.txt` không tự cài PyTorch. CPU được hỗ trợ nhưng fine-tuning sẽ chậm. Lệnh train ghi candidate mới và có thể ghi đè OOF trong `results/`; nên dùng checkout riêng khi phát triển. CSV trong `submissions/final/` không bị lệnh trên ghi đè.
+[`notebooks/test/train_specter2_priority.ipynb`](../experiments/specter2_first_runs/notebooks/train_specter2_priority_v1.ipynb) là notebook chạy từ checkout. Cài PyTorch CUDA theo môi trường máy; `requirements.txt` không tự cài PyTorch. CPU được hỗ trợ nhưng fine-tuning sẽ chậm. Lệnh train ghi candidate mới và có thể ghi đè OOF trong `results/`; nên dùng checkout riêng khi phát triển. CSV trong `submissions/final/` không bị lệnh trên ghi đè.
 
 ### Three-model rank-blend candidate
 
@@ -813,7 +813,7 @@ This fits a worthwhile-paper classifier and a conditional-gain regressor on
 BGE/lexical OOF features, then evaluates the meta-model using grouped splits
 inside each BGE outer fold. It writes
 `submissions/candidates/two_head_meta_stack_top333.csv` and OOF diagnostics to
-`results/experiments/two_head_meta_stack/`. The command also reads the archived
+`experiments/lexical_and_stacking/results/two_head_meta_stack/`. The command also reads the archived
 abstract run when available to report its coverage/fold alignment.
 
 On the current 500 paired resamples of 298 test-venue OOF papers, the two-head
@@ -849,8 +849,8 @@ Tạo input bundle từ các archive kết quả hiện có:
 ```
 
 Sau đó mở
-[`notebooks/train_aligned_oof_specter_colab.ipynb`](../notebooks/experiments/train_aligned_oof_specter_colab.ipynb)
-trên Colab có GPU, tải lên `results/experiments/aligned_specter_gpu_input.zip`,
+[`notebooks/train_aligned_oof_specter_colab.ipynb`](../experiments/specter2_aligned/notebooks/core/train_aligned_oof_specter_colab.ipynb)
+trên Colab có GPU, tải lên `experiments/specter2_aligned/results/aligned_specter_gpu_input.zip`,
 chạy notebook và tải về `aligned_specter_oof_results.zip`. Notebook xác thực
 fold IDs và abstract IDs trước khi tải model/huấn luyện. Có thể chạy
 `scripts\train_aligned_oof_specter.py --validate-only` khi đã giải nén bundle
@@ -858,9 +858,9 @@ và truyền `--abstract-matches` cùng `--bge-folds` tới các file trong bund
 
 Các bản đã chuẩn bị sẵn để chạy GPU:
 
-- [Colab ready](../notebooks/experiments/train_aligned_oof_specter_colab_ready.ipynb), đã nhúng nguyên ZIP và kiểm tra SHA-256: [mở trên Colab](https://colab.research.google.com/drive/1Zx41-Z4iqLjLZvyPzEBO9DrKnPcWRGTQ).
-- [Kaggle notebook](../notebooks/experiments/train_aligned_oof_specter_kaggle.ipynb): [phiên Kaggle riêng tư](https://www.kaggle.com/code/lancheese1906/co3029-aligned-specter-oof), dùng [input dataset riêng tư](https://www.kaggle.com/datasets/lancheese1906/co3029-aligned-specter-gpu-input). Kaggle được cấu hình GPU T4 và Internet; code hiện dùng một CUDA GPU.
-- [Input ZIP chính xác](../results/experiments/aligned_specter_gpu_input.zip), SHA-256 `481ecb5ca0131afea386173eee2a773259826c0713db9ce64b0c9529f0cd124a`. File `.bundle` trong dataset Kaggle có cùng byte với ZIP, chỉ đổi đuôi để tránh tự giải nén khi upload.
+- [Colab ready](../experiments/specter2_aligned/notebooks/core/train_aligned_oof_specter_colab_ready.ipynb), đã nhúng nguyên ZIP và kiểm tra SHA-256: [mở trên Colab](https://colab.research.google.com/drive/1Zx41-Z4iqLjLZvyPzEBO9DrKnPcWRGTQ).
+- [Kaggle notebook](../experiments/specter2_aligned/notebooks/core/train_aligned_oof_specter_kaggle.ipynb): [phiên Kaggle riêng tư](https://www.kaggle.com/code/lancheese1906/co3029-aligned-specter-oof), dùng [input dataset riêng tư](https://www.kaggle.com/datasets/lancheese1906/co3029-aligned-specter-gpu-input). Kaggle được cấu hình GPU T4 và Internet; code hiện dùng một CUDA GPU.
+- [Input ZIP chính xác](../experiments/specter2_aligned/results/aligned_specter_gpu_input.zip), SHA-256 `481ecb5ca0131afea386173eee2a773259826c0713db9ce64b0c9529f0cd124a`. File `.bundle` trong dataset Kaggle có cùng byte với ZIP, chỉ đổi đuôi để tránh tự giải nén khi upload.
 
 Dataset và notebook Kaggle cần quyền của tài khoản sở hữu. Nếu chạy ở tài khoản
 khác, tạo dataset riêng từ ZIP trong repo và đổi dataset source tương ứng.

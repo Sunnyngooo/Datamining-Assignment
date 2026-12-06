@@ -39,7 +39,7 @@ def write_submission(test: pd.DataFrame, score: np.ndarray, path: Path) -> None:
     score = score + np.random.default_rng(M.SEED).uniform(0, 1e-9, len(score))  # phá hòa điểm ổn định
     sub = pd.DataFrame({"id": test["id"].astype(int), "priority": M.top_k(score, M.N_SELECT).round(9)})
     assert len(sub) == 596 and sub["id"].is_unique and (sub["priority"] > 0).sum() == M.N_SELECT
-    sub.to_csv(path, index=False)
+    sub.to_csv(path, index=False, lineterminator="\n")
     print("Đã ghi", path)
 
 

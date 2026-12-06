@@ -57,28 +57,21 @@ Các nhánh trong thiết kế ban đầu (TF-IDF Ridge, embedding đông lạnh
 ## Cấu trúc repo
 
 ```
-├── data/                    Dữ liệu Kaggle và fold — xem data/README.md
+├── data/                    Dữ liệu Kaggle, fold, và data/cleaned/ — xem data/README.md
 ├── notebooks/
 │   ├── 01_eda.ipynb                              Phân tích dữ liệu
-│   ├── 02_train_specter2_e4_8seed_kaggle.ipynb   Pipeline chính (train trên Kaggle)
-│   └── experiments/                              Notebook của các thử nghiệm đã loại
-├── scripts/
-│   ├── make_folds.py                Tạo lại / kiểm tra fold
-│   ├── analyze_epochs_seeds.py      Chấm OOF, so sánh cấu hình, Public vs Private, ca lỗi
-│   ├── simulate_public_noise.py     Mô phỏng độ nhiễu của Public
-│   ├── insight_rules_clusters.py    Apriori + KMeans
-│   ├── export_taught_baselines.py   File nộp baseline Apriori / KMeans
-│   ├── validate_submission.py       Kiểm tra định dạng file nộp
-│   └── experiments/                 Script của các thử nghiệm đã loại
+│   └── 02_train_specter2_e4_8seed_kaggle.ipynb   Pipeline chính (train trên Kaggle)
+├── scripts/                 make_folds, phân tích OOF, insight, validate (đường chạy chính)
+├── experiments/             Thử nghiệm đã loại, mỗi chủ đề một thư mục — xem experiments/README.md
 ├── src/                     Đọc dữ liệu (data/), chuẩn hóa tiêu đề, metric của cuộc thi (metrics.py)
 ├── results/
-│   ├── epochs_seeds/        Output của pipeline chính (120 lượt train) + analysis/
-│   ├── insights/            Bảng luật kết hợp, bảng cụm, điểm baseline
-│   └── experiments/         Kết quả các thử nghiệm cũ
+│   ├── model/               Output notebook 02 (runs/, OOF, summary, manifest)
+│   ├── analysis/            So sánh cấu hình, Public vs Private, ca lỗi
+│   └── insights/            Bảng luật kết hợp, bảng cụm, điểm baseline
 ├── submissions/             final/, history/, registry.csv — xem submissions/README.md
 ├── docs/                    Nhật ký thử nghiệm và các bản bàn giao
 ├── reports/                 Report cuối kỳ
-└── tests/                   Unit test (metric, kiểm tra file nộp, các hàm thử nghiệm)
+└── tests/                   Unit test của đường chạy chính (metric, file nộp)
 ```
 
 ## Tái lập
@@ -91,7 +84,7 @@ pip install -r requirements.txt
 ```
 
 - Phần phân tích chạy trên CPU, đã kiểm tra với Python 3.13 và đúng các phiên bản trong `requirements.txt`. **`scikit-learn==1.6.1` là bắt buộc** để tạo lại fold giống hệt.
-- Phần train chạy trên Kaggle với thư viện có sẵn. Lần chạy của bản final dùng torch 2.11.0+cu130 và transformers 5.20.2 (ghi trong `results/epochs_seeds/manifest.json`).
+- Phần train chạy trên Kaggle với thư viện có sẵn. Lần chạy của bản final dùng torch 2.11.0+cu130 và transformers 5.20.2 (ghi trong `results/model/manifest.json`).
 - Seed: train dùng 42, 123, 456, 7, 2024, 31337, 777, 1001 (seed thực của mỗi mô hình = seed + 1000 × fold); fold dùng `random_state=42`; đánh giá OOF dùng seed lấy mẫu 42 và 137; KMeans dùng `random_state=42`.
 
 ### 2. Fold
@@ -106,7 +99,7 @@ python scripts/make_folds.py        # kỳ vọng: "Khớp với data/folds/bge_
 2. Import [`notebooks/02_train_specter2_e4_8seed_kaggle.ipynb`](notebooks/02_train_specter2_e4_8seed_kaggle.ipynb), Add Input là dataset vừa tạo.
 3. Settings: Accelerator **GPU T4 x1**, **Internet On** (để tải SPECTER2 từ Hugging Face).
 4. **Save Version → Save & Run All**. Lần chạy ngày 06/12 mất **1.84 giờ** cho 120 lượt train (3 cấu hình epoch × 8 seed × 5 fold). Muốn chỉ tái tạo bản final thì đặt `EPOCH_CONFIGS = [4]` để giảm còn 40 lượt.
-5. Tải `co3029_epochs_seeds_results.zip` từ tab Output và giải nén: thư mục `runs/` → `results/epochs_seeds/runs/`, các file trong `results/` → `results/epochs_seeds/`, file `submission_title_e4_8seed_top358.csv` → `submissions/final/`.
+5. Tải `co3029_epochs_seeds_results.zip` từ tab Output và giải nén: thư mục `runs/` → `results/model/runs/`, các file trong `results/` → `results/model/`, file `submission_title_e4_8seed_top358.csv` → `submissions/final/`.
 
 ### 4. Đánh giá, phân tích và kiểm tra (CPU, dưới 1 phút)
 
@@ -116,19 +109,21 @@ python scripts/simulate_public_noise.py
 python scripts/insight_rules_clusters.py
 python scripts/export_taught_baselines.py
 python scripts/validate_submission.py --submission submissions/final/submission_title_e4_8seed_top358.csv --test data/Test.csv
-pytest -q tests          # cần thêm torch và transformers cho các test của script thử nghiệm
+pytest -q               # 12 passed nếu chưa cài torch; 22 passed nếu có torch và transformers
 ```
 
 Kết quả kỳ vọng (từ các file `.npz` có sẵn trong repo):
 
 | Đại lượng | Giá trị | Ở đâu |
 |---|---|---|
-| OOF e4_8seed (seed lấy mẫu 42 / 137) | 0.62762 / 0.62639 | `results/epochs_seeds/analysis/configs.csv` |
+| OOF e4_8seed (seed lấy mẫu 42 / 137) | 0.62762 / 0.62639 | `results/analysis/configs.csv` |
 | Δ e4_8seed so với mốc e3_3seed | +0.00259 / +0.00275, thắng 3/5 fold | như trên |
 | Tương quan chênh lệch Public–Private | 0.056 | `analysis/public_private.json` |
 | Độ lệch chuẩn điểm Public (298 bài) | 0.0215 | output `simulate_public_noise.py` |
-| Apriori / KMeans (OOF, seed 42) | 0.5606 / 0.5332 | `results/insights/rule_recommender_scores.csv`, output `export_taught_baselines.py` |
+| Apriori / KMeans (OOF, seed 42) | Apriori 0.5606 (giống nhau trên mọi nền tảng); KMeans ≈ 0.533 trên Linux, 0.528 trên Windows | `results/insights/rule_recommender_scores.csv`, output `export_taught_baselines.py` |
 | Bản final chính khác bản phụ | 13 bài vào / 13 bài ra | `analysis/test_differences.csv` |
+
+Bảng trong `results/insights/` được tạo trên Linux (Python 3.13, đúng phiên bản trong `requirements.txt`). Phần KMeans/SVD có thể lệch nhẹ giữa các nền tảng: vài bài ở ranh giới đổi cụm, silhouette lệch khoảng ±0.01; kết luận theo cụm không đổi. Chạy lại script sẽ ghi đè bảng đã commit; khôi phục bằng `git checkout -- results/insights`.
 
 ### 5. Kiểm tra file nộp
 

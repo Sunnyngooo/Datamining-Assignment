@@ -169,7 +169,7 @@ def main() -> None:
     ap.add_argument("--train", type=Path, default=PROJECT_ROOT / "data" / "train.csv")
     ap.add_argument("--test", type=Path, default=PROJECT_ROOT / "data" / "Test.csv")
     ap.add_argument("--folds", type=Path, default=PROJECT_ROOT / "data" / "folds" / "bge_oof_folds.csv")
-    ap.add_argument("--oof", type=Path, default=PROJECT_ROOT / "results/epochs_seeds/oof_title_e4_8seed.csv",
+    ap.add_argument("--oof", type=Path, default=PROJECT_ROOT / "results/model/oof_title_e4_8seed.csv",
                     help="OOF CSV với cột id, raw_gain")
     ap.add_argument("--out", type=Path, default=PROJECT_ROOT / "results" / "insights")
     args = ap.parse_args()
@@ -226,10 +226,10 @@ def main() -> None:
               "skip_frontmatter": stable["target"].eq("SKIP") & stable["frontmatter"]}
     for name, mask in groups.items():
         t = stable[mask].sort_values(["lift", "n"], ascending=False).drop_duplicates("antecedent")
-        t.round(3).to_csv(args.out / f"rules_{name}.csv", index=False)
+        t.round(3).to_csv(args.out / f"rules_{name}.csv", index=False, lineterminator="\n")
         print(f"\nLuật ổn định — {name} ({len(t)} luật, top 12 theo lift):")
         print(t.head(12)[["antecedent", "n", "confidence", "lift", "fit_conf", "held_conf", "held_lift"]].round(3).to_string(index=False))
-    rules_all.round(4).to_csv(args.out / "rules_all.csv", index=False)
+    rules_all.round(4).to_csv(args.out / "rules_all.csv", index=False, lineterminator="\n")
 
     # Recommender chỉ dựa trên luật (baseline của phương pháp itemset), chấm bằng metric của đề
     tv["rule_score"] = oof_rule_score
@@ -245,7 +245,7 @@ def main() -> None:
     sc = pd.DataFrame(scores).T.rename(columns={42: "OOF_42", 137: "OOF_137"}).round(5)
     print("\nSo sánh recommender (OOF theo tỷ lệ venue, top 358):")
     print(sc.to_string())
-    sc.to_csv(args.out / "rule_recommender_scores.csv")
+    sc.to_csv(args.out / "rule_recommender_scores.csv", lineterminator="\n")
 
     # ============ 2. KMeans ============
     all_titles = pd.concat([train["title"], test["title"]], ignore_index=True).fillna("")
@@ -257,7 +257,7 @@ def main() -> None:
     for k in (8, 10, 12, 14, 16, 18, 20):
         lab_k = KMeans(k, n_init=10, random_state=SEED).fit_predict(Z)
         sil.append({"k": k, "silhouette": silhouette_score(Z, lab_k, sample_size=2000, random_state=SEED)})
-    pd.DataFrame(sil).round(4).to_csv(args.out / "kmeans_silhouette.csv", index=False)
+    pd.DataFrame(sil).round(4).to_csv(args.out / "kmeans_silhouette.csv", index=False, lineterminator="\n")
     km = KMeans(N_CLUSTERS, n_init=20, random_state=SEED).fit(Z)
     cl = km.labels_
     terms = np.array(tfidf.get_feature_names_out())
@@ -287,9 +287,9 @@ def main() -> None:
             "lệch dự đoán (gain dự đoán - thật)": (g["raw_gain"] - g["gain"]).mean(),
         })
     clusters = pd.DataFrame(rows).sort_values("tỷ lệ đáng đọc", ascending=False).round(3)
-    clusters.to_csv(args.out / "clusters.csv", index=False)
+    clusters.to_csv(args.out / "clusters.csv", index=False, lineterminator="\n")
     pd.concat([train[["id", "venue", "cluster"]].assign(split="train"),
-               test[["id", "venue", "cluster"]].assign(split="test")]).to_csv(args.out / "cluster_assignments.csv", index=False)
+               test[["id", "venue", "cluster"]].assign(split="test")]).to_csv(args.out / "cluster_assignments.csv", index=False, lineterminator="\n")
     print("\nSilhouette:", pd.DataFrame(sil).round(3).to_dict("records"))
     with pd.option_context("display.width", 250, "display.max_colwidth", 60):
         print(clusters.to_string(index=False))
