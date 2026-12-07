@@ -1,0 +1,35 @@
+{
+  "candidate": "submissions/candidates/aligned_specter_author_delta20_abstract_top358_trial.csv",
+  "qualified": [
+    "author_delta20_abstract"
+  ],
+  "comparison_seeds": [
+    8191,
+    15013
+  ],
+  "resampling_confirmation_seeds": [
+    25793,
+    40177
+  ],
+  "baseline_sha256": "560727dff08506f98c961ca992744b74da508a39224a6edd83bddc5cc397d426",
+  "candidate_method": "author_delta20_abstract",
+  "candidate_sha256": "adfb237469d068ca4d020f02232e1e4b92ed10e42b6165627e79c9ad86b7c9ad",
+  "author_config": {
+    "abstract_sentences": false,
+    "adapter": null,
+    "adapter_revision": null,
+    "author_dropout": 0.5,
+    "batch": 4,
+    "epochs": 3,
+    "hard_pairs": false,
+    "input": "title, venue, year, authors",
+    "layers": "all",
+    "listwise": false,
+    "model": "allenai/specter2_base",
+    "reference_folds_sha256": "44dca73361041c9ff9ca1006f5267e791e3a4ad1d226059a2a11daeb9dac8649",
+    "revision": "3447645e1def9117997203454fa4495937bfbd83",
+    "source_sha256": "08ebd2e9a630f56ae308e5e2d9011c204b3f9a0e7e523a3acb11237a4481051f",
+    "test_sha256": "b66286873d06d4f92a65d6a64b009a62da7c8748df05db502d238b0cbac9f9ba",
+    "train_sha256": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a"
+  }
+}

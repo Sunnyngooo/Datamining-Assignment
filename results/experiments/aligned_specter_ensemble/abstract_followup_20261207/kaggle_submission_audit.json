@@ -1,0 +1,210 @@
+[
+  {
+    "id": 59477223,
+    "filename": "aligned_specter_with_abstract_teacher_abstract_top358_trial.csv",
+    "public": "0.67191",
+    "private": "",
+    "file_sha256": "80ceb95e7b5cd64426740a7be57fada3628b18620439214b816809e95f330c95",
+    "ranking_sha256": "cce9932f035726d3c74e63e216910acf705f5d4c741d6ce9c367a728e5337629"
+  },
+  {
+    "id": 59436073,
+    "filename": "submission_title_e4_8seed_top358.csv",
+    "public": "0.66049",
+    "private": "",
+    "file_sha256": "7f7dba82c8c56a6a4ee85e194aaa0afc32621ec535aa8fd1ab2d1d1ad5b23f73",
+    "ranking_sha256": "32cd30226665a5fe89095718dbf0fa3ad2dcea9985ef2eacbd69093c521fe646"
+  },
+  {
+    "id": 59433554,
+    "filename": "fusion_specter_blend_w0.45_l0_k343.csv",
+    "public": "0.66227",
+    "private": "",
+    "file_sha256": "aa65ca5edcf60f7f5e2a58a5d8c691e4d2cb112b539fed94f43e301657206eaf",
+    "ranking_sha256": "26d7217673ebbe8bcfaad047fa0ad6cf9ddc8638276401e9fd4d199866edfb27"
+  },
+  {
+    "id": 59398234,
+    "filename": "fusion_fusion_v1_tuned_fusion_ww8515_top358.csv",
+    "public": "0.65476",
+    "private": "",
+    "file_sha256": "cd3819620388553ef3cf972caedb65bf6e5e4e1c1402c3208d70bed5ea562db0",
+    "ranking_sha256": "ab605b8b2341b482a3fb331e1f4642a7827c01e4c800bbd803958b9c1715d096"
+  },
+  {
+    "id": 59374395,
+    "filename": "specter2_hybrid_h1_ww_top358.csv",
+    "public": "0.66242",
+    "private": "",
+    "file_sha256": "cc53cd2bb40d56d6b51ae98fa7cd1ddf5491ac3a437a723d494f52ecf0e69e33",
+    "ranking_sha256": "6fab141895929ee05bacf2a173e95a754bc1fe80ff8508a9c70bffaba1f4a150"
+  },
+  {
+    "id": 59374265,
+    "filename": "aligned_specter_encoder_residual_abstract_top358_trial.csv",
+    "public": "0.66430",
+    "private": "",
+    "file_sha256": "417e569916b39d7f584a8784b1b6f76bbf71c2aa130c354c8288edaffbfaae8f",
+    "ranking_sha256": "ba9db1f623958d5d510a5da8b15f6a3043461c79f3984f23ce76794808fd23d6"
+  },
+  {
+    "id": 59344759,
+    "filename": "aligned_specter_grade_prior_grade_prior_ensemble_top358_trial.csv",
+    "public": "0.66640",
+    "private": "",
+    "file_sha256": "99759ed4c2b904f3ea248ee7b09bbd31b3736fb083070aedb1cdabbeca326342",
+    "ranking_sha256": "9607645dfe5037910ad4d1c3589a6a263d7be69859598fa88e3d1dfe0bb1d6cb"
+  },
+  {
+    "id": 59338843,
+    "filename": "specter2_hybrid_worthwhile_top358.csv",
+    "public": "0.66476",
+    "private": "",
+    "file_sha256": "ca690fb79330e7ae2be40db952e4abcb669189e90e3ab8849168e72a2985be0d",
+    "ranking_sha256": "b7e7cad71451baa94915ea4018447c9659c2800bcbb688c55c7d0393a3c98d7e"
+  },
+  {
+    "id": 59331067,
+    "filename": "specter2_v2_expected_hm.csv",
+    "public": "0.64859",
+    "private": "",
+    "file_sha256": "42b04b544fbabf0b74d499dae6bf032094a4c9c7610825c0e75118f70c352d6e",
+    "ranking_sha256": "e5d4d18c84876fa229e98aaefd21bb668053abfdd3357842ce65186ca77d8d08"
+  },
+  {
+    "id": 59303086,
+    "filename": "aligned_specter_compact_abstract_abstract_utility_reliable_year_top358_trial.csv",
+    "public": "0.66851",
+    "private": "",
+    "file_sha256": "9a8aa9be919c4b27fa4d09556cb22fd3ad3d847f25798e6d6704215a7a48be6f",
+    "ranking_sha256": "1b70c249c8950ea6ae3f4c5bb1e734ab2d084a82b4f0440312e56ef1a424087f"
+  },
+  {
+    "id": 59290828,
+    "filename": "aligned_specter_upper_tail_rerank_top358_trial.csv",
+    "public": "0.66879",
+    "private": "",
+    "file_sha256": "560727dff08506f98c961ca992744b74da508a39224a6edd83bddc5cc397d426",
+    "ranking_sha256": "4c98adee3415dc79269b1367df630b8a67dc41bb2620e9d9e20045f27254a2ad"
+  },
+  {
+    "id": 59282863,
+    "filename": "aligned_specter_title_gain_60_top358.csv",
+    "public": "0.66859",
+    "private": "",
+    "file_sha256": "08542d6c6fd0906ef2ceeee671ac5784219f72fedb27c9e7f20dfe8c7e4ab99b",
+    "ranking_sha256": "3d7d5f159b391d056fc9ef24054c740b64eeb810028fceb67251bc60f0349069"
+  },
+  {
+    "id": 59262867,
+    "filename": "rank_blend_best90_bge10_top333.csv",
+    "public": "0.65898",
+    "private": "",
+    "file_sha256": "a4e85709190054bfa8a4b958cb36e60d380325453c06f9567ab069a5237f4cee",
+    "ranking_sha256": "01fce685144286ad248167f408ae5f432b4c38021b0d14eddba0e50b81a6c749"
+  },
+  {
+    "id": 59262833,
+    "filename": "two_head_meta_stack_top333.csv",
+    "public": "0.65798",
+    "private": "",
+    "file_sha256": "531e4d101da8eddb11c6ef408211d73e4e95323c561ce7dfcb4665cde8756751",
+    "ranking_sha256": "e342ce33a01c86f73448b707c46b2d528f2bf68e5a6ad43f01091e663541b506"
+  },
+  {
+    "id": 59255499,
+    "filename": "two_head_meta_stack_top333.csv",
+    "public": "0.65798",
+    "private": "",
+    "file_sha256": "531e4d101da8eddb11c6ef408211d73e4e95323c561ce7dfcb4665cde8756751",
+    "ranking_sha256": "e342ce33a01c86f73448b707c46b2d528f2bf68e5a6ad43f01091e663541b506"
+  },
+  {
+    "id": 59212002,
+    "filename": "rank_blend_top_candidate_80_abstract20_top333.csv",
+    "public": "0.65898",
+    "private": "",
+    "file_sha256": "22328162a4a2afc2cf57295ab1391e869b0cba41635e47f92f3d8d74f69aa23a",
+    "ranking_sha256": "0e5776c9bf56c0a015ae542316bc31590520288cbec89729258e2d1b0b597a18"
+  },
+  {
+    "id": 59211724,
+    "filename": "rank_blend_specter2_75_bge20_stack5_top333.csv",
+    "public": "0.65867",
+    "private": "",
+    "file_sha256": "82c255dab71395d7deb2eebd016872a0873cbb6416433915ff98937dd935db17",
+    "ranking_sha256": "1d10fd06b0633c35fa3bcac9fab496f8a6b487ca7f684195feec459e5e3ba2d2"
+  },
+  {
+    "id": 59181683,
+    "filename": "submission_abstract_multiseed_v3.csv",
+    "public": "0.65662",
+    "private": "",
+    "file_sha256": "7acd2f95f9d9f20cfadbad2d3f78c52fadc6c6c3ee88bd37914f80bbe49d1681",
+    "ranking_sha256": "687bcf5433ebef13f1191f248157be80df26631b1eedad829c446323c2201865"
+  },
+  {
+    "id": 59166518,
+    "filename": "03_adjusted_specter2_75_25.csv",
+    "public": "0.65849",
+    "private": "",
+    "file_sha256": "aa6e7732b0e44f655b2c796aa354a834f9167b9b49a98d9298ca5d9e69063ce3",
+    "ranking_sha256": "39992c5a95b552a272d9b631027167f76d60ac11f960edf8ddaf0e1698de0991"
+  },
+  {
+    "id": 59164577,
+    "filename": "blend_s2_knn_a0.9_k360.csv",
+    "public": "0.65660",
+    "private": "",
+    "file_sha256": "be7bf1e7ec923ae28241954a2b3cfa2d6a088c4b84e45b4c16d4bd79d01efcc2",
+    "ranking_sha256": "5b869acd9de376fcbeb691e160ffe7523b0187397dd5c622379e60736fbe9b51"
+  },
+  {
+    "id": 59163812,
+    "filename": "specter2_seeds_lam0.25_k380.csv",
+    "public": "0.65502",
+    "private": "",
+    "file_sha256": "4e317ae62d66adf66415467707580fc55e099c15ebc0c47d796b9c5ac4904fbf",
+    "ranking_sha256": "18a6ef1b8ea00d423198bec150cca01836f2d54989cfd22f646b237b4333b59d"
+  },
+  {
+    "id": 59110571,
+    "filename": "blend_s2_tfidf_a0.9_k380.csv",
+    "public": "0.65636",
+    "private": "",
+    "file_sha256": "f36b9d66523671c14ed64ca3bf61d05b90cdc65ec9573ab66ad5efed702e9be6",
+    "ranking_sha256": "3ea4defa94388af29e119c60cf8d20833dcc23bd706821ab20e6356facb52d69"
+  },
+  {
+    "id": 59110266,
+    "filename": "specter2_cleaned.csv",
+    "public": "0.65862",
+    "private": "",
+    "file_sha256": "d9ba177caf8f10d4d24e2b4c07eb9c760ecc04def2c682473ca42790833dbc9a",
+    "ranking_sha256": "af8ec18ea53292808015d81363f4a452792b664c2a8d09677fca3d1779a232d6"
+  },
+  {
+    "id": 59043242,
+    "filename": "bge_lexical_nested_v2.csv",
+    "public": "0.63258",
+    "private": "",
+    "file_sha256": "a3c9658f2b6acc29ef53eedef3e39cf7984dfc6df23a391992f038ba29eacd8d",
+    "ranking_sha256": "05704ed4e60ce0acaec73effa944a83c63a589f119f6ec010912ec6949e94f89"
+  },
+  {
+    "id": 59042428,
+    "filename": "specter2_priority.csv",
+    "public": "0.65576",
+    "private": "",
+    "file_sha256": "af4ca7e8bed6e208fdc3ec8b355acc08ce19f4d23271d638a66880d5eed793fb",
+    "ranking_sha256": "92c43d769a7dfb05ff291c4ddf3ac3af89796e276384acf3b3b25646dbda6239"
+  },
+  {
+    "id": 59040375,
+    "filename": "stacked_ridge_alpha5_threshold025.csv",
+    "public": "0.61972",
+    "private": "",
+    "file_sha256": "f0d5560cb334398a8597e4cdf62fe5b015e66da2f2a04963e3e2e0c6bf57ea31",
+    "ranking_sha256": "305874ef01d15d12da6fedade8890da8e59f81aea9a92b501419627cf1f50e38"
+  }
+]

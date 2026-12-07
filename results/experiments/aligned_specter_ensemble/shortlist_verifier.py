@@ -103,8 +103,8 @@ def policy_scores(title, ordinal, kernel, verifier, frontmatter):
     }
 
 
-def make_priority(ids, gate, rank):
-    count = round(FRACTION * len(ids))
+def make_priority(ids, gate, rank, *, fraction=FRACTION):
+    count = round(fraction * len(ids))
     keep = np.lexsort((ids, -gate))[:count]
     order = keep[np.lexsort((ids[keep], -rank[keep]))]
     result = np.zeros(len(ids), dtype=int)

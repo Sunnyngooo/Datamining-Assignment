@@ -1,0 +1,71 @@
+{
+  "candidate": "submissions/candidates/aligned_specter_encoder_residual_abstract_top358_trial.csv",
+  "qualified": [
+    "encoder_residual_abstract"
+  ],
+  "comparison_seeds": [
+    8191,
+    15013
+  ],
+  "resampling_confirmation_seeds": [
+    25793,
+    40177
+  ],
+  "baseline_sha256": "560727dff08506f98c961ca992744b74da508a39224a6edd83bddc5cc397d426",
+  "candidate_method": "encoder_residual_abstract",
+  "candidate_sha256": "417e569916b39d7f584a8784b1b6f76bbf71c2aa130c354c8288edaffbfaae8f",
+  "source_configs": {
+    "hard_pairs_local_output": {
+      "adapter": null,
+      "adapter_revision": null,
+      "batch": 8,
+      "epochs": 3,
+      "hard_pairs": true,
+      "input": "title, venue, year, authors",
+      "layers": "all",
+      "model": "allenai/specter2_base",
+      "revision": "3447645e1def9117997203454fa4495937bfbd83",
+      "source_sha256": "50784fb56c20be3948dbdc9d6aec8a44d7301729f9055646603a2e0870ba5dd6",
+      "train_sha256": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a"
+    },
+    "scibert_local_output": {
+      "adapter": null,
+      "adapter_revision": null,
+      "batch": 8,
+      "epochs": 3,
+      "input": "title and venue",
+      "layers": "all",
+      "model": "allenai/scibert_scivocab_uncased",
+      "revision": "24f92d32b1bfb0bcaf9ab193ff3ad01e87732fc1",
+      "source_sha256": "fad296d68d8917a1e071268f8fe7aad0b0f5c1700ecbd32cc2b80b6d504326ad",
+      "train_sha256": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a"
+    },
+    "listwise_local_output": {
+      "abstract_sentences": false,
+      "adapter": null,
+      "adapter_revision": null,
+      "batch": 8,
+      "epochs": 3,
+      "hard_pairs": false,
+      "input": "title, venue, year, authors",
+      "layers": "all",
+      "listwise": true,
+      "model": "allenai/specter2_base",
+      "revision": "3447645e1def9117997203454fa4495937bfbd83",
+      "source_sha256": "40bf1d20890b4ecd36cf6aa42edb124f5b8ee9488defca88bdf842b3d55cae1d",
+      "train_sha256": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a"
+    },
+    "grade_distribution_kaggle_output": {
+      "adapter": "allenai/specter2_classification",
+      "adapter_revision": "d843816b414a856d9a5268d5865f188bb589e6e1",
+      "batch": 8,
+      "epochs": 3,
+      "model": "allenai/specter2_base",
+      "revision": "3447645e1def9117997203454fa4495937bfbd83",
+      "source_sha256": "8009532aee40acf5c38870438a923a885bcc29340142178336e0f9095102a69d",
+      "train_sha256": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a",
+      "upper_layers": 4
+    }
+  },
+  "evaluation_sha256": "412bdcf5185ae07a16730d92f312808f3e81b6547b32446d9c7c8a3d2d625685"
+}

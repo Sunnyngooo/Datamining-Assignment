@@ -1,0 +1,18 @@
+{
+  "candidate": null,
+  "qualified": [],
+  "comparison_seeds": [
+    8191,
+    15013
+  ],
+  "resampling_confirmation_seeds": [
+    25793,
+    40177
+  ],
+  "baseline_sha256": "560727dff08506f98c961ca992744b74da508a39224a6edd83bddc5cc397d426",
+  "snapshot_sha256": "9d0af18926d32ce12973d6aa80870aedb7672271086f97f8b188ce919017e076",
+  "graph_train": 1497,
+  "graph_test": 346,
+  "reference_train": 1487,
+  "reference_test": 346
+}
