@@ -1,0 +1,9 @@
+{
+  "half_delta_mean": 0.00269,
+  "half_delta_sd": 0.00631,
+  "p_public_drop_le_0.0083": 0.042,
+  "corr_public_private_delta": 0.056,
+  "p_private_better_unconditional": 0.648,
+  "p_private_better_given_public_drop_le_0.006": 0.534,
+  "n_lists_with_public_drop_le_0.006": 88
+}

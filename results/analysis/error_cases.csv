@@ -1,0 +1,17 @@
+error,id,venue,year,Label,pred_gain,title
+false selection: label 1 but a very high score,1763,cav,2021,1,0.8903,PAYNT: A Tool for Inductive Synthesis of Probabilistic Programs.
+false selection: label 1 but a very high score,524,kr,2025,1,0.7842,A Planning Compilation to Reason About Goal Achievement at Planning Time.
+false selection: label 1 but a very high score,1727,cav,2022,1,0.7694,Trainify: A CEGAR-Driven Training and Verification Framework for Safe Deep Reinforcement Learning.
+false selection: label 1 but a very high score,530,kr,2025,1,0.7674,Context-Based Belief Revision.
+false selection: label 1 but a very high score,622,kr,2024,1,0.7574,Explaining Decisions in ML Models: A Parameterized Complexity Analysis.
+false selection: label 1 but a very high score,1740,cav,2022,1,0.7491,Synthesis and Analysis of Petri Nets from Causal Specifications.
+false selection: label 1 but a very high score,608,kr,2024,1,0.7344,LAD-based Feature Selection for Optimal Decision Trees and Other Classifiers.
+false selection: label 1 but a very high score,1146,kr,2018,1,0.6993,iCon: A Diagrammatic Theorem Prover for Ontologies.
+missed worthwhile paper: label 4–5 but a very low score,2271,cav,2016,4,-0.0208,Liveness of Randomised Parameterised Systems under Arbitrary Schedulers.
+missed worthwhile paper: label 4–5 but a very low score,1073,kr,2018,5,0.0678,Better Eager Than Lazy? How Agent Types Impact the Successfulness of Implicit Coordination.
+missed worthwhile paper: label 4–5 but a very low score,2516,lics,2022,4,0.0693,"Reasonable Space for the λ-Calculus, Logarithmically."
+missed worthwhile paper: label 4–5 but a very low score,914,kr,2020,4,0.0891,On Tractable XAI Queries based on Compiled Representations.
+missed worthwhile paper: label 4–5 but a very low score,2253,cav,2016,4,0.0992,Bounded Cycle Synthesis.
+missed worthwhile paper: label 4–5 but a very low score,519,kr,2025,5,0.0999,Non-deterministic Action Reversibility: Complexity Results.
+missed worthwhile paper: label 4–5 but a very low score,1303,lpnmr,2022,4,0.102,Enumeration of Minimal Models and MUSes in WASP.
+missed worthwhile paper: label 4–5 but a very low score,2995,lics,2017,4,0.1063,"Uniform, integral and efficient proofs for the determinant identities."

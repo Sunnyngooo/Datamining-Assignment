@@ -1,7 +1,12 @@
-# Shared dependencies for SPECTER2 training, offline evaluation and validation.
-# Install torch with the appropriate CUDA build separately, then transformers>=4.41,<5.
+# Analysis, checks and fold creation (runs on CPU). Verified with Python 3.13.
 numpy==2.2.6
 pandas==2.2.3
 scipy==1.15.3
-scikit-learn==1.6.1
-requests==2.32.3
+scikit-learn==1.6.1   # exact version required so scripts/make_folds.py reproduces the folds
+mlxtend==0.23.4       # Apriori / association rules
+requests==2.32.3      # used only by the archived abstract-retrieval notebook
+pytest==8.3.4
+
+# Training (notebooks/02_train_specter2_e4_8seed_kaggle.ipynb) runs on Kaggle with the preinstalled libraries.
+# Run that produced the final submission: torch 2.11.0+cu130, transformers 5.20.2 (recorded in results/epochs_seeds/manifest.json).
+# Tests of the experiment scripts need torch and transformers>=4.41 in addition.

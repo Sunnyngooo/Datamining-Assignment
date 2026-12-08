@@ -1,24 +1,22 @@
+# Môi trường và bộ nhớ đệm
 .venv/
 venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.vscode/
+.idea/
+
+# Bí mật
 .env
 .env.*
 !.env.example
 .kaggle/
 kaggle.json
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.vscode/
-.idea/
-results/*/*
-submissions/candidates/*
-!**/.gitkeep
 
-# Preserve final CSVs, registry, report and comparison table in Git.
-# Version selected experiment artifacts explicitly or provide release/storage links.
-!results/metrics/specter2_run.json
-!results/predictions/specter2_oof.csv
-!results/tables/specter2_cv_threshold_sweep.csv
-
-
-*.zip
+# File lớn tạo ra khi train (checkpoint mô hình, output Kaggle tải về)
+*.pt
+*.bin
+*.safetensors
+co3029_epochs_seeds_results.zip

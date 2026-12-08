@@ -105,8 +105,8 @@ if __name__ == "__main__":
     ) - {""}
     test_df, test_repairs = load_input(TEST_CSV, known_venues, train_flag=False)
     
-    print(train_df.shape)  # Kỳ vọng: (2494, 7)
-    print(test_df.shape)   # Kỳ vọng: (596, 6)
+    print(train_df.shape)  # Expected: (2494, 7)
+    print(test_df.shape)   # Expected: (596, 6)
 
     print(train_df.head())
     print(test_df.head())
