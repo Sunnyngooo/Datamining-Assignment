@@ -1,0 +1,14 @@
+method,duplicate,swaps,changed,worst_delta,mean_delta,positive_scopes,min_resample_wins,all_positive
+champion_calibrated_gain,False,2,8,0.0003252584904179303,0.0006497556643743526,6,0.542,True
+champion_calibrated_gain_and_order,False,2,277,0.00025935277999045983,0.0007986623993934908,6,0.536,True
+champion_author,False,0,230,0.00020405594037059205,0.0004842894028502562,6,0.604,True
+champion_calibrated_worthwhile,False,3,25,-2.2711702715261906e-05,0.0005282690428212675,5,0.494,False
+champion_teacher_agreement,False,4,299,-0.0002940617219480637,0.0007232926104860151,4,0.449,False
+champion_author_rps_agreement,False,0,256,-0.00034995999252428975,1.697659404039715e-05,4,0.366,False
+champion_abstract_similarity_selection,True,0,0,-0.0005383033623178214,-0.00017530876803938526,2,0.321,False
+champion_rps,False,2,294,-0.0006017696958874881,-0.00043517820049621955,0,0.325,False
+champion_abstract_similarity,False,0,206,-0.0006064585959277014,-0.00017513089894816787,2,0.317,False
+champion_kernel_grade_teacher_selection,False,15,83,-0.002346839209401408,-0.0006276517549054082,2,0.43,False
+champion_kernel_grade_teacher,False,15,355,-0.002835296627419448,-0.0007778705365107679,2,0.403,False
+champion_soft_grade_teacher_selection,False,10,67,-0.003279424866949832,-0.001557037279367116,2,0.22,False
+champion_soft_grade_teacher,False,10,350,-0.003407485314466554,-0.0016564860553241647,2,0.214,False

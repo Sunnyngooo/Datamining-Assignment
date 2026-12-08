@@ -887,3 +887,21 @@ Train contains ICLP, but the test set does not. CAV and LICS account for 408/596
 - The Colab bundle from the cleanup contains the historical SPECTER2 pipeline and the dependencies it needs. Newer notebooks are in `notebooks/`, and the Kaggle path of each run is in the experiment log.
 
 Read [`reports/HANDOFF.md`](handoffs/2026-12-05_handoff.md) before further development: it cross-checks the previous group's report, points out the current weaknesses, and has a requirements passage that can be passed on verbatim to the next person. The cleanup applies to the repo; the source ZIPs in Downloads and the notebooks that were uploaded to Drive remain independent saved copies.
+
+## 2026-12-07 — Compare label objectives and shortlist submissions
+
+The control, ranked-probability, and coverage-hurdle objectives were compared with the same five title-grouped folds, seed 42, and a fixed shortlist of 358 papers. A broader paired OOF evaluation then selected the three submission candidates below. Positive deltas are relative to the upper-tail submission (Public 0.66879).
+
+| Candidate | Random-sample delta | Venue-matched delta | Fold delta | Year-block delta |
+|---|---:|---:|---:|---:|
+| Compact abstract + abstract distillation | +0.00306 | +0.00255 | +0.00154 | -0.00012 |
+| Compact abstract + author masking | +0.00253 | +0.00254 | +0.00108 | +0.00287 |
+| Compact abstract + ranked probability correction | +0.00244 | +0.00224 | +0.00288 | +0.00111 |
+
+The abstract-distilled candidate was later confirmed at **Public 0.67191** (submission `59477223`). The author-masking and ranked-probability candidates remain unsubmitted trials. Their artifacts and scripts are under [`experiments/specter2_aligned/`](../experiments/specter2_aligned/) and the CSVs are in [`submissions/history/`](../submissions/history/).
+
+## 2026-12-07 — Abstract-label distillation and cutoff calibration
+
+Abstract-derived targets were tested as auxiliary training signals while retaining the fixed 358-paper selection. Standalone students trained from soft label distributions produced mean gains across five held-out year blocks of **+0.00288** for logistic soft labels (3/5 blocks won), **+0.00089** for abstract cosine targets (4/5), and **+0.00758** for kernel-ridge soft labels (5/5). These standalone gains did not directly translate into better ensembles when their predictions were added to the 0.67191 submission.
+
+Follow-up calibration compared OOF predictions around the selection cutoff. The leading trial kept the original ordering, changed two selected papers, and gained an average **+0.00065** across six paired comparisons, with all six deltas positive. It remains an unsubmitted experiment; 0.67191 is still the highest confirmed Kaggle result. See the [cutoff-calibration results](../experiments/specter2_aligned/results/abstract_followup_20261207/summary.csv), [decision record](../experiments/specter2_aligned/results/abstract_followup_20261207/decision.json), and [submission registry](../submissions/registry.csv).

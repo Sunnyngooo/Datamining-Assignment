@@ -1,0 +1,40 @@
+{
+  "candidate": null,
+  "qualified": [],
+  "comparison_seeds": [
+    8191,
+    15013
+  ],
+  "resampling_confirmation_seeds": [
+    25793,
+    40177
+  ],
+  "baseline_sha256": "560727dff08506f98c961ca992744b74da508a39224a6edd83bddc5cc397d426",
+  "train_series": {
+    "": 1522,
+    "computer_aided_verification": 486,
+    "knowledge_representation_reasoning": 417,
+    "connected_automated_vehicles_symposium": 42,
+    "numerical_software_verification": 21,
+    "software_verification_and_formal_methods_for_ml_enabled_autonomous_systems": 6
+  },
+  "test_series": {
+    "": 344,
+    "computer_aided_verification": 168,
+    "knowledge_representation_reasoning": 65,
+    "connected_automated_vehicles_symposium": 10,
+    "numerical_software_verification": 5,
+    "software_verification_and_formal_methods_for_ml_enabled_autonomous_systems": 4
+  },
+  "kernel_diagnostic": {
+    "title_kernel": {
+      "gain_rmse": 0.27074273474822175,
+      "worthwhile_auc": 0.7472684063020755
+    },
+    "track_kernel": {
+      "gain_rmse": 0.27327504870523495,
+      "worthwhile_auc": 0.7193938418421452
+    }
+  },
+  "source_sha256": "2e26cfdd98780c4f5d3194654877449e727c9a06fc8c324db5eb4d4a910b8eaf"
+}

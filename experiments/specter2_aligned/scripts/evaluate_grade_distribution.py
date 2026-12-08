@@ -147,7 +147,7 @@ def write_candidate(ids, priority, winner, candidate_tag):
     assert result.priority.gt(0).sum() == 358
     if any(np.array_equal(result.priority.to_numpy(), priority[ref]) for ref in REFERENCES):
         raise ValueError("A candidate duplicates a reference submission")
-    candidate = ROOT / "submissions/candidates" / f"aligned_{candidate_tag}_{winner}_top358_trial.csv"
+    candidate = ROOT / "submissions/history" / f"aligned_{candidate_tag}_{winner}_top358_trial.csv"
     if candidate.exists():
         pd.testing.assert_frame_equal(pd.read_csv(candidate, dtype={"id": str}), result)
     else:

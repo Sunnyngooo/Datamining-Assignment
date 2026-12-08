@@ -69,6 +69,39 @@ def grade_loss(logits, gain):
     return nn.functional.cross_entropy(logits, label) + .35 * ordinal_loss
 
 
+def grade_probabilities(logits, objective):
+    logits = logits.float()
+    if objective != "coverage_hurdle":
+        return logits.softmax(dim=1)
+    worthwhile = logits[:, :1].sigmoid()
+    return torch.cat((1 - worthwhile, worthwhile * logits[:, 1:].softmax(dim=1)), dim=1)
+
+
+def probability_loss(logits, gain, objective):
+    logits = logits.float()
+    label = (gain * 4).round().long()
+    probabilities = grade_probabilities(logits, objective)
+    expected_gain = probabilities @ torch.linspace(0, 1, 5, device=logits.device)
+    gain_error = nn.functional.mse_loss(expected_gain, gain)
+    if objective == "ranked_probability":
+        threshold = label[:, None].gt(torch.arange(4, device=logits.device))
+        cumulative = 1 - probabilities.cumsum(dim=1)[:, :-1]
+        weights = torch.tensor([2., 1., 1., 1.], device=logits.device)
+        ranked_error = ((cumulative - threshold.float()).square() * weights).sum(1).mean() / weights.sum()
+        return .45 * nn.functional.cross_entropy(logits, label) + 2.5 * ranked_error + .5 * gain_error
+
+    positive = label > 0
+    coverage_loss = nn.functional.binary_cross_entropy_with_logits(logits[:, 0], positive.float())
+    conditional = logits[:, 1:].softmax(dim=1)
+    target = (label - 1).clamp_min(0)
+    threshold = target[:, None].gt(torch.arange(3, device=logits.device))
+    cumulative = 1 - conditional.cumsum(dim=1)[:, :-1]
+    ranked_error = (cumulative - threshold.float()).square().mean(1)
+    exact_loss = nn.functional.cross_entropy(logits[:, 1:], target, reduction="none")
+    conditional_loss = ((2.5 * ranked_error + .45 * exact_loss) * positive).sum() / positive.sum().clamp_min(1)
+    return coverage_loss + .65 * conditional_loss + .5 * gain_error
+
+
 def hard_neighbors(papers):
     words = TfidfVectorizer(ngram_range=(1, 2), min_df=1, dtype=np.float32).fit_transform(papers.title)
     similarity = (words @ words.T).toarray()
@@ -177,7 +210,7 @@ def with_abstract_views(papers, project, tokenizer, texts, targets, dataset):
     return ConcatDataset((dataset, augmented)), valid
 
 
-def iterate(model, loader, device):
+def iterate(model, loader, device, objective=None):
     model.eval()
     values = []
     with torch.inference_mode():
@@ -186,7 +219,7 @@ def iterate(model, loader, device):
             inputs = {key: value.to(device, non_blocking=True) for key, value in batch.items()}
             with torch.autocast("cuda", dtype=torch.float16, enabled=device.type == "cuda"):
                 logits = model(**inputs)
-            values.append(logits.float().softmax(dim=1).cpu().numpy())
+            values.append(grade_probabilities(logits, objective).cpu().numpy())
     scores = np.concatenate(values)
     if not np.isfinite(scores).all():
         raise RuntimeError("Predicted grade probabilities are nonfinite")
@@ -211,10 +244,8 @@ def fit(train, test, fold_ids, fold, seed, dataset, tokenizer, device, args, sig
         return
 
     aligned._seed_everything(seed + fold * 1000)
-    full_encoder = args.hard_pairs or args.abstract_sentences or args.listwise
-    use_adapter = not args.no_adapter and not args.scibert and not full_encoder
-    model = GradeModel(use_adapter=use_adapter, scibert=args.scibert, full_encoder=full_encoder).to(device)
-    if (args.scibert or full_encoder) and args.batch <= 4:
+    model = GradeModel(use_adapter=args.use_adapter, scibert=args.scibert, full_encoder=args.full_encoder).to(device)
+    if args.full_encoder and args.batch <= 4:
         model.encoder.gradient_checkpointing_enable(gradient_checkpointing_kwargs={"use_reentrant": False})
     params = [p for p in model.parameters() if p.requires_grad]
     loader = aligned._loader(Subset(dataset, rows.tolist()), tokenizer, args.batch, True, device)
@@ -226,7 +257,7 @@ def fit(train, test, fold_ids, fold, seed, dataset, tokenizer, device, args, sig
     neighbors = hard_neighbors(train.iloc[rows]) if args.hard_pairs else None
     rng = np.random.default_rng(seed + fold * 1000)
     paper_count = len(train) + len(test)
-    print(f"Grade model fold {fold}/5 seed {seed} | train {len(rows)} | adapter={use_adapter} | SciBERT={args.scibert}", flush=True)
+    print(f"Grade model fold {fold}/5 seed {seed} | train {len(rows)} | adapter={args.use_adapter} | SciBERT={args.scibert}", flush=True)
     for epoch in range(1, EPOCHS + 1):
         if neighbors is not None:
             ordered, flags = epoch_pairs(rows, neighbors, rng)
@@ -237,6 +268,11 @@ def fit(train, test, fold_ids, fold, seed, dataset, tokenizer, device, args, sig
             epoch_rows = rows + paper_count * use_abstract
             loader = aligned._loader(Subset(dataset, epoch_rows.tolist()), tokenizer, args.batch, True, device)
             print(f"Fold {fold} epoch {epoch}: {int(use_abstract.sum())} compact abstracts", flush=True)
+        if args.author_dropout:
+            hide_authors = rng.random(len(rows)) < .5
+            epoch_rows = rows + paper_count * hide_authors
+            loader = aligned._loader(Subset(dataset, epoch_rows.tolist()), tokenizer, args.batch, True, device)
+            print(f"Fold {fold} epoch {epoch}: {int(hide_authors.sum())} titles without authors", flush=True)
         if args.listwise and epoch != 2:
             ordered = venue_batches(rows, train.venue.iloc[rows].to_numpy(), args.batch, rng)
             loader = aligned._loader(Subset(dataset, ordered.tolist()), tokenizer, args.batch, False, device)
@@ -251,6 +287,8 @@ def fit(train, test, fold_ids, fold, seed, dataset, tokenizer, device, args, sig
             with torch.autocast("cuda", dtype=torch.float16, enabled=device.type == "cuda"):
                 logits = model(**inputs)
             loss = grade_loss(logits, targets[:, 0])
+            if args.probability_objective in ("ranked_probability", "coverage_hurdle"):
+                loss = probability_loss(logits, targets[:, 0], args.probability_objective)
             if args.listwise:
                 loss = loss + .5 * listwise_loss(logits, targets[:, 0])
             if neighbors is not None:
@@ -280,8 +318,14 @@ def fit(train, test, fold_ids, fold, seed, dataset, tokenizer, device, args, sig
     val_loader = aligned._loader(Subset(dataset, valid.tolist()), tokenizer, evaluation_batch, False, device)
     test_rows = np.arange(len(train), paper_count)
     test_loader = aligned._loader(Subset(dataset, test_rows.tolist()), tokenizer, evaluation_batch, False, device)
-    out_valid, out_test = iterate(model, val_loader, device), iterate(model, test_loader, device)
+    out_valid = iterate(model, val_loader, device, args.probability_objective)
+    out_test = iterate(model, test_loader, device, args.probability_objective)
     extra = {}
+    if args.author_dropout:
+        for name, indices in (("valid", valid), ("test", test_rows)):
+            authorless_rows = (indices + paper_count).tolist()
+            authorless = aligned._loader(Subset(dataset, authorless_rows), tokenizer, evaluation_batch, False, device)
+            extra[name + "_authorless"] = iterate(model, authorless, device)
     if abstract_available is not None:
         for name, indices, title_grade in (("valid", valid, out_valid), ("test", test_rows, out_test)):
             use_abstract = abstract_available[indices]
@@ -313,11 +357,18 @@ def main():
     parser.add_argument("--hard-pairs", action="store_true")
     parser.add_argument("--abstract-sentences", action="store_true")
     parser.add_argument("--listwise", action="store_true")
+    parser.add_argument("--author-dropout", action="store_true", help="Hide author names for half of the training views")
+    parser.add_argument("--probability-objective", choices=("control", "ranked_probability", "coverage_hurdle"))
     args = parser.parse_args()
     if not set(args.folds) <= {1, 2, 3, 4, 5} or len(args.folds) != len(set(args.folds)):
         parser.error("Expected unique fold indices from 1 to 5")
-    if sum((args.scibert, args.hard_pairs, args.abstract_sentences, args.listwise)) > 1:
+    training_modes = (args.scibert, args.hard_pairs, args.abstract_sentences, args.listwise, args.author_dropout)
+    if sum(training_modes) > 1:
         parser.error("Select one alternative training mode")
+    if args.probability_objective and (any(training_modes) or not args.no_adapter):
+        parser.error("Use --probability-objective with --no-adapter and without other training modes")
+    args.full_encoder = any(training_modes)
+    args.use_adapter = not args.no_adapter and not args.full_encoder
     if not torch.cuda.is_available():
         raise RuntimeError("CUDA runtime missing")
     torch.set_num_threads(2)
@@ -341,17 +392,30 @@ def main():
     abstract_available = None
     if args.abstract_sentences:
         dataset, abstract_available = with_abstract_views(papers, project, tokenizer, texts, targets, dataset)
+    if args.author_dropout:
+        without_authors = [f"Title: {row.title} {separator} Venue: {row.venue}; Year: {row.year}"
+                           for row in papers.itertuples(index=False)]
+        authorless = aligned.PaperDataset(tokenizer, without_authors, targets, aligned.MAX_LENGTH_TITLE)
+        dataset = ConcatDataset((dataset, authorless))
     description = {
         "model": name, "revision": revision,
-        "adapter": None if args.no_adapter or args.scibert or args.hard_pairs or args.abstract_sentences or args.listwise else ADAPTER,
-        "adapter_revision": None if args.no_adapter or args.scibert or args.hard_pairs or args.abstract_sentences or args.listwise else ADAPTER_REVISION,
+        "adapter": ADAPTER if args.use_adapter else None,
+        "adapter_revision": ADAPTER_REVISION if args.use_adapter else None,
         "epochs": EPOCHS, "batch": args.batch,
-        "layers": "all" if args.scibert or args.hard_pairs or args.abstract_sentences or args.listwise else UPPER_LAYERS,
+        "layers": "all" if args.full_encoder else UPPER_LAYERS,
         "hard_pairs": args.hard_pairs, "abstract_sentences": args.abstract_sentences, "listwise": args.listwise,
         "input": "title and venue" if args.scibert else "title, venue, year, authors",
         "source_sha256": sha256(Path(__file__).read_bytes()).hexdigest(),
         "train_sha256": sha256((project / "data/train.csv").read_bytes()).hexdigest(),
     }
+    if args.author_dropout:
+        description["author_dropout"] = .5
+        description["reference_folds_sha256"] = sha256((project / "references/bge_oof_folds.csv").read_bytes()).hexdigest()
+        description["test_sha256"] = sha256((project / "data/Test.csv").read_bytes()).hexdigest()
+    if args.probability_objective:
+        description["probability_objective"] = args.probability_objective
+        description["reference_folds_sha256"] = sha256((project / "references/bge_oof_folds.csv").read_bytes()).hexdigest()
+        description["test_sha256"] = sha256((project / "data/Test.csv").read_bytes()).hexdigest()
     signature = json.dumps(description, sort_keys=True)
     for fold in args.folds:
         for seed in args.seeds:

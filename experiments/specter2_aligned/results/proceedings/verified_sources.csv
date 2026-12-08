@@ -1,0 +1,3091 @@
+series,section,volume,pages,matched_via,source,id,dataset
+,,,,,,0,train
+,,,,,,1,train
+,,,,,,2,train
+,,,,,,3,train
+,,,,,,4,train
+,,,,,,5,train
+,,,,,,6,train
+,,,,,,7,train
+,,,,,,8,train
+,,,,,,9,train
+,,,,,,10,train
+,,,,,,11,train
+,,,,,,12,train
+,,,,,,13,train
+,,,,,,14,train
+,,,,,,15,train
+,,,,,,16,train
+,,,,,,17,train
+,,,,,,18,train
+,,,,,,19,train
+,,,,,,20,train
+,,,,,,21,train
+,,,,,,22,train
+,,,,,,23,train
+,,,,,,24,train
+,,,,,,25,train
+,,,,,,26,train
+,,,,,,27,train
+,,,,,,28,train
+,,,,,,29,train
+,,,,,,30,train
+,,,,,,31,train
+,,,,,,32,train
+,,,,,,33,train
+,,,,,,34,train
+,,,,,,35,train
+,,,,,,36,train
+,,,,,,37,train
+,,,,,,38,train
+,,,,,,39,train
+,,,,,,40,train
+,,,,,,41,train
+,,,,,,42,train
+,,,,,,43,train
+,,,,,,44,train
+,,,,,,45,train
+,,,,,,46,train
+,,,,,,47,train
+,,,,,,48,train
+,,,,,,49,train
+,,,,,,50,train
+,,,,,,51,train
+,,,,,,52,train
+,,,,,,53,train
+,,,,,,54,train
+,,,,,,55,train
+,,,,,,56,train
+,,,,,,57,train
+,,,,,,58,train
+,,,,,,59,train
+,,,,,,60,train
+,,,,,,61,train
+,,,,,,62,train
+,,,,,,63,train
+,,,,,,64,train
+,,,,,,65,train
+,,,,,,66,train
+,,,,,,67,train
+,,,,,,68,train
+,,,,,,69,train
+,,,,,,70,train
+,,,,,,71,train
+,,,,,,72,train
+,,,,,,73,train
+,,,,,,74,train
+,,,,,,75,train
+,,,,,,76,train
+,,,,,,77,train
+,,,,,,78,train
+,,,,,,79,train
+,,,,,,80,train
+,,,,,,81,train
+,,,,,,82,train
+,,,,,,83,train
+,,,,,,84,train
+,,,,,,85,train
+,,,,,,86,train
+,,,,,,87,train
+,,,,,,88,train
+,,,,,,89,train
+,,,,,,90,train
+,,,,,,91,train
+,,,,,,92,train
+,,,,,,93,train
+,,,,,,94,train
+,,,,,,95,train
+,,,,,,96,train
+,,,,,,97,train
+,,,,,,98,train
+,,,,,,99,train
+,,,,,,100,train
+,,,,,,101,train
+,,,,,,102,train
+,,,,,,103,train
+,,,,,,104,train
+,,,,,,105,train
+,,,,,,106,train
+,,,,,,107,train
+,,,,,,108,train
+,,,,,,109,train
+,,,,,,110,train
+,,,,,,111,train
+,,,,,,112,train
+,,,,,,113,train
+,,,,,,114,train
+,,,,,,115,train
+,,,,,,116,train
+,,,,,,117,train
+,,,,,,118,train
+,,,,,,119,train
+,,,,,,120,train
+,,,,,,121,train
+,,,,,,122,train
+,,,,,,123,train
+,,,,,,124,train
+,,,,,,125,train
+,,,,,,126,train
+,,,,,,127,train
+,,,,,,128,train
+,,,,,,129,train
+,,,,,,130,train
+,,,,,,131,train
+,,,,,,132,train
+,,,,,,133,train
+,,,,,,134,train
+,,,,,,135,train
+,,,,,,136,train
+,,,,,,137,train
+,,,,,,138,train
+,,,,,,139,train
+,,,,,,140,train
+,,,,,,141,train
+,,,,,,142,train
+,,,,,,143,train
+,,,,,,144,train
+,,,,,,145,train
+,,,,,,146,train
+,,,,,,147,train
+,,,,,,148,train
+,,,,,,149,train
+,,,,,,150,train
+,,,,,,151,train
+,,,,,,152,train
+,,,,,,153,train
+,,,,,,154,train
+,,,,,,155,train
+,,,,,,156,train
+,,,,,,157,train
+,,,,,,158,train
+,,,,,,159,train
+,,,,,,160,train
+,,,,,,161,train
+,,,,,,162,train
+,,,,,,163,train
+,,,,,,164,train
+,,,,,,165,train
+,,,,,,166,train
+,,,,,,167,train
+,,,,,,168,train
+,,,,,,169,train
+,,,,,,170,train
+,,,,,,171,train
+,,,,,,172,train
+,,,,,,173,train
+,,,,,,174,train
+,,,,,,175,train
+,,,,,,176,train
+,,,,,,177,train
+,,,,,,178,train
+,,,,,,179,train
+,,,,,,180,train
+,,,,,,181,train
+,,,,,,182,train
+,,,,,,183,train
+,,,,,,184,train
+,,,,,,185,train
+,,,,,,186,train
+,,,,,,187,train
+,,,,,,188,train
+,,,,,,189,train
+,,,,,,190,train
+,,,,,,191,train
+,,,,,,192,train
+,,,,,,193,train
+,,,,,,194,train
+,,,,,,195,train
+,,,,,,196,train
+,,,,,,197,train
+,,,,,,198,train
+,,,,,,199,train
+,,,,,,200,train
+,,,,,,201,train
+,,,,,,202,train
+,,,,,,203,train
+,,,,,,204,train
+,,,,,,205,train
+,,,,,,206,train
+,,,,,,207,train
+,,,,,,208,train
+,,,,,,209,train
+,,,,,,210,train
+,,,,,,211,train
+,,,,,,212,train
+,,,,,,213,train
+,,,,,,214,train
+,,,,,,215,train
+,,,,,,216,train
+,,,,,,217,train
+,,,,,,218,train
+,,,,,,219,train
+,,,,,,220,train
+,,,,,,221,train
+,,,,,,222,train
+,,,,,,223,train
+,,,,,,224,train
+,,,,,,225,train
+,,,,,,226,train
+,,,,,,227,train
+,,,,,,228,train
+,,,,,,229,train
+,,,,,,230,train
+,,,,,,231,train
+,,,,,,232,train
+,,,,,,233,train
+,,,,,,234,train
+,,,,,,235,train
+,,,,,,236,train
+,,,,,,237,train
+,,,,,,238,train
+,,,,,,239,train
+,,,,,,240,train
+,,,,,,241,train
+,,,,,,242,train
+,,,,,,243,train
+,,,,,,244,train
+,,,,,,245,train
+,,,,,,246,train
+,,,,,,247,train
+,,,,,,248,train
+,,,,,,249,train
+,,,,,,250,train
+,,,,,,251,train
+,,,,,,252,train
+,,,,,,253,train
+,,,,,,254,train
+,,,,,,255,train
+,,,,,,256,train
+,,,,,,257,train
+,,,,,,258,train
+,,,,,,259,train
+,,,,,,260,train
+,,,,,,261,train
+,,,,,,262,train
+,,,,,,263,train
+,,,,,,264,train
+,,,,,,265,train
+,,,,,,266,train
+,,,,,,267,train
+,,,,,,268,train
+,,,,,,269,train
+,,,,,,270,train
+,,,,,,271,train
+,,,,,,272,train
+,,,,,,273,train
+,,,,,,274,train
+,,,,,,275,train
+,,,,,,276,train
+,,,,,,277,train
+,,,,,,278,train
+,,,,,,279,train
+,,,,,,280,train
+,,,,,,281,train
+,,,,,,282,train
+,,,,,,283,train
+,,,,,,284,train
+,,,,,,285,train
+,,,,,,286,train
+,,,,,,287,train
+,,,,,,288,train
+,,,,,,289,train
+,,,,,,290,train
+,,,,,,291,train
+,,,,,,292,train
+,,,,,,293,train
+,,,,,,294,train
+,,,,,,295,train
+,,,,,,296,train
+,,,,,,297,train
+,,,,,,298,train
+,,,,,,299,train
+,,,,,,300,train
+,,,,,,301,train
+,,,,,,302,train
+,,,,,,303,train
+,,,,,,304,train
+,,,,,,305,train
+,,,,,,306,train
+,,,,,,307,train
+,,,,,,308,train
+,,,,,,309,train
+,,,,,,310,train
+,,,,,,311,train
+,,,,,,312,train
+,,,,,,313,train
+,,,,,,314,train
+,,,,,,315,train
+,,,,,,316,train
+,,,,,,317,train
+,,,,,,318,train
+,,,,,,319,train
+,,,,,,320,train
+,,,,,,321,train
+,,,,,,322,train
+,,,,,,323,train
+,,,,,,324,train
+,,,,,,325,train
+,,,,,,326,train
+,,,,,,327,train
+,,,,,,328,train
+,,,,,,329,train
+,,,,,,330,train
+,,,,,,331,train
+,,,,,,332,train
+,,,,,,333,train
+,,,,,,334,train
+,,,,,,335,train
+,,,,,,336,train
+,,,,,,337,train
+,,,,,,338,train
+,,,,,,339,train
+,,,,,,340,train
+,,,,,,341,train
+,,,,,,342,train
+,,,,,,343,train
+,,,,,,344,train
+,,,,,,345,train
+,,,,,,346,train
+,,,,,,347,train
+,,,,,,348,train
+,,,,,,349,train
+,,,,,,350,train
+,,,,,,351,train
+,,,,,,352,train
+,,,,,,353,train
+,,,,,,354,train
+,,,,,,355,train
+,,,,,,356,train
+,,,,,,357,train
+,,,,,,358,train
+,,,,,,359,train
+,,,,,,360,train
+,,,,,,361,train
+,,,,,,362,train
+,,,,,,363,train
+,,,,,,364,train
+,,,,,,365,train
+,,,,,,366,train
+,,,,,,367,train
+,,,,,,368,train
+,,,,,,369,train
+,,,,,,370,train
+,,,,,,371,train
+,,,,,,372,train
+,,,,,,373,train
+,,,,,,374,train
+,,,,,,375,train
+,,,,,,376,train
+,,,,,,377,train
+,,,,,,378,train
+,,,,,,379,train
+,,,,,,380,train
+,,,,,,381,train
+,,,,,,382,train
+,,,,,,383,train
+,,,,,,384,train
+,,,,,,385,train
+,,,,,,386,train
+,,,,,,387,train
+,,,,,,388,train
+,,,,,,389,train
+,,,,,,390,train
+,,,,,,391,train
+,,,,,,392,train
+,,,,,,393,train
+,,,,,,394,train
+,,,,,,395,train
+,,,,,,396,train
+,,,,,,397,train
+,,,,,,398,train
+,,,,,,399,train
+,,,,,,400,train
+,,,,,,401,train
+,,,,,,402,train
+,,,,,,403,train
+,,,,,,404,train
+,,,,,,405,train
+,,,,,,406,train
+,,,,,,407,train
+,,,,,,408,train
+,,,,,,409,train
+,,,,,,410,train
+,,,,,,411,train
+,,,,,,412,train
+,,,,,,413,train
+,,,,,,414,train
+,,,,,,415,train
+,,,,,,416,train
+,,,,,,417,train
+,,,,,,418,train
+,,,,,,419,train
+,,,,,,420,train
+,,,,,,421,train
+,,,,,,422,train
+,,,,,,423,train
+,,,,,,424,train
+,,,,,,425,train
+,,,,,,426,train
+,,,,,,427,train
+,,,,,,428,train
+,,,,,,429,train
+,,,,,,430,train
+,,,,,,431,train
+,,,,,,432,train
+,,,,,,433,train
+,,,,,,434,train
+,,,,,,435,train
+,,,,,,436,train
+,,,,,,437,train
+,,,,,,438,train
+,,,,,,439,train
+,,,,,,440,train
+,,,,,,441,train
+,,,,,,442,train
+,,,,,,443,train
+,,,,,,444,train
+,,,,,,445,train
+,,,,,,446,train
+,,,,,,447,train
+,,,,,,448,train
+,,,,,,449,train
+,,,,,,450,train
+,,,,,,451,train
+,,,,,,452,train
+,,,,,,453,train
+,,,,,,454,train
+,,,,,,455,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,456,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,457,train
+knowledge_representation_reasoning,KR in the Wild,2025,,title_year,https://proceedings.kr.org/2025/,458,train
+knowledge_representation_reasoning,KR and Constraints,2025,,doi,https://proceedings.kr.org/2025/,459,train
+knowledge_representation_reasoning,Main Track,2025,,title_year,https://proceedings.kr.org/2025/,460,train
+knowledge_representation_reasoning,Main Track,2025,,title_year,https://proceedings.kr.org/2025/,461,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,462,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,463,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,464,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,465,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,466,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,467,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,468,train
+knowledge_representation_reasoning,KR in the Wild,2025,,doi,https://proceedings.kr.org/2025/,469,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,470,train
+knowledge_representation_reasoning,KR in the Wild,2025,,doi,https://proceedings.kr.org/2025/,471,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,472,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,473,train
+knowledge_representation_reasoning,Main Track,2025,,title_year,https://proceedings.kr.org/2025/,474,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,475,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,476,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,477,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,478,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,479,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,480,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,481,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,482,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,483,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,484,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,485,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,486,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,487,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,488,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,489,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,490,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,491,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,492,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,493,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,494,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,495,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,496,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,497,train
+knowledge_representation_reasoning,Main Track,2025,,title_year,https://proceedings.kr.org/2025/,498,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,499,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,500,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,501,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,502,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,503,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,504,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,505,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,506,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,507,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,508,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,509,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,510,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,511,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,512,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,513,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,514,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,515,train
+knowledge_representation_reasoning,KR and Constraints,2025,,doi,https://proceedings.kr.org/2025/,516,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,517,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,518,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,519,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,520,train
+knowledge_representation_reasoning,KR and Constraints,2025,,doi,https://proceedings.kr.org/2025/,521,train
+knowledge_representation_reasoning,KR in the Wild,2025,,doi,https://proceedings.kr.org/2025/,522,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,523,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,524,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,525,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,526,train
+knowledge_representation_reasoning,KR in the Wild,2025,,doi,https://proceedings.kr.org/2025/,527,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,528,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,529,train
+knowledge_representation_reasoning,Main Track,2025,,title_year,https://proceedings.kr.org/2025/,530,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,531,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,532,train
+knowledge_representation_reasoning,KR in the Wild,2025,,doi,https://proceedings.kr.org/2025/,533,train
+knowledge_representation_reasoning,KR in the Wild,2025,,doi,https://proceedings.kr.org/2025/,534,train
+knowledge_representation_reasoning,Main Track,2025,,doi,https://proceedings.kr.org/2025/,535,train
+knowledge_representation_reasoning,KR in the Wild,2025,,title_year,https://proceedings.kr.org/2025/,536,train
+knowledge_representation_reasoning,KR in the Wild,2025,,doi,https://proceedings.kr.org/2025/,537,train
+knowledge_representation_reasoning,KR in the Wild,2025,,doi,https://proceedings.kr.org/2025/,538,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,539,train
+knowledge_representation_reasoning,KR in Planning and Scheduling,2025,,doi,https://proceedings.kr.org/2025/,540,train
+,,,,,,541,train
+,,,,,,542,train
+,,,,,,543,train
+,,,,,,544,train
+,,,,,,545,train
+,,,,,,546,train
+,,,,,,547,train
+,,,,,,548,train
+,,,,,,549,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,550,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,551,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,552,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,553,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,554,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,555,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,556,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,557,train
+knowledge_representation_reasoning,KR in the Wild,2024,,doi,https://proceedings.kr.org/2024/,558,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,559,train
+knowledge_representation_reasoning,KR in the Wild,2024,,doi,https://proceedings.kr.org/2024/,560,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,561,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,562,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,563,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,564,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,565,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,566,train
+knowledge_representation_reasoning,Main Track,2024,,title_year,https://proceedings.kr.org/2024/,567,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,568,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,569,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,570,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,571,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,572,train
+knowledge_representation_reasoning,Main Track,2024,,title_year,https://proceedings.kr.org/2024/,573,train
+knowledge_representation_reasoning,Main Track,2024,,title_year,https://proceedings.kr.org/2024/,574,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,575,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,576,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,577,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,578,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,579,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,580,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,581,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,582,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,583,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,584,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,585,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,586,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,587,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,588,train
+knowledge_representation_reasoning,Main Track,2024,,title_year,https://proceedings.kr.org/2024/,589,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,590,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,591,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,592,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,593,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,594,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,595,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,596,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,597,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,598,train
+knowledge_representation_reasoning,KR in the Wild,2024,,doi,https://proceedings.kr.org/2024/,599,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,600,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,601,train
+knowledge_representation_reasoning,Main Track,2024,,title_year,https://proceedings.kr.org/2024/,602,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,603,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,604,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,605,train
+knowledge_representation_reasoning,Main Track,2024,,title_year,https://proceedings.kr.org/2024/,606,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,607,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,608,train
+knowledge_representation_reasoning,KR in the Wild,2024,,doi,https://proceedings.kr.org/2024/,609,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,610,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,611,train
+knowledge_representation_reasoning,Main Track,2024,,title_year,https://proceedings.kr.org/2024/,612,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,613,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,614,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,615,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,616,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,617,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,618,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,619,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,620,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,621,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,622,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,623,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,624,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,625,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,626,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,627,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,628,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,629,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,630,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,631,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,632,train
+knowledge_representation_reasoning,KR in the Wild,2024,,doi,https://proceedings.kr.org/2024/,633,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,634,train
+knowledge_representation_reasoning,KR in the Wild,2024,,doi,https://proceedings.kr.org/2024/,635,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,636,train
+knowledge_representation_reasoning,KR in the Wild,2024,,doi,https://proceedings.kr.org/2024/,637,train
+knowledge_representation_reasoning,Main Track,2024,,doi,https://proceedings.kr.org/2024/,638,train
+knowledge_representation_reasoning,"Reasoning, Learning & Decision-Making Track",2024,,doi,https://proceedings.kr.org/2024/,639,train
+knowledge_representation_reasoning,KR in the Wild,2024,,doi,https://proceedings.kr.org/2024/,640,train
+,,,,,,641,train
+,,,,,,642,train
+,,,,,,643,train
+,,,,,,644,train
+,,,,,,645,train
+,,,,,,646,train
+,,,,,,647,train
+,,,,,,648,train
+,,,,,,649,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,650,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,651,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,652,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,653,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,654,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,655,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,656,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,657,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,658,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,659,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,660,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,661,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,662,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,663,train
+knowledge_representation_reasoning,Main Track,2023,,title_year,https://proceedings.kr.org/2023/,664,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,665,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,666,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,667,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,668,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,669,train
+,,,,,,670,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,671,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,672,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,673,train
+,,,,,,674,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,675,train
+,,,,,,676,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,677,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,678,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,679,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,680,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,681,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,682,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,683,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,684,train
+,,,,,,685,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,686,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,687,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,688,train
+,,,,,,689,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,690,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,691,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,692,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,693,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,694,train
+,,,,,,695,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,696,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,697,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,698,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,699,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,700,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,701,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,702,train
+,,,,,,703,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,704,train
+,,,,,,705,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,706,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,707,train
+knowledge_representation_reasoning,Main Track,2023,,title_year,https://proceedings.kr.org/2023/,708,train
+,,,,,,709,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,710,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,711,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,712,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,714,train
+knowledge_representation_reasoning,Main Track,2023,,title_year,https://proceedings.kr.org/2023/,715,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,716,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,717,train
+,,,,,,719,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,720,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,721,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,722,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,724,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,726,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,727,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,728,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,730,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,731,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,732,train
+,,,,,,733,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,734,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,735,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,736,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,737,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,738,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,739,train
+,,,,,,740,train
+,,,,,,741,train
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,742,train
+,,,,,,745,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2022,,doi,https://proceedings.kr.org/2022/,746,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,747,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,750,train
+knowledge_representation_reasoning,Main Track,2022,,title_year,https://proceedings.kr.org/2022/,752,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,753,train
+knowledge_representation_reasoning,Main Track,2022,,title_year,https://proceedings.kr.org/2022/,754,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,755,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,757,train
+knowledge_representation_reasoning,Main Track,2022,,title_year,https://proceedings.kr.org/2022/,758,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,759,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,760,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,761,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,762,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,763,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,764,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,766,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2022,,doi,https://proceedings.kr.org/2022/,768,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,771,train
+knowledge_representation_reasoning,Main Track,2022,,title_year,https://proceedings.kr.org/2022/,772,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2022,,doi,https://proceedings.kr.org/2022/,774,train
+knowledge_representation_reasoning,Main Track,2022,,title_year,https://proceedings.kr.org/2022/,775,train
+knowledge_representation_reasoning,Applications and Systems,2022,,doi,https://proceedings.kr.org/2022/,777,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,778,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,779,train
+knowledge_representation_reasoning,Special Session on KR and Robotics,2022,,doi,https://proceedings.kr.org/2022/,780,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,781,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,782,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,783,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,785,train
+knowledge_representation_reasoning,Applications and Systems,2022,,doi,https://proceedings.kr.org/2022/,786,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,787,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2022,,doi,https://proceedings.kr.org/2022/,788,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,789,train
+knowledge_representation_reasoning,Main Track,2022,,title_year,https://proceedings.kr.org/2022/,790,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,791,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,792,train
+knowledge_representation_reasoning,Applications and Systems,2022,,doi,https://proceedings.kr.org/2022/,793,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,794,train
+knowledge_representation_reasoning,Main Track,2022,,title_year,https://proceedings.kr.org/2022/,795,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2022,,title_year,https://proceedings.kr.org/2022/,797,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,798,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,801,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2022,,doi,https://proceedings.kr.org/2022/,802,train
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,803,train
+,,,,,,804,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,805,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,806,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,807,train
+knowledge_representation_reasoning,Full Papers,2021,,title_year,https://proceedings.kr.org/2021/,808,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,810,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,812,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,813,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,814,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,815,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,816,train
+knowledge_representation_reasoning,Full Papers,2021,,title_year,https://proceedings.kr.org/2021/,817,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,819,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,821,train
+,,,,,,822,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,823,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,825,train
+knowledge_representation_reasoning,Full Papers,2021,,title_year,https://proceedings.kr.org/2021/,826,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,827,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,829,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,830,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,831,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,832,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,833,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,836,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,837,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,838,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,839,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,840,train
+knowledge_representation_reasoning,Full Papers,2021,,title_year,https://proceedings.kr.org/2021/,841,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,842,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,843,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,844,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,845,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,846,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,847,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,848,train
+knowledge_representation_reasoning,Short Papers,2021,,title_year,https://proceedings.kr.org/2021/,850,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,851,train
+,,,,,,852,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,853,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,854,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,855,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,856,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,858,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,859,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,860,train
+,,,,,,861,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,862,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,864,train
+knowledge_representation_reasoning,Full Papers,2021,,title_year,https://proceedings.kr.org/2021/,865,train
+knowledge_representation_reasoning,Full Papers,2021,,title_year,https://proceedings.kr.org/2021/,866,train
+,,,,,,867,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,869,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,870,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,871,train
+,,,,,,872,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,875,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,876,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,880,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,881,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,882,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,883,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,886,train
+,,,,,,887,train
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,889,train
+knowledge_representation_reasoning,Full Papers,2021,,title_year,https://proceedings.kr.org/2021/,890,train
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,891,train
+,,,,,,893,train
+,,,,,,894,train
+,,,,,,895,train
+,,,,,,897,train
+,,,,,,898,train
+,,,,,,900,train
+,,,,,,901,train
+,,,,,,902,train
+,,,,,,904,train
+knowledge_representation_reasoning,Applications and Systems,2020,,doi,https://proceedings.kr.org/2020/,905,train
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,906,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2020,,doi,https://proceedings.kr.org/2020/,907,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,909,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,913,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2020,,doi,https://proceedings.kr.org/2020/,914,train
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,915,train
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,916,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,917,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,921,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,922,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,923,train
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,924,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,925,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,926,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,927,train
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,928,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2020,,doi,https://proceedings.kr.org/2020/,932,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,934,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,935,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,936,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2020,,doi,https://proceedings.kr.org/2020/,938,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,941,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,942,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,943,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,944,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,945,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,946,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2020,,doi,https://proceedings.kr.org/2020/,948,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,949,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,950,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,953,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,955,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,956,train
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,957,train
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,958,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,960,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,961,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,962,train
+knowledge_representation_reasoning,Applications and Systems,2020,,doi,https://proceedings.kr.org/2020/,964,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,965,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,966,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,967,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,968,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,969,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2020,,doi,https://proceedings.kr.org/2020/,970,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,971,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,972,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,973,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,974,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,976,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,977,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,978,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,980,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,984,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,985,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,988,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,992,train
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2020,,doi,https://proceedings.kr.org/2020/,993,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,994,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,995,train
+,,,,,,1000,train
+,,,,,,1001,train
+,,,,,,1002,train
+,,,,,,1004,train
+,,,,,,1005,train
+,,,,,,1008,train
+,,,,,,1009,train
+,,,,,,1010,train
+,,,,,,1012,train
+,,,,,,1014,train
+,,,,,,1015,train
+,,,,,,1016,train
+,,,,,,1017,train
+,,,,,,1018,train
+,,,,,,1019,train
+,,,,,,1020,train
+,,,,,,1022,train
+,,,,,,1023,train
+,,,,,,1025,train
+,,,,,,1026,train
+,,,,,,1027,train
+,,,,,,1028,train
+,,,,,,1029,train
+,,,,,,1030,train
+,,,,,,1031,train
+,,,,,,1033,train
+,,,,,,1034,train
+,,,,,,1035,train
+,,,,,,1036,train
+,,,,,,1037,train
+,,,,,,1038,train
+,,,,,,1039,train
+,,,,,,1040,train
+,,,,,,1041,train
+,,,,,,1043,train
+,,,,,,1044,train
+,,,,,,1045,train
+,,,,,,1046,train
+,,,,,,1047,train
+,,,,,,1048,train
+,,,,,,1049,train
+,,,,,,1052,train
+,,,,,,1055,train
+,,,,,,1056,train
+,,,,,,1057,train
+,,,,,,1058,train
+,,,,,,1059,train
+,,,,,,1062,train
+,,,,,,1063,train
+,,,,,,1064,train
+,,,,,,1065,train
+,,,,,,1069,train
+,,,,,,1070,train
+,,,,,,1071,train
+,,,,,,1072,train
+,,,,,,1073,train
+,,,,,,1075,train
+,,,,,,1076,train
+,,,,,,1077,train
+,,,,,,1078,train
+,,,,,,1079,train
+,,,,,,1080,train
+,,,,,,1081,train
+,,,,,,1084,train
+,,,,,,1085,train
+,,,,,,1086,train
+,,,,,,1088,train
+,,,,,,1089,train
+,,,,,,1090,train
+,,,,,,1091,train
+,,,,,,1092,train
+,,,,,,1093,train
+,,,,,,1094,train
+,,,,,,1095,train
+,,,,,,1096,train
+,,,,,,1097,train
+,,,,,,1098,train
+,,,,,,1099,train
+,,,,,,1100,train
+,,,,,,1101,train
+,,,,,,1103,train
+,,,,,,1104,train
+,,,,,,1105,train
+,,,,,,1111,train
+,,,,,,1112,train
+,,,,,,1113,train
+,,,,,,1115,train
+,,,,,,1117,train
+,,,,,,1118,train
+,,,,,,1119,train
+,,,,,,1121,train
+,,,,,,1124,train
+,,,,,,1125,train
+,,,,,,1127,train
+,,,,,,1128,train
+,,,,,,1129,train
+,,,,,,1131,train
+,,,,,,1134,train
+,,,,,,1136,train
+,,,,,,1137,train
+,,,,,,1139,train
+,,,,,,1141,train
+,,,,,,1142,train
+,,,,,,1144,train
+,,,,,,1146,train
+,,,,,,1147,train
+,,,,,,1148,train
+,,,,,,1149,train
+,,,,,,1151,train
+,,,,,,1152,train
+,,,,,,1153,train
+,,,,,,1154,train
+,,,,,,1155,train
+,,,,,,1156,train
+,,,,,,1158,train
+,,,,,,1159,train
+,,,,,,1160,train
+,,,,,,1162,train
+,,,,,,1165,train
+,,,,,,1166,train
+,,,,,,1167,train
+,,,,,,1168,train
+,,,,,,1169,train
+,,,,,,1170,train
+,,,,,,1173,train
+,,,,,,1174,train
+,,,,,,1175,train
+,,,,,,1176,train
+,,,,,,1177,train
+,,,,,,1181,train
+,,,,,,1183,train
+,,,,,,1184,train
+,,,,,,1187,train
+,,,,,,1188,train
+,,,,,,1189,train
+,,,,,,1190,train
+,,,,,,1191,train
+,,,,,,1192,train
+,,,,,,1193,train
+,,,,,,1194,train
+,,,,,,1196,train
+,,,,,,1197,train
+,,,,,,1198,train
+,,,,,,1199,train
+,,,,,,1200,train
+,,,,,,1201,train
+,,,,,,1202,train
+,,,,,,1203,train
+,,,,,,1204,train
+,,,,,,1205,train
+,,,,,,1206,train
+,,,,,,1210,train
+,,,,,,1212,train
+,,,,,,1213,train
+,,,,,,1215,train
+,,,,,,1216,train
+,,,,,,1217,train
+,,,,,,1218,train
+,,,,,,1219,train
+,,,,,,1220,train
+,,,,,,1221,train
+,,,,,,1223,train
+,,,,,,1224,train
+,,,,,,1225,train
+,,,,,,1226,train
+,,,,,,1231,train
+,,,,,,1233,train
+,,,,,,1234,train
+,,,,,,1235,train
+,,,,,,1236,train
+,,,,,,1237,train
+,,,,,,1238,train
+,,,,,,1239,train
+,,,,,,1240,train
+,,,,,,1241,train
+,,,,,,1242,train
+,,,,,,1243,train
+,,,,,,1245,train
+,,,,,,1246,train
+,,,,,,1247,train
+,,,,,,1249,train
+,,,,,,1250,train
+,,,,,,1251,train
+,,,,,,1252,train
+,,,,,,1253,train
+,,,,,,1256,train
+,,,,,,1257,train
+,,,,,,1258,train
+,,,,,,1259,train
+,,,,,,1260,train
+,,,,,,1261,train
+,,,,,,1262,train
+,,,,,,1263,train
+,,,,,,1266,train
+,,,,,,1267,train
+,,,,,,1268,train
+,,,,,,1269,train
+,,,,,,1270,train
+,,,,,,1271,train
+,,,,,,1272,train
+,,,,,,1273,train
+,,,,,,1274,train
+,,,,,,1276,train
+,,,,,,1277,train
+,,,,,,1278,train
+,,,,,,1279,train
+,,,,,,1280,train
+,,,,,,1283,train
+,,,,,,1284,train
+,,,,,,1285,train
+,,,,,,1286,train
+,,,,,,1287,train
+,,,,,,1288,train
+,,,,,,1289,train
+,,,,,,1290,train
+,,,,,,1291,train
+,,,,,,1292,train
+,,,,,,1293,train
+,,,,,,1294,train
+,,,,,,1295,train
+,,,,,,1297,train
+,,,,,,1300,train
+,,,,,,1301,train
+,,,,,,1303,train
+,,,,,,1304,train
+,,,,,,1306,train
+,,,,,,1307,train
+,,,,,,1308,train
+,,,,,,1309,train
+,,,,,,1312,train
+,,,,,,1314,train
+,,,,,,1315,train
+,,,,,,1316,train
+,,,,,,1319,train
+,,,,,,1322,train
+,,,,,,1323,train
+,,,,,,1324,train
+,,,,,,1325,train
+,,,,,,1326,train
+,,,,,,1327,train
+,,,,,,1328,train
+,,,,,,1331,train
+,,,,,,1333,train
+,,,,,,1334,train
+,,,,,,1335,train
+,,,,,,1336,train
+,,,,,,1338,train
+,,,,,,1339,train
+,,,,,,1340,train
+,,,,,,1341,train
+,,,,,,1344,train
+,,,,,,1345,train
+,,,,,,1346,train
+,,,,,,1348,train
+,,,,,,1352,train
+,,,,,,1353,train
+,,,,,,1355,train
+,,,,,,1356,train
+,,,,,,1357,train
+,,,,,,1358,train
+,,,,,,1359,train
+,,,,,,1360,train
+,,,,,,1361,train
+,,,,,,1362,train
+,,,,,,1363,train
+,,,,,,1364,train
+,,,,,,1365,train
+,,,,,,1366,train
+,,,,,,1367,train
+,,,,,,1369,train
+,,,,,,1371,train
+,,,,,,1373,train
+,,,,,,1374,train
+,,,,,,1375,train
+,,,,,,1376,train
+,,,,,,1380,train
+,,,,,,1381,train
+,,,,,,1382,train
+,,,,,,1383,train
+,,,,,,1384,train
+,,,,,,1385,train
+,,,,,,1386,train
+,,,,,,1387,train
+,,,,,,1388,train
+,,,,,,1389,train
+,,,,,,1390,train
+,,,,,,1391,train
+,,,,,,1392,train
+,,,,,,1394,train
+,,,,,,1396,train
+,,,,,,1397,train
+,,,,,,1398,train
+,,,,,,1399,train
+,,,,,,1401,train
+,,,,,,1402,train
+,,,,,,1403,train
+,,,,,,1404,train
+,,,,,,1406,train
+,,,,,,1408,train
+,,,,,,1409,train
+,,,,,,1410,train
+,,,,,,1411,train
+,,,,,,1412,train
+,,,,,,1413,train
+,,,,,,1414,train
+,,,,,,1415,train
+,,,,,,1416,train
+,,,,,,1417,train
+,,,,,,1418,train
+,,,,,,1420,train
+,,,,,,1421,train
+,,,,,,1422,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1423,train
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,26.0,doi,https://link.springer.com/book/10.1007/978-3-031-98679-6,1424,train
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1425,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1426,train
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1428,train
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1430,train
+computer_aided_verification,Concurrency and Runtime Verification,978-3-031-98682-6,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1431,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1432,train
+computer_aided_verification,Applications,978-3-031-98685-7,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1434,train
+computer_aided_verification,Networks and Protocols,978-3-031-98682-6,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1435,train
+,,,,,,1437,train
+computer_aided_verification,Quantum Computing,978-3-031-98685-7,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1438,train
+computer_aided_verification,Model Checking,978-3-031-98668-0,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1439,train
+computer_aided_verification,Model Checking,978-3-031-98668-0,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1440,train
+computer_aided_verification,Neural Networks,978-3-031-98679-6,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1443,train
+computer_aided_verification,Data Structure Verification,978-3-031-98668-0,17.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1445,train
+computer_aided_verification,Data Structure Verification,978-3-031-98668-0,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1446,train
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1447,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,20.0,doi,https://link.springer.com/book/10.1007/978-3-031-98685-7,1448,train
+computer_aided_verification,Model Checking,978-3-031-98668-0,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1449,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1450,train
+computer_aided_verification,Model Checking,978-3-031-98668-0,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1451,train
+computer_aided_verification,Concurrency and Runtime Verification,978-3-031-98682-6,18.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1452,train
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1453,train
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1454,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,15.0,doi,https://link.springer.com/book/10.1007/978-3-031-98685-7,1457,train
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,27.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1458,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1460,train
+computer_aided_verification,Concurrency and Runtime Verification,978-3-031-98682-6,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-98682-6,1461,train
+computer_aided_verification,Neural Networks,978-3-031-98679-6,26.0,doi,https://link.springer.com/book/10.1007/978-3-031-98679-6,1462,train
+,,,,,,1463,train
+computer_aided_verification,Networks and Protocols,978-3-031-98682-6,17.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1466,train
+computer_aided_verification,Applications,978-3-031-98685-7,16.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1468,train
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-98679-6,1469,train
+computer_aided_verification,Networks and Protocols,978-3-031-98682-6,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1470,train
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-98682-6,1471,train
+computer_aided_verification,Model Checking,978-3-031-98668-0,16.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1472,train
+computer_aided_verification,Model Checking,978-3-031-98668-0,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1473,train
+computer_aided_verification,Networks and Protocols,978-3-031-98682-6,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1474,train
+computer_aided_verification,Cryptography and Security,978-3-031-98668-0,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1475,train
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,16.0,doi,https://link.springer.com/book/10.1007/978-3-031-98682-6,1476,train
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1477,train
+computer_aided_verification,Cryptography and Security,978-3-031-98668-0,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1478,train
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,16.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1479,train
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,17.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1480,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1483,train
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-98679-6,1484,train
+computer_aided_verification,Applications,978-3-031-98685-7,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1485,train
+computer_aided_verification,Cryptography and Security,978-3-031-98668-0,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1489,train
+computer_aided_verification,Model Checking,978-3-031-98668-0,15.0,doi,https://link.springer.com/book/10.1007/978-3-031-98668-0,1490,train
+computer_aided_verification,Model Checking,978-3-031-98668-0,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1491,train
+computer_aided_verification,Neural Networks,978-3-031-98679-6,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1492,train
+computer_aided_verification,Neural Networks,978-3-031-98679-6,19.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1493,train
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1494,train
+computer_aided_verification,Quantum Computing,978-3-031-98685-7,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1495,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1496,train
+computer_aided_verification,Neural Networks,978-3-031-98679-6,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1497,train
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1498,train
+computer_aided_verification,Data Structure Verification,978-3-031-98668-0,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1499,train
+computer_aided_verification,Networks and Protocols,978-3-031-98682-6,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1501,train
+,,,,,,1503,train
+,,,,,,1504,train
+,,,,,,1505,train
+,,,,,,1506,train
+computer_aided_verification,Probabilistic Systems,978-3-031-65633-0,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1511,train
+computer_aided_verification,Learning,978-3-031-65633-0,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1512,train
+computer_aided_verification,Concurrency,978-3-031-65630-9,25.0,doi,https://link.springer.com/book/10.1007/978-3-031-65630-9,1513,train
+computer_aided_verification,Runtime Verification and Monitoring,978-3-031-65630-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1514,train
+computer_aided_verification,Concurrency,978-3-031-65630-9,16.0,doi,https://link.springer.com/book/10.1007/978-3-031-65630-9,1515,train
+computer_aided_verification,Machine Learning and Neural Networks,978-3-031-65630-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1516,train
+computer_aided_verification,Machine Learning and Neural Networks,978-3-031-65630-9,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1517,train
+computer_aided_verification,Case Studies and Tools,978-3-031-65630-9,12.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1518,train
+computer_aided_verification,Case Studies and Tools,978-3-031-65630-9,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1519,train
+computer_aided_verification,Distributed Systems,978-3-031-65630-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-031-65630-9,1520,train
+computer_aided_verification,Synthesis and Repair,978-3-031-65633-0,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1521,train
+computer_aided_verification,Decision Procedures,978-3-031-65627-9,20.0,doi,https://link.springer.com/book/10.1007/978-3-031-65627-9,1522,train
+computer_aided_verification,Decision Procedures,978-3-031-65627-9,16.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1523,train
+computer_aided_verification,Hardware Model Checking,978-3-031-65627-9,15.0,doi,https://link.springer.com/book/10.1007/978-3-031-65627-9,1524,train
+computer_aided_verification,Software Verification,978-3-031-65627-9,14.0,doi,https://link.springer.com/book/10.1007/978-3-031-65627-9,1525,train
+computer_aided_verification,Software Verification,978-3-031-65627-9,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1526,train
+computer_aided_verification,Software Verification,978-3-031-65627-9,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1527,train
+computer_aided_verification,Quantum Systems,978-3-031-65633-0,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1528,train
+computer_aided_verification,Learning,978-3-031-65633-0,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1529,train
+computer_aided_verification,Software Verification,978-3-031-65627-9,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1530,train
+computer_aided_verification,Synthesis and Repair,978-3-031-65633-0,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1532,train
+computer_aided_verification,Synthesis and Repair,978-3-031-65633-0,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1533,train
+computer_aided_verification,Quantum Systems,978-3-031-65633-0,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1535,train
+computer_aided_verification,Runtime Verification and Monitoring,978-3-031-65630-9,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-65630-9,1537,train
+computer_aided_verification,Runtime Verification and Monitoring,978-3-031-65630-9,26.0,doi,https://link.springer.com/book/10.1007/978-3-031-65630-9,1538,train
+computer_aided_verification,Hardware Model Checking,978-3-031-65627-9,16.0,doi,https://link.springer.com/book/10.1007/978-3-031-65627-9,1539,train
+computer_aided_verification,Case Studies and Tools,978-3-031-65630-9,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1541,train
+computer_aided_verification,Probabilistic Systems,978-3-031-65633-0,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1542,train
+computer_aided_verification,Cyberphysical and Hybrid Systems,978-3-031-65633-0,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1543,train
+computer_aided_verification,Machine Learning and Neural Networks,978-3-031-65630-9,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1544,train
+computer_aided_verification,Concurrency,978-3-031-65630-9,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1546,train
+computer_aided_verification,Hardware Model Checking,978-3-031-65627-9,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1547,train
+computer_aided_verification,Probabilistic Systems,978-3-031-65633-0,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1548,train
+computer_aided_verification,Quantum Systems,978-3-031-65633-0,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1549,train
+computer_aided_verification,Synthesis and Repair,978-3-031-65633-0,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1550,train
+computer_aided_verification,Software Verification,978-3-031-65627-9,14.0,doi,https://link.springer.com/book/10.1007/978-3-031-65627-9,1551,train
+computer_aided_verification,Decision Procedures,978-3-031-65627-9,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1552,train
+computer_aided_verification,Decision Procedures,978-3-031-65627-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1553,train
+computer_aided_verification,Decision Procedures,978-3-031-65627-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1554,train
+computer_aided_verification,Cyberphysical and Hybrid Systems,978-3-031-65633-0,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1558,train
+computer_aided_verification,Synthesis and Repair,978-3-031-65633-0,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1559,train
+computer_aided_verification,Machine Learning and Neural Networks,978-3-031-65630-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1560,train
+computer_aided_verification,Decision Procedures,978-3-031-65627-9,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1563,train
+computer_aided_verification,Learning,978-3-031-65633-0,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1564,train
+computer_aided_verification,Software Verification,978-3-031-65627-9,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1565,train
+computer_aided_verification,Cyberphysical and Hybrid Systems,978-3-031-65633-0,27.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1566,train
+computer_aided_verification,Probabilistic Systems,978-3-031-65633-0,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1568,train
+computer_aided_verification,Distributed Systems,978-3-031-65630-9,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1570,train
+computer_aided_verification,Machine Learning and Neural Networks,978-3-031-65630-9,16.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1571,train
+computer_aided_verification,Hardware Model Checking,978-3-031-65627-9,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1572,train
+computer_aided_verification,Software Verification,978-3-031-65627-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1574,train
+computer_aided_verification,Machine Learning and Neural Networks,978-3-031-65630-9,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1575,train
+computer_aided_verification,Decision Procedures,978-3-031-65627-9,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1576,train
+computer_aided_verification,Machine Learning and Neural Networks,978-3-031-65630-9,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1577,train
+computer_aided_verification,Software Verification,978-3-031-65627-9,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1578,train
+,,,,,,1580,train
+,,,,,,1582,train
+,,,,,,1584,train
+,,,,,,1585,train
+,,,,,,1587,train
+,,,,,,1588,train
+,,,,,,1590,train
+,,,,,,1591,train
+,,,,,,1593,train
+,,,,,,1594,train
+,,,,,,1595,train
+,,,,,,1596,train
+,,,,,,1597,train
+,,,,,,1598,train
+,,,,,,1599,train
+,,,,,,1600,train
+,,,,,,1601,train
+,,,,,,1604,train
+,,,,,,1605,train
+computer_aided_verification,Synthesis,978-3-031-37706-8,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1606,train
+computer_aided_verification,Probabilistic Systems,978-3-031-37709-9,27.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1607,train
+computer_aided_verification,Cyber-Physical and Hybrid Systems,978-3-031-37706-8,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1608,train
+computer_aided_verification,Security and Quantum Systems,978-3-031-37709-9,14.0,doi,https://link.springer.com/book/10.1007/978-3-031-37709-9,1609,train
+computer_aided_verification,Synthesis,978-3-031-37706-8,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1610,train
+computer_aided_verification,Software Verification,978-3-031-37709-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1611,train
+computer_aided_verification,Neural Networks and Machine Learning,978-3-031-37703-7,18.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1612,train
+computer_aided_verification,Probabilistic Systems,978-3-031-37709-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1614,train
+computer_aided_verification,Model Checking,978-3-031-37703-7,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1617,train
+computer_aided_verification,Automata and Logic,978-3-031-37706-8,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1618,train
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1619,train
+,,,,,,1620,train
+,,,,,,1621,train
+computer_aided_verification,Security and Quantum Systems,978-3-031-37709-9,15.0,doi,https://link.springer.com/book/10.1007/978-3-031-37709-9,1622,train
+computer_aided_verification,Neural Networks and Machine Learning,978-3-031-37703-7,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1624,train
+,,,,,,1625,train
+computer_aided_verification,Software Verification,978-3-031-37709-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1628,train
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,22.0,doi,https://link.springer.com/book/10.1007/978-3-031-37703-7,1630,train
+computer_aided_verification,Software Verification,978-3-031-37709-9,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1631,train
+computer_aided_verification,Neural Networks and Machine Learning,978-3-031-37703-7,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1633,train
+computer_aided_verification,Concurrency,978-3-031-37706-8,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1634,train
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1635,train
+computer_aided_verification,Software Verification,978-3-031-37709-9,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1636,train
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-37703-7,1638,train
+computer_aided_verification,Concurrency,978-3-031-37706-8,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1639,train
+computer_aided_verification,Synthesis,978-3-031-37706-8,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1640,train
+computer_aided_verification,Concurrency,978-3-031-37706-8,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1641,train
+computer_aided_verification,Concurrency,978-3-031-37706-8,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1642,train
+computer_aided_verification,Software Verification,978-3-031-37709-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1643,train
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1645,train
+computer_aided_verification,Cyber-Physical and Hybrid Systems,978-3-031-37706-8,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1646,train
+computer_aided_verification,Software Verification,978-3-031-37709-9,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1647,train
+computer_aided_verification,Probabilistic Systems,978-3-031-37709-9,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1650,train
+,,,,,,1651,train
+computer_aided_verification,Cyber-Physical and Hybrid Systems,978-3-031-37706-8,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1652,train
+computer_aided_verification,Synthesis,978-3-031-37706-8,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1653,train
+computer_aided_verification,Concurrency,978-3-031-37706-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-031-37706-8,1654,train
+,,,,,,1655,train
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,15.0,doi,https://link.springer.com/book/10.1007/978-3-031-37703-7,1656,train
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1657,train
+,,,,,,1658,train
+computer_aided_verification,Cyber-Physical and Hybrid Systems,978-3-031-37706-8,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1659,train
+,,,,,,1660,train
+computer_aided_verification,Software Verification,978-3-031-37709-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1661,train
+computer_aided_verification,Model Checking,978-3-031-37703-7,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1663,train
+computer_aided_verification,Security and Quantum Systems,978-3-031-37709-9,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-37709-9,1665,train
+computer_aided_verification,Software Verification,978-3-031-37709-9,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1666,train
+computer_aided_verification,Model Checking,978-3-031-37703-7,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1667,train
+computer_aided_verification,Cyber-Physical and Hybrid Systems,978-3-031-37706-8,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1668,train
+computer_aided_verification,Security and Quantum Systems,978-3-031-37709-9,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1669,train
+computer_aided_verification,Automata and Logic,978-3-031-37706-8,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1670,train
+computer_aided_verification,Probabilistic Systems,978-3-031-37709-9,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1671,train
+computer_aided_verification,Model Checking,978-3-031-37703-7,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1672,train
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,31.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1674,train
+computer_aided_verification,Cyber-Physical and Hybrid Systems,978-3-031-37706-8,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1675,train
+computer_aided_verification,Software Verification,978-3-031-37709-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1677,train
+,,,,,,1679,train
+,,,,,,1680,train
+,,,,,,1681,train
+,,,,,,1682,train
+computer_aided_verification,Probabilistic Techniques,978-3-031-13188-2,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1683,train
+computer_aided_verification,Hyperproperties and Security,978-3-031-13185-1,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1684,train
+computer_aided_verification,Software Verification and Model Checking,978-3-031-13185-1,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1685,train
+computer_aided_verification,Probabilistic Techniques,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1686,train
+computer_aided_verification,"Formal Methods for Hardware, Cyber-physical, and Hybrid Systems",978-3-031-13185-1,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1687,train
+,,,,,,1688,train
+computer_aided_verification,Machine Learning,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1689,train
+computer_aided_verification,"Formal Methods for Hardware, Cyber-physical, and Hybrid Systems",978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1690,train
+computer_aided_verification,Formal Methods for Probabilistic Programs,978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1691,train
+,,,,,,1692,train
+computer_aided_verification,"Formal Methods for Hardware, Cyber-physical, and Hybrid Systems",978-3-031-13185-1,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1693,train
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,FoMLAS 2022,978-3-031-21222-2,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-21222-2,1694,train
+,,,,,,1695,train
+computer_aided_verification,Synthesis and Concurrency,978-3-031-13188-2,22.0,doi,https://link.springer.com/book/10.1007/978-3-031-13188-2,1696,train
+computer_aided_verification,Software Verification and Model Checking,978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1697,train
+,,,,,,1702,train
+computer_aided_verification,Formal Methods for Probabilistic Programs,978-3-031-13185-1,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1703,train
+,,,,,,1705,train
+computer_aided_verification,Deductive Verification and Decision Procedures,978-3-031-13188-2,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1706,train
+computer_aided_verification,Hyperproperties and Security,978-3-031-13185-1,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-13185-1,1707,train
+computer_aided_verification,Deductive Verification and Decision Procedures,978-3-031-13188-2,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1708,train
+computer_aided_verification,Automata and Logic,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1709,train
+computer_aided_verification,Automata and Logic,978-3-031-13188-2,21.0,doi,https://link.springer.com/book/10.1007/978-3-031-13188-2,1711,train
+computer_aided_verification,Automata and Logic,978-3-031-13188-2,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1712,train
+computer_aided_verification,Deductive Verification and Decision Procedures,978-3-031-13188-2,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-13188-2,1713,train
+computer_aided_verification,Hyperproperties and Security,978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1714,train
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,NSV 2022,978-3-031-21222-2,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-21222-2,1715,train
+computer_aided_verification,Synthesis and Concurrency,978-3-031-13188-2,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1716,train
+computer_aided_verification,Hyperproperties and Security,978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1719,train
+computer_aided_verification,"Formal Methods for Hardware, Cyber-physical, and Hybrid Systems",978-3-031-13185-1,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1720,train
+computer_aided_verification,Machine Learning,978-3-031-13188-2,14.0,doi,https://link.springer.com/book/10.1007/978-3-031-13188-2,1721,train
+computer_aided_verification,Machine Learning,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1722,train
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,NSV 2022,978-3-031-21222-2,18.0,title_year,https://link.springer.com/book/10.1007/978-3-031-21222-2,1724,train
+computer_aided_verification,Software Verification and Model Checking,978-3-031-13185-1,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1726,train
+computer_aided_verification,Formal Methods for Neural Networks,978-3-031-13185-1,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1727,train
+computer_aided_verification,Machine Learning,978-3-031-13188-2,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1728,train
+computer_aided_verification,Formal Methods for Probabilistic Programs,978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1729,train
+computer_aided_verification,Synthesis and Concurrency,978-3-031-13188-2,15.0,doi,https://link.springer.com/book/10.1007/978-3-031-13188-2,1730,train
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,NSV 2022,978-3-031-21222-2,17.0,title_year,https://link.springer.com/book/10.1007/978-3-031-21222-2,1731,train
+computer_aided_verification,Software Verification and Model Checking,978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1732,train
+computer_aided_verification,Probabilistic Techniques,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1734,train
+computer_aided_verification,Automata and Logic,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1735,train
+computer_aided_verification,Probabilistic Techniques,978-3-031-13188-2,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1738,train
+computer_aided_verification,Deductive Verification and Decision Procedures,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1739,train
+computer_aided_verification,Synthesis and Concurrency,978-3-031-13188-2,21.0,doi,https://link.springer.com/book/10.1007/978-3-031-13188-2,1740,train
+computer_aided_verification,Formal Methods for Neural Networks,978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1741,train
+computer_aided_verification,Formal Methods for Neural Networks,978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1742,train
+computer_aided_verification,"Formal Methods for Hardware, Cyber-physical, and Hybrid Systems",978-3-031-13185-1,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1743,train
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,FoMLAS 2022,978-3-031-21222-2,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-21222-2,1744,train
+computer_aided_verification,Invited Papers,978-3-031-13185-1,16.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1745,train
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,FoMLAS 2022,978-3-031-21222-2,11.0,doi,https://link.springer.com/book/10.1007/978-3-031-21222-2,1746,train
+computer_aided_verification,Machine Learning,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1748,train
+,,,,,,1749,train
+,,,,,,1750,train
+computer_aided_verification,Deductive Verification and Decision Procedures,978-3-031-13188-2,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1751,train
+,,,,,,1752,train
+,,,,,,1755,train
+,,,,,,1756,train
+computer_aided_verification,Concurrency and Blockchain,978-3-030-81685-8,26.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1758,train
+computer_aided_verification,Hybrid and Cyber-Physical Systems,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1759,train
+computer_aided_verification,Software Verification,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1760,train
+computer_aided_verification,Hybrid and Cyber-Physical Systems,978-3-030-81685-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1762,train
+computer_aided_verification,Synthesis,978-3-030-81685-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1763,train
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,14.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1765,train
+computer_aided_verification,Synthesis,978-3-030-81685-8,24.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81685-8,1766,train
+computer_aided_verification,Software Verification,978-3-030-81688-9,12.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1769,train
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1770,train
+computer_aided_verification,Software Verification,978-3-030-81688-9,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1772,train
+computer_aided_verification,Security,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1774,train
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,22.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1775,train
+computer_aided_verification,Synthesis,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1776,train
+,,,,,,1777,train
+computer_aided_verification,Software Verification,978-3-030-81688-9,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1779,train
+computer_aided_verification,Logical Foundations,978-3-030-81688-9,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1781,train
+computer_aided_verification,Hardware and Model Checking,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1782,train
+computer_aided_verification,AI Verification,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1783,train
+computer_aided_verification,Concurrency and Blockchain,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1784,train
+computer_aided_verification,Stochastic Systems,978-3-030-81688-9,25.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1786,train
+computer_aided_verification,Invited Papers,978-3-030-81685-8,26.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81685-8,1787,train
+,,,,,,1788,train
+,,,,,,1789,train
+computer_aided_verification,Security,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1790,train
+computer_aided_verification,Synthesis,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1792,train
+,,,,,,1793,train
+computer_aided_verification,Security,978-3-030-81685-8,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1794,train
+,,,,,,1795,train
+computer_aided_verification,Invited Papers,978-3-030-81685-8,20.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1796,train
+computer_aided_verification,AI Verification,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1797,train
+computer_aided_verification,Stochastic Systems,978-3-030-81688-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1798,train
+computer_aided_verification,Logical Foundations,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1799,train
+computer_aided_verification,Synthesis,978-3-030-81685-8,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1801,train
+computer_aided_verification,Concurrency and Blockchain,978-3-030-81685-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1805,train
+computer_aided_verification,Stochastic Systems,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1807,train
+computer_aided_verification,Stochastic Systems,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1808,train
+computer_aided_verification,AI Verification,978-3-030-81685-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1809,train
+computer_aided_verification,Invited Papers,978-3-030-81685-8,38.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81685-8,1810,train
+computer_aided_verification,Concurrency and Blockchain,978-3-030-81685-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1811,train
+,,,,,,1815,train
+computer_aided_verification,Complexity and Termination,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1818,train
+computer_aided_verification,Software Verification,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1819,train
+computer_aided_verification,Hardware and Model Checking,978-3-030-81688-9,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1820,train
+computer_aided_verification,Software Verification,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1821,train
+,,,,,,1822,train
+computer_aided_verification,Software Verification,978-3-030-81688-9,26.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1823,train
+computer_aided_verification,Hardware and Model Checking,978-3-030-81688-9,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1825,train
+computer_aided_verification,Software Verification,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1826,train
+,,,,,,1829,train
+computer_aided_verification,AI Verification,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1830,train
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1831,train
+computer_aided_verification,AI Verification,978-3-030-81685-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1832,train
+,,,,,,1833,train
+computer_aided_verification,Security,978-3-030-81685-8,25.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81685-8,1836,train
+computer_aided_verification,Concurrency and Blockchain,978-3-030-81685-8,13.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81685-8,1839,train
+,,,,,,1840,train
+computer_aided_verification,Software Verification,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1841,train
+computer_aided_verification,Hybrid and Cyber-Physical Systems,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1842,train
+computer_aided_verification,Hardware and Model Checking,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1843,train
+computer_aided_verification,Hybrid and Cyber-Physical Systems,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1844,train
+computer_aided_verification,AI Verification,978-3-030-81685-8,26.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1845,train
+computer_aided_verification,Complexity and Termination,978-3-030-81688-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1846,train
+,,,,,,1847,train
+,,,,,,1848,train
+,,,,,,1849,train
+computer_aided_verification,Hybrid and Dynamic Systems,978-3-030-53288-8,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1850,train
+computer_aided_verification,Blockchain and Security,978-3-030-53288-8,14.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53288-8,1852,train
+computer_aided_verification,Hybrid and Dynamic Systems,978-3-030-53288-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1853,train
+computer_aided_verification,Hybrid and Dynamic Systems,978-3-030-53288-8,22.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1854,train
+computer_aided_verification,Blockchain and Security,978-3-030-53288-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1855,train
+computer_aided_verification,Synthesis,978-3-030-53291-8,23.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53291-8,1856,train
+computer_aided_verification,Blockchain and Security,978-3-030-53288-8,12.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53288-8,1857,train
+computer_aided_verification,AI Verification,978-3-030-53288-8,31.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1858,train
+computer_aided_verification,Model Checking,978-3-030-53291-8,12.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1860,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,23.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53291-8,1861,train
+computer_aided_verification,Hardware Verification and Decision Procedures,978-3-030-53288-8,24.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53288-8,1862,train
+computer_aided_verification,Hybrid and Dynamic Systems,978-3-030-53288-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1863,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,27.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53291-8,1864,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,26.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1866,train
+,,,,,,1867,train
+,,,,,,1868,train
+,,,,,,1869,train
+computer_aided_verification,Software Verification,978-3-030-53291-8,22.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1870,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1871,train
+computer_aided_verification,Synthesis,978-3-030-53291-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1872,train
+computer_aided_verification,Model Checking,978-3-030-53291-8,12.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1874,train
+computer_aided_verification,Hybrid and Dynamic Systems,978-3-030-53288-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1875,train
+computer_aided_verification,Software Verification,978-3-030-53291-8,12.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53291-8,1876,train
+computer_aided_verification,Hybrid and Dynamic Systems,978-3-030-53288-8,24.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53288-8,1878,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,22.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1879,train
+computer_aided_verification,Model Checking,978-3-030-53291-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1880,train
+,,,,,,1881,train
+computer_aided_verification,AI Verification,978-3-030-53288-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1882,train
+computer_aided_verification,Hardware Verification and Decision Procedures,978-3-030-53288-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1883,train
+computer_aided_verification,Synthesis,978-3-030-53291-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1884,train
+computer_aided_verification,Synthesis,978-3-030-53291-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1885,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1886,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,24.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53291-8,1888,train
+computer_aided_verification,Hybrid and Dynamic Systems,978-3-030-53288-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1889,train
+,,,,,,1891,train
+computer_aided_verification,Model Checking,978-3-030-53291-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1892,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1897,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,14.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53291-8,1898,train
+computer_aided_verification,Concurrency,978-3-030-53288-8,26.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1899,train
+,,,,,,1901,train
+computer_aided_verification,Software Verification,978-3-030-53291-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1902,train
+computer_aided_verification,Concurrency,978-3-030-53288-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1903,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1905,train
+computer_aided_verification,Software Verification,978-3-030-53291-8,28.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1906,train
+,,,,,,1909,train
+,,,,,,1911,train
+computer_aided_verification,Blockchain and Security,978-3-030-53288-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1912,train
+computer_aided_verification,Concurrency,978-3-030-53288-8,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1913,train
+,,,,,,1914,train
+computer_aided_verification,Software Verification,978-3-030-53291-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1915,train
+computer_aided_verification,Model Checking,978-3-030-53291-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1916,train
+computer_aided_verification,Hardware Verification and Decision Procedures,978-3-030-53288-8,21.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1917,train
+computer_aided_verification,Hardware Verification and Decision Procedures,978-3-030-53288-8,22.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1918,train
+computer_aided_verification,Hardware Verification and Decision Procedures,978-3-030-53288-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1919,train
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1923,train
+,,,,,,1924,train
+computer_aided_verification,Blockchain and Security,978-3-030-53288-8,14.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53288-8,1926,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1927,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1928,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1929,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1930,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1932,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1933,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1934,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1935,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1936,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1938,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1939,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1940,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1941,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1942,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1943,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1945,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1946,train
+,,,,,,1947,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1948,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1950,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1951,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1952,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1953,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1954,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1956,train
+,,,,,,1957,train
+,,,,,,1958,train
+,,,,,,1959,train
+,,,,,,1960,train
+,,,,,,1961,train
+computer_aided_verification,"Probabilistic Systems, Runtime Techniques",978-3-030-25540-4,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1962,train
+computer_aided_verification,Automata and Timed Systems,978-3-030-25540-4,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1965,train
+computer_aided_verification,Numerical Programs,978-3-030-25543-5,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1966,train
+computer_aided_verification,Distributed Systems and Networks,978-3-030-25543-5,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1967,train
+computer_aided_verification,Distributed Systems and Networks,978-3-030-25543-5,22.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1968,train
+computer_aided_verification,Numerical Programs,978-3-030-25543-5,21.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1970,train
+computer_aided_verification,Model Checking,978-3-030-25540-4,11.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1973,train
+computer_aided_verification,Security and Hyperproperties,978-3-030-25540-4,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1974,train
+computer_aided_verification,Automata and Timed Systems,978-3-030-25540-4,19.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25540-4,1975,train
+computer_aided_verification,Distributed Systems and Networks,978-3-030-25543-5,20.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25543-5,1976,train
+computer_aided_verification,Numerical Programs,978-3-030-25543-5,10.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1977,train
+numerical_software_verification,Contributed Papers,978-3-030-28423-7,15.0,doi,https://link.springer.com/book/10.1007/978-3-030-28423-7,1979,train
+computer_aided_verification,Synthesis,978-3-030-25540-4,18.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1980,train
+computer_aided_verification,Cyber-Physical Systems and Machine Learning,978-3-030-25540-4,11.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1981,train
+computer_aided_verification,Synthesis,978-3-030-25540-4,19.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25540-4,1982,train
+computer_aided_verification,Security and Hyperproperties,978-3-030-25540-4,20.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1983,train
+computer_aided_verification,Concurrency,978-3-030-25543-5,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1984,train
+computer_aided_verification,Verification,978-3-030-25543-5,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1985,train
+computer_aided_verification,Cyber-Physical Systems and Machine Learning,978-3-030-25540-4,11.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1987,train
+computer_aided_verification,"Dynamical, Hybrid, and Reactive Systems",978-3-030-25540-4,21.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1991,train
+computer_aided_verification,Automata and Timed Systems,978-3-030-25540-4,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1994,train
+computer_aided_verification,Model Checking,978-3-030-25540-4,11.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1995,train
+numerical_software_verification,Contributed Papers,978-3-030-28423-7,16.0,doi,https://link.springer.com/book/10.1007/978-3-030-28423-7,1996,train
+computer_aided_verification,Distributed Systems and Networks,978-3-030-25543-5,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1997,train
+,,,,,,2000,train
+computer_aided_verification,Synthesis,978-3-030-25540-4,18.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25540-4,2001,train
+numerical_software_verification,Contributed Papers,978-3-030-28423-7,16.0,doi,https://link.springer.com/book/10.1007/978-3-030-28423-7,2002,train
+computer_aided_verification,"Logics, Decision Procedures, and Solvers",978-3-030-25543-5,21.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2003,train
+computer_aided_verification,"Dynamical, Hybrid, and Reactive Systems",978-3-030-25540-4,19.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25540-4,2004,train
+numerical_software_verification,Tutorials,978-3-030-28423-7,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-28423-7,2005,train
+computer_aided_verification,"Logics, Decision Procedures, and Solvers",978-3-030-25543-5,10.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2006,train
+computer_aided_verification,Cyber-Physical Systems and Machine Learning,978-3-030-25540-4,10.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2008,train
+computer_aided_verification,"Dynamical, Hybrid, and Reactive Systems",978-3-030-25540-4,18.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2009,train
+computer_aided_verification,Verification and Invariants,978-3-030-25543-5,19.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25543-5,2011,train
+computer_aided_verification,Automata and Timed Systems,978-3-030-25540-4,21.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2012,train
+computer_aided_verification,Model Checking,978-3-030-25540-4,11.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2013,train
+numerical_software_verification,Contributed Papers,978-3-030-28423-7,9.0,doi,https://link.springer.com/book/10.1007/978-3-030-28423-7,2014,train
+computer_aided_verification,Verification and Invariants,978-3-030-25543-5,11.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2015,train
+computer_aided_verification,"Logics, Decision Procedures, and Solvers",978-3-030-25543-5,20.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25543-5,2016,train
+computer_aided_verification,Verification,978-3-030-25543-5,21.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25543-5,2018,train
+computer_aided_verification,Concurrency,978-3-030-25543-5,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2019,train
+computer_aided_verification,"Probabilistic Systems, Runtime Techniques",978-3-030-25540-4,10.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2020,train
+computer_aided_verification,Synthesis,978-3-030-25540-4,20.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25540-4,2021,train
+computer_aided_verification,"Logics, Decision Procedures, and Solvers",978-3-030-25543-5,10.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2023,train
+computer_aided_verification,"Logics, Decision Procedures, and Solvers",978-3-030-25543-5,20.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2024,train
+computer_aided_verification,Automata and Timed Systems,978-3-030-25540-4,19.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25540-4,2025,train
+numerical_software_verification,Contributed Papers,978-3-030-28423-7,18.0,doi,https://link.springer.com/book/10.1007/978-3-030-28423-7,2026,train
+computer_aided_verification,Security and Hyperproperties,978-3-030-25540-4,19.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25540-4,2027,train
+computer_aided_verification,Concurrency,978-3-030-25543-5,18.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25543-5,2028,train
+computer_aided_verification,Numerical Programs,978-3-030-25543-5,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2029,train
+computer_aided_verification,Synthesis,978-3-030-25540-4,18.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2031,train
+numerical_software_verification,Contributed Papers,978-3-030-28423-7,17.0,doi,https://link.springer.com/book/10.1007/978-3-030-28423-7,2034,train
+computer_aided_verification,Distributed Systems and Networks,978-3-030-25543-5,19.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25543-5,2035,train
+computer_aided_verification,Cyber-Physical Systems and Machine Learning,978-3-030-25540-4,20.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2036,train
+,,,,,,2038,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2039,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2040,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2042,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2043,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2044,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2045,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2046,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2047,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2048,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2049,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2050,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2051,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2053,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2054,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2055,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2056,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2058,train
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2063,train
+,,,,,,2065,train
+,,,,,,2067,train
+computer_aided_verification,Synthesis,978-3-319-96145-3,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2068,train
+computer_aided_verification,Synthesis,978-3-319-96145-3,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2069,train
+computer_aided_verification,Synthesis,978-3-319-96145-3,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2070,train
+computer_aided_verification,Concurrency,978-3-319-96142-2,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96142-2,2071,train
+computer_aided_verification,Learning,978-3-319-96145-3,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2072,train
+,,,,,,2073,train
+computer_aided_verification,Synthesis,978-3-319-96145-3,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2075,train
+computer_aided_verification,"Runtime Verification, Hybrid and Timed Systems",978-3-319-96145-3,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2076,train
+computer_aided_verification,Theory and Security,978-3-319-96142-2,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96142-2,2077,train
+computer_aided_verification,Tools,978-3-319-96145-3,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2079,train
+computer_aided_verification,Tools,978-3-319-96142-2,7.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2080,train
+computer_aided_verification,"Runtime Verification, Hybrid and Timed Systems",978-3-319-96145-3,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2081,train
+computer_aided_verification,Tools,978-3-319-96145-3,9.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2084,train
+computer_aided_verification,Theory and Security,978-3-319-96142-2,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2085,train
+computer_aided_verification,"CPS, Hardware, Industrial Applications",978-3-319-96142-2,18.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96142-2,2086,train
+computer_aided_verification,"CPS, Hardware, Industrial Applications",978-3-319-96142-2,17.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2088,train
+computer_aided_verification,"CPS, Hardware, Industrial Applications",978-3-319-96142-2,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96142-2,2090,train
+computer_aided_verification,Model Checking,978-3-319-96145-3,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2091,train
+computer_aided_verification,Static Analysis,978-3-319-96142-2,21.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96142-2,2092,train
+computer_aided_verification,Static Analysis,978-3-319-96142-2,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2094,train
+computer_aided_verification,Invited Papers,978-3-319-96145-3,24.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2095,train
+computer_aided_verification,Tools,978-3-319-96145-3,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2096,train
+computer_aided_verification,"Runtime Verification, Hybrid and Timed Systems",978-3-319-96145-3,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2097,train
+computer_aided_verification,"SAT, SMT and Decision Procedures",978-3-319-96142-2,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2099,train
+computer_aided_verification,Model Checking,978-3-319-96145-3,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2100,train
+computer_aided_verification,"Runtime Verification, Hybrid and Timed Systems",978-3-319-96145-3,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2101,train
+computer_aided_verification,"Runtime Verification, Hybrid and Timed Systems",978-3-319-96145-3,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2104,train
+computer_aided_verification,Synthesis,978-3-319-96145-3,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2105,train
+computer_aided_verification,"CPS, Hardware, Industrial Applications",978-3-319-96142-2,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2107,train
+computer_aided_verification,Tutorials,978-3-319-96145-3,28.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2108,train
+computer_aided_verification,Tools,978-3-319-96142-2,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2109,train
+computer_aided_verification,Synthesis,978-3-319-96145-3,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2110,train
+computer_aided_verification,Probabilistic Systems,978-3-319-96145-3,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2111,train
+computer_aided_verification,Tools,978-3-319-96145-3,11.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2115,train
+computer_aided_verification,Tools,978-3-319-96142-2,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2116,train
+computer_aided_verification,Model Checking,978-3-319-96145-3,18.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2117,train
+computer_aided_verification,Tools,978-3-319-96145-3,9.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2118,train
+computer_aided_verification,Concurrency,978-3-319-96142-2,18.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96142-2,2119,train
+computer_aided_verification,Probabilistic Systems,978-3-319-96145-3,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2123,train
+computer_aided_verification,"SAT, SMT and Decision Procedures",978-3-319-96142-2,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2124,train
+computer_aided_verification,"SAT, SMT and Decision Procedures",978-3-319-96142-2,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96142-2,2125,train
+computer_aided_verification,Model Checking,978-3-319-96145-3,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2126,train
+computer_aided_verification,"CPS, Hardware, Industrial Applications",978-3-319-96142-2,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2127,train
+computer_aided_verification,Program Analysis Using Polyhedra,978-3-319-96145-3,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2128,train
+computer_aided_verification,Probabilistic Systems,978-3-319-96145-3,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2129,train
+computer_aided_verification,"CPS, Hardware, Industrial Applications",978-3-319-96142-2,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2131,train
+computer_aided_verification,Learning,978-3-319-96145-3,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2132,train
+computer_aided_verification,Invited Papers,978-3-319-96145-3,11.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2133,train
+computer_aided_verification,Theory and Security,978-3-319-96142-2,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2134,train
+computer_aided_verification,Concurrency,978-3-319-96142-2,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2135,train
+computer_aided_verification,Probabilistic Systems,978-3-319-96145-3,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2137,train
+,,,,,,2138,train
+,,,,,,2139,train
+computer_aided_verification,Cyber-Physical Systems,978-3-319-63387-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2140,train
+computer_aided_verification,Cyber-Physical Systems,978-3-319-63387-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2141,train
+computer_aided_verification,Probabilistic Systems,978-3-319-63387-9,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63387-9,2142,train
+computer_aided_verification,Concurrency,978-3-319-63387-9,18.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63387-9,2143,train
+computer_aided_verification,Concurrency,978-3-319-63387-9,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2145,train
+computer_aided_verification,Analysis of Software and Hardware,978-3-319-63390-9,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2146,train
+computer_aided_verification,Probabilistic Systems,978-3-319-63387-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2147,train
+computer_aided_verification,Cyber-Physical Systems,978-3-319-63387-9,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2150,train
+computer_aided_verification,Runtime Verification,978-3-319-63387-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2151,train
+computer_aided_verification,Foundations of Verification,978-3-319-63390-9,21.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63390-9,2152,train
+numerical_software_verification,Analysis and Verification of Continuous and Hybrid Models,978-3-319-63501-9,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-63501-9,2155,train
+numerical_software_verification,Precise Numerics,978-3-319-63501-9,13.0,doi,https://link.springer.com/book/10.1007/978-3-319-63501-9,2157,train
+computer_aided_verification,Software Analysis,978-3-319-63390-9,22.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2158,train
+computer_aided_verification,Cyber-Physical Systems,978-3-319-63387-9,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2159,train
+computer_aided_verification,Analysis of Software and Hardware,978-3-319-63390-9,22.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2160,train
+numerical_software_verification,Precise Numerics,978-3-319-63501-9,23.0,doi,https://link.springer.com/book/10.1007/978-3-319-63501-9,2162,train
+computer_aided_verification,Data Driven Techniques,978-3-319-63387-9,26.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2163,train
+computer_aided_verification,Analysis of Software and Hardware,978-3-319-63390-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63390-9,2164,train
+numerical_software_verification,Analysis and Verification of Continuous and Hybrid Models,978-3-319-63501-9,16.0,doi,https://link.springer.com/book/10.1007/978-3-319-63501-9,2166,train
+computer_aided_verification,Cyber-Physical Systems,978-3-319-63387-9,22.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2168,train
+computer_aided_verification,Invited Contributions,978-3-319-63387-9,21.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63387-9,2169,train
+computer_aided_verification,Software Analysis,978-3-319-63390-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2170,train
+computer_aided_verification,Software Analysis,978-3-319-63390-9,9.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2171,train
+computer_aided_verification,Data Driven Techniques,978-3-319-63387-9,25.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63387-9,2172,train
+computer_aided_verification,Analysis of Software and Hardware,978-3-319-63390-9,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2173,train
+computer_aided_verification,Distributed and Networked Systems,978-3-319-63390-9,21.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63390-9,2174,train
+computer_aided_verification,Cyber-Physical Systems,978-3-319-63387-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2175,train
+computer_aided_verification,Synthesis,978-3-319-63390-9,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2176,train
+computer_aided_verification,Foundations of Verification,978-3-319-63390-9,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2177,train
+numerical_software_verification,Precise Numerics,978-3-319-63501-9,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-63501-9,2178,train
+computer_aided_verification,Software Analysis,978-3-319-63390-9,7.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2179,train
+computer_aided_verification,Analysis of Software and Hardware,978-3-319-63390-9,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2181,train
+computer_aided_verification,Distributed and Networked Systems,978-3-319-63390-9,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2182,train
+computer_aided_verification,Invited Contributions,978-3-319-63387-9,27.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63387-9,2183,train
+computer_aided_verification,Probabilistic Systems,978-3-319-63387-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2184,train
+computer_aided_verification,Synthesis,978-3-319-63390-9,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63390-9,2185,train
+numerical_software_verification,Keynote Abstracts,978-3-319-63501-9,11.0,doi,https://link.springer.com/book/10.1007/978-3-319-63501-9,2187,train
+computer_aided_verification,Distributed and Networked Systems,978-3-319-63390-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2189,train
+numerical_software_verification,Keynote Abstracts,978-3-319-63501-9,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-63501-9,2192,train
+computer_aided_verification,Decision Procedures and Their Applications,978-3-319-63390-9,22.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2193,train
+computer_aided_verification,Foundations of Verification,978-3-319-63390-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2195,train
+computer_aided_verification,Runtime Verification,978-3-319-63387-9,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2196,train
+computer_aided_verification,Invited Contributions,978-3-319-63387-9,27.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2197,train
+computer_aided_verification,Analysis of Software and Hardware,978-3-319-63390-9,22.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2198,train
+computer_aided_verification,Decision Procedures and Their Applications,978-3-319-63390-9,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2200,train
+computer_aided_verification,Analysis of Software and Hardware,978-3-319-63390-9,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2201,train
+computer_aided_verification,Decision Procedures and Their Applications,978-3-319-63390-9,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2202,train
+computer_aided_verification,Runtime Verification,978-3-319-63387-9,7.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2203,train
+computer_aided_verification,Software Analysis,978-3-319-63390-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2204,train
+computer_aided_verification,Concurrency,978-3-319-63387-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2207,train
+,,,,,,2212,train
+,,,,,,2213,train
+,,,,,,2214,train
+,,,,,,2215,train
+,,,,,,2216,train
+,,,,,,2217,train
+,,,,,,2218,train
+,,,,,,2219,train
+,,,,,,2220,train
+computer_aided_verification,Model Checking II,978-3-319-41540-6,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2221,train
+computer_aided_verification,Program Analysis,978-3-319-41528-4,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2222,train
+numerical_software_verification,,978-3-319-54292-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-319-54292-8,2223,train
+computer_aided_verification,Concurrency,978-3-319-41540-6,23.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41540-6,2224,train
+computer_aided_verification,Automata and Games,978-3-319-41540-6,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41540-6,2226,train
+computer_aided_verification,Probabilistic Systems,978-3-319-41528-4,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41528-4,2227,train
+computer_aided_verification,Probabilistic Systems,978-3-319-41528-4,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41528-4,2228,train
+numerical_software_verification,,978-3-319-54292-8,16.0,doi,https://link.springer.com/book/10.1007/978-3-319-54292-8,2229,train
+computer_aided_verification,Synthesis I,978-3-319-41528-4,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2231,train
+numerical_software_verification,,978-3-319-54292-8,5.0,doi,https://link.springer.com/book/10.1007/978-3-319-54292-8,2232,train
+computer_aided_verification,Timed and Hybrid Systems,978-3-319-41528-4,18.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41528-4,2233,train
+computer_aided_verification,Model Checking II,978-3-319-41540-6,8.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41540-6,2234,train
+numerical_software_verification,,978-3-319-54292-8,11.0,doi,https://link.springer.com/book/10.1007/978-3-319-54292-8,2235,train
+computer_aided_verification,Probabilistic Systems,978-3-319-41528-4,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41528-4,2236,train
+computer_aided_verification,Synthesis I,978-3-319-41528-4,23.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2238,train
+computer_aided_verification,Concurrency,978-3-319-41540-6,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2239,train
+computer_aided_verification,Constraint Solving I,978-3-319-41528-4,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2240,train
+computer_aided_verification,Synthesis II,978-3-319-41540-6,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2241,train
+computer_aided_verification,Constraint Solving II,978-3-319-41540-6,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41540-6,2242,train
+numerical_software_verification,,978-3-319-54292-8,15.0,doi,https://link.springer.com/book/10.1007/978-3-319-54292-8,2243,train
+computer_aided_verification,Model Checking I,978-3-319-41528-4,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2244,train
+computer_aided_verification,Model Checking I,978-3-319-41528-4,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2245,train
+computer_aided_verification,Constraint Solving II,978-3-319-41540-6,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2246,train
+computer_aided_verification,Automata and Games,978-3-319-41540-6,7.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2248,train
+computer_aided_verification,Synthesis II,978-3-319-41540-6,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2249,train
+computer_aided_verification,Model Checking I,978-3-319-41528-4,23.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2250,train
+computer_aided_verification,Model Checking II,978-3-319-41540-6,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2252,train
+computer_aided_verification,Synthesis I,978-3-319-41528-4,18.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41528-4,2253,train
+computer_aided_verification,Model Checking II,978-3-319-41540-6,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2254,train
+computer_aided_verification,Synthesis II,978-3-319-41540-6,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41540-6,2255,train
+computer_aided_verification,Constraint Solving II,978-3-319-41540-6,23.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2256,train
+computer_aided_verification,Verification in Practice,978-3-319-41540-6,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2257,train
+computer_aided_verification,Automata and Games,978-3-319-41540-6,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2260,train
+computer_aided_verification,Model Checking I,978-3-319-41528-4,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2261,train
+computer_aided_verification,Concurrency,978-3-319-41540-6,7.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2263,train
+computer_aided_verification,Synthesis I,978-3-319-41528-4,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2267,train
+computer_aided_verification,Program Analysis,978-3-319-41528-4,23.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2268,train
+computer_aided_verification,Program Analysis,978-3-319-41528-4,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2270,train
+computer_aided_verification,Concurrency,978-3-319-41540-6,22.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2271,train
+computer_aided_verification,Program Analysis,978-3-319-41528-4,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2272,train
+computer_aided_verification,Probabilistic Systems,978-3-319-41528-4,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2273,train
+computer_aided_verification,Constraint Solving I,978-3-319-41528-4,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2274,train
+computer_aided_verification,Timed and Hybrid Systems,978-3-319-41528-4,18.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41528-4,2276,train
+numerical_software_verification,,978-3-319-54292-8,11.0,doi,https://link.springer.com/book/10.1007/978-3-319-54292-8,2278,train
+computer_aided_verification,Verification in Practice,978-3-319-41540-6,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2279,train
+numerical_software_verification,,978-3-319-54292-8,9.0,doi,https://link.springer.com/book/10.1007/978-3-319-54292-8,2280,train
+computer_aided_verification,Model Checking II,978-3-319-41540-6,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2281,train
+computer_aided_verification,Constraint Solving I,978-3-319-41528-4,23.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2283,train
+computer_aided_verification,Model Checking II,978-3-319-41540-6,22.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2285,train
+computer_aided_verification,Verification in Practice,978-3-319-41540-6,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2286,train
+computer_aided_verification,Timed and Hybrid Systems,978-3-319-41528-4,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2287,train
+,,,,,,2288,train
+,,,,,,2289,train
+,,,,,,2291,train
+,,,,,,2293,train
+,,,,,,2294,train
+,,,,,,2295,train
+,,,,,,2297,train
+,,,,,,2298,train
+,,,,,,2299,train
+,,,,,,2300,train
+,,,,,,2301,train
+,,,,,,2302,train
+,,,,,,2303,train
+,,,,,,2306,train
+,,,,,,2307,train
+,,,,,,2308,train
+,,,,,,2309,train
+,,,,,,2310,train
+,,,,,,2311,train
+,,,,,,2312,train
+,,,,,,2313,train
+,,,,,,2314,train
+,,,,,,2315,train
+,,,,,,2316,train
+,,,,,,2317,train
+,,,,,,2318,train
+,,,,,,2319,train
+,,,,,,2320,train
+,,,,,,2321,train
+,,,,,,2323,train
+,,,,,,2324,train
+,,,,,,2325,train
+,,,,,,2327,train
+,,,,,,2328,train
+,,,,,,2330,train
+,,,,,,2331,train
+,,,,,,2332,train
+,,,,,,2333,train
+,,,,,,2334,train
+,,,,,,2335,train
+,,,,,,2336,train
+,,,,,,2337,train
+,,,,,,2338,train
+,,,,,,2340,train
+,,,,,,2341,train
+,,,,,,2342,train
+,,,,,,2343,train
+,,,,,,2345,train
+,,,,,,2347,train
+,,,,,,2348,train
+,,,,,,2349,train
+,,,,,,2350,train
+,,,,,,2351,train
+,,,,,,2352,train
+,,,,,,2353,train
+,,,,,,2355,train
+,,,,,,2359,train
+,,,,,,2361,train
+,,,,,,2362,train
+,,,,,,2363,train
+,,,,,,2364,train
+,,,,,,2365,train
+,,,,,,2366,train
+,,,,,,2367,train
+,,,,,,2368,train
+,,,,,,2369,train
+,,,,,,2370,train
+,,,,,,2371,train
+,,,,,,2372,train
+,,,,,,2373,train
+,,,,,,2374,train
+,,,,,,2375,train
+,,,,,,2376,train
+,,,,,,2377,train
+,,,,,,2378,train
+,,,,,,2379,train
+,,,,,,2380,train
+,,,,,,2382,train
+,,,,,,2383,train
+,,,,,,2384,train
+,,,,,,2385,train
+,,,,,,2386,train
+,,,,,,2387,train
+,,,,,,2388,train
+,,,,,,2389,train
+,,,,,,2391,train
+,,,,,,2392,train
+,,,,,,2393,train
+,,,,,,2394,train
+,,,,,,2395,train
+,,,,,,2396,train
+,,,,,,2398,train
+,,,,,,2399,train
+,,,,,,2401,train
+,,,,,,2402,train
+,,,,,,2403,train
+,,,,,,2404,train
+,,,,,,2405,train
+,,,,,,2407,train
+,,,,,,2411,train
+,,,,,,2412,train
+,,,,,,2413,train
+,,,,,,2414,train
+,,,,,,2415,train
+,,,,,,2416,train
+,,,,,,2417,train
+,,,,,,2418,train
+,,,,,,2422,train
+,,,,,,2425,train
+,,,,,,2426,train
+,,,,,,2427,train
+,,,,,,2429,train
+,,,,,,2431,train
+,,,,,,2433,train
+,,,,,,2434,train
+,,,,,,2435,train
+,,,,,,2436,train
+,,,,,,2439,train
+,,,,,,2440,train
+,,,,,,2441,train
+,,,,,,2442,train
+,,,,,,2443,train
+,,,,,,2444,train
+,,,,,,2445,train
+,,,,,,2447,train
+,,,,,,2448,train
+,,,,,,2451,train
+,,,,,,2453,train
+,,,,,,2454,train
+,,,,,,2455,train
+,,,,,,2456,train
+,,,,,,2457,train
+,,,,,,2458,train
+,,,,,,2459,train
+,,,,,,2461,train
+,,,,,,2462,train
+,,,,,,2463,train
+,,,,,,2464,train
+,,,,,,2466,train
+,,,,,,2467,train
+,,,,,,2468,train
+,,,,,,2472,train
+,,,,,,2473,train
+,,,,,,2474,train
+,,,,,,2478,train
+,,,,,,2479,train
+,,,,,,2480,train
+,,,,,,2481,train
+,,,,,,2482,train
+,,,,,,2485,train
+,,,,,,2487,train
+,,,,,,2488,train
+,,,,,,2489,train
+,,,,,,2490,train
+,,,,,,2493,train
+,,,,,,2494,train
+,,,,,,2496,train
+,,,,,,2498,train
+,,,,,,2499,train
+,,,,,,2502,train
+,,,,,,2503,train
+,,,,,,2504,train
+,,,,,,2506,train
+,,,,,,2508,train
+,,,,,,2509,train
+,,,,,,2510,train
+,,,,,,2511,train
+,,,,,,2512,train
+,,,,,,2513,train
+,,,,,,2515,train
+,,,,,,2516,train
+,,,,,,2517,train
+,,,,,,2519,train
+,,,,,,2520,train
+,,,,,,2521,train
+,,,,,,2522,train
+,,,,,,2523,train
+,,,,,,2525,train
+,,,,,,2526,train
+,,,,,,2527,train
+,,,,,,2528,train
+,,,,,,2530,train
+,,,,,,2531,train
+,,,,,,2532,train
+,,,,,,2533,train
+,,,,,,2536,train
+,,,,,,2539,train
+,,,,,,2540,train
+,,,,,,2541,train
+,,,,,,2543,train
+,,,,,,2545,train
+,,,,,,2546,train
+,,,,,,2547,train
+,,,,,,2548,train
+,,,,,,2550,train
+,,,,,,2552,train
+,,,,,,2553,train
+,,,,,,2554,train
+,,,,,,2555,train
+,,,,,,2556,train
+,,,,,,2557,train
+,,,,,,2558,train
+,,,,,,2559,train
+,,,,,,2560,train
+,,,,,,2561,train
+,,,,,,2563,train
+,,,,,,2564,train
+,,,,,,2565,train
+,,,,,,2566,train
+,,,,,,2567,train
+,,,,,,2568,train
+,,,,,,2569,train
+,,,,,,2571,train
+,,,,,,2574,train
+,,,,,,2575,train
+,,,,,,2576,train
+,,,,,,2578,train
+,,,,,,2579,train
+,,,,,,2580,train
+,,,,,,2581,train
+,,,,,,2582,train
+,,,,,,2584,train
+,,,,,,2585,train
+,,,,,,2586,train
+,,,,,,2587,train
+,,,,,,2588,train
+,,,,,,2590,train
+,,,,,,2592,train
+,,,,,,2594,train
+,,,,,,2595,train
+,,,,,,2596,train
+,,,,,,2598,train
+,,,,,,2599,train
+,,,,,,2601,train
+,,,,,,2602,train
+,,,,,,2604,train
+,,,,,,2605,train
+,,,,,,2606,train
+,,,,,,2607,train
+,,,,,,2608,train
+,,,,,,2609,train
+,,,,,,2610,train
+,,,,,,2611,train
+,,,,,,2612,train
+,,,,,,2613,train
+,,,,,,2614,train
+,,,,,,2615,train
+,,,,,,2616,train
+,,,,,,2617,train
+,,,,,,2618,train
+,,,,,,2619,train
+,,,,,,2621,train
+,,,,,,2623,train
+,,,,,,2624,train
+,,,,,,2626,train
+,,,,,,2627,train
+,,,,,,2628,train
+,,,,,,2629,train
+,,,,,,2630,train
+,,,,,,2631,train
+,,,,,,2632,train
+,,,,,,2633,train
+,,,,,,2634,train
+,,,,,,2636,train
+,,,,,,2637,train
+,,,,,,2638,train
+,,,,,,2640,train
+,,,,,,2642,train
+,,,,,,2644,train
+,,,,,,2645,train
+,,,,,,2646,train
+,,,,,,2647,train
+,,,,,,2648,train
+,,,,,,2649,train
+,,,,,,2651,train
+,,,,,,2652,train
+,,,,,,2655,train
+,,,,,,2659,train
+,,,,,,2660,train
+,,,,,,2661,train
+,,,,,,2662,train
+,,,,,,2663,train
+,,,,,,2665,train
+,,,,,,2667,train
+,,,,,,2668,train
+,,,,,,2669,train
+,,,,,,2670,train
+,,,,,,2671,train
+,,,,,,2672,train
+,,,,,,2673,train
+,,,,,,2674,train
+,,,,,,2675,train
+,,,,,,2677,train
+,,,,,,2678,train
+,,,,,,2679,train
+,,,,,,2680,train
+,,,,,,2681,train
+,,,,,,2682,train
+,,,,,,2683,train
+,,,,,,2684,train
+,,,,,,2686,train
+,,,,,,2687,train
+,,,,,,2688,train
+,,,,,,2694,train
+,,,,,,2695,train
+,,,,,,2696,train
+,,,,,,2697,train
+,,,,,,2698,train
+,,,,,,2699,train
+,,,,,,2700,train
+,,,,,,2701,train
+,,,,,,2703,train
+,,,,,,2704,train
+,,,,,,2705,train
+,,,,,,2706,train
+,,,,,,2708,train
+,,,,,,2710,train
+,,,,,,2711,train
+,,,,,,2713,train
+,,,,,,2715,train
+,,,,,,2716,train
+,,,,,,2717,train
+,,,,,,2718,train
+,,,,,,2719,train
+,,,,,,2720,train
+,,,,,,2721,train
+,,,,,,2722,train
+,,,,,,2723,train
+,,,,,,2724,train
+,,,,,,2725,train
+,,,,,,2726,train
+,,,,,,2727,train
+,,,,,,2728,train
+,,,,,,2729,train
+,,,,,,2731,train
+,,,,,,2732,train
+,,,,,,2733,train
+,,,,,,2735,train
+,,,,,,2737,train
+,,,,,,2738,train
+,,,,,,2739,train
+,,,,,,2740,train
+,,,,,,2741,train
+,,,,,,2742,train
+,,,,,,2743,train
+,,,,,,2744,train
+,,,,,,2745,train
+,,,,,,2747,train
+,,,,,,2748,train
+,,,,,,2749,train
+,,,,,,2750,train
+,,,,,,2751,train
+,,,,,,2752,train
+,,,,,,2753,train
+,,,,,,2754,train
+,,,,,,2755,train
+,,,,,,2756,train
+,,,,,,2757,train
+,,,,,,2758,train
+,,,,,,2759,train
+,,,,,,2760,train
+,,,,,,2761,train
+,,,,,,2762,train
+,,,,,,2763,train
+,,,,,,2764,train
+,,,,,,2765,train
+,,,,,,2766,train
+,,,,,,2768,train
+,,,,,,2770,train
+,,,,,,2771,train
+,,,,,,2772,train
+,,,,,,2773,train
+,,,,,,2774,train
+,,,,,,2775,train
+,,,,,,2776,train
+,,,,,,2777,train
+,,,,,,2778,train
+,,,,,,2779,train
+,,,,,,2780,train
+,,,,,,2781,train
+,,,,,,2783,train
+,,,,,,2784,train
+,,,,,,2785,train
+,,,,,,2787,train
+,,,,,,2788,train
+,,,,,,2790,train
+,,,,,,2792,train
+,,,,,,2794,train
+,,,,,,2795,train
+,,,,,,2797,train
+,,,,,,2798,train
+,,,,,,2799,train
+,,,,,,2800,train
+,,,,,,2801,train
+,,,,,,2802,train
+,,,,,,2803,train
+,,,,,,2804,train
+,,,,,,2806,train
+,,,,,,2807,train
+,,,,,,2809,train
+,,,,,,2811,train
+,,,,,,2812,train
+,,,,,,2813,train
+,,,,,,2815,train
+,,,,,,2816,train
+,,,,,,2817,train
+,,,,,,2818,train
+,,,,,,2820,train
+,,,,,,2821,train
+,,,,,,2823,train
+,,,,,,2824,train
+,,,,,,2825,train
+,,,,,,2827,train
+,,,,,,2830,train
+,,,,,,2831,train
+,,,,,,2832,train
+,,,,,,2833,train
+,,,,,,2835,train
+,,,,,,2837,train
+,,,,,,2838,train
+,,,,,,2839,train
+,,,,,,2840,train
+,,,,,,2841,train
+,,,,,,2842,train
+,,,,,,2845,train
+,,,,,,2846,train
+,,,,,,2849,train
+,,,,,,2850,train
+,,,,,,2851,train
+,,,,,,2852,train
+,,,,,,2853,train
+,,,,,,2856,train
+,,,,,,2857,train
+,,,,,,2858,train
+,,,,,,2859,train
+,,,,,,2860,train
+,,,,,,2861,train
+,,,,,,2862,train
+,,,,,,2864,train
+,,,,,,2865,train
+,,,,,,2867,train
+,,,,,,2869,train
+,,,,,,2870,train
+,,,,,,2872,train
+,,,,,,2873,train
+,,,,,,2874,train
+,,,,,,2875,train
+,,,,,,2879,train
+,,,,,,2881,train
+,,,,,,2882,train
+,,,,,,2883,train
+,,,,,,2885,train
+,,,,,,2886,train
+,,,,,,2887,train
+,,,,,,2888,train
+,,,,,,2890,train
+,,,,,,2891,train
+,,,,,,2892,train
+,,,,,,2894,train
+,,,,,,2895,train
+,,,,,,2897,train
+,,,,,,2899,train
+,,,,,,2901,train
+,,,,,,2902,train
+,,,,,,2904,train
+,,,,,,2906,train
+,,,,,,2907,train
+,,,,,,2908,train
+,,,,,,2909,train
+,,,,,,2910,train
+,,,,,,2911,train
+,,,,,,2914,train
+,,,,,,2915,train
+,,,,,,2916,train
+,,,,,,2918,train
+,,,,,,2919,train
+,,,,,,2921,train
+,,,,,,2922,train
+,,,,,,2923,train
+,,,,,,2924,train
+,,,,,,2925,train
+,,,,,,2926,train
+,,,,,,2927,train
+,,,,,,2928,train
+,,,,,,2929,train
+,,,,,,2930,train
+,,,,,,2932,train
+,,,,,,2934,train
+,,,,,,2935,train
+,,,,,,2936,train
+,,,,,,2937,train
+,,,,,,2938,train
+,,,,,,2939,train
+,,,,,,2940,train
+,,,,,,2941,train
+,,,,,,2942,train
+,,,,,,2943,train
+,,,,,,2944,train
+,,,,,,2945,train
+,,,,,,2946,train
+,,,,,,2948,train
+,,,,,,2949,train
+,,,,,,2950,train
+,,,,,,2952,train
+,,,,,,2953,train
+,,,,,,2954,train
+,,,,,,2955,train
+,,,,,,2957,train
+,,,,,,2958,train
+,,,,,,2960,train
+,,,,,,2961,train
+,,,,,,2963,train
+,,,,,,2964,train
+,,,,,,2965,train
+,,,,,,2966,train
+,,,,,,2969,train
+,,,,,,2970,train
+,,,,,,2971,train
+,,,,,,2972,train
+,,,,,,2974,train
+,,,,,,2975,train
+,,,,,,2976,train
+,,,,,,2977,train
+,,,,,,2978,train
+,,,,,,2979,train
+,,,,,,2980,train
+,,,,,,2981,train
+,,,,,,2982,train
+,,,,,,2984,train
+,,,,,,2985,train
+,,,,,,2986,train
+,,,,,,2990,train
+,,,,,,2991,train
+,,,,,,2992,train
+,,,,,,2993,train
+,,,,,,2995,train
+,,,,,,2996,train
+,,,,,,2997,train
+,,,,,,2998,train
+,,,,,,2999,train
+,,,,,,3000,train
+,,,,,,3002,train
+,,,,,,3003,train
+,,,,,,3004,train
+,,,,,,3006,train
+,,,,,,3007,train
+,,,,,,3009,train
+,,,,,,3010,train
+,,,,,,3011,train
+,,,,,,3012,train
+,,,,,,3013,train
+,,,,,,3014,train
+,,,,,,3016,train
+,,,,,,3017,train
+,,,,,,3019,train
+,,,,,,3020,train
+,,,,,,3021,train
+,,,,,,3022,train
+,,,,,,3023,train
+,,,,,,3024,train
+,,,,,,3025,train
+,,,,,,3026,train
+,,,,,,3027,train
+,,,,,,3029,train
+,,,,,,3030,train
+,,,,,,3031,train
+,,,,,,3032,train
+,,,,,,3033,train
+,,,,,,3036,train
+,,,,,,3037,train
+,,,,,,3038,train
+,,,,,,3039,train
+,,,,,,3040,train
+,,,,,,3041,train
+,,,,,,3042,train
+,,,,,,3043,train
+,,,,,,3044,train
+,,,,,,3045,train
+,,,,,,3046,train
+,,,,,,3047,train
+,,,,,,3048,train
+,,,,,,3049,train
+,,,,,,3050,train
+,,,,,,3052,train
+,,,,,,3054,train
+,,,,,,3055,train
+,,,,,,3056,train
+,,,,,,3057,train
+,,,,,,3058,train
+,,,,,,3061,train
+,,,,,,3062,train
+,,,,,,3064,train
+,,,,,,3065,train
+,,,,,,3066,train
+,,,,,,3067,train
+,,,,,,3068,train
+,,,,,,3070,train
+,,,,,,3071,train
+,,,,,,3072,train
+,,,,,,3073,train
+,,,,,,3074,train
+,,,,,,3075,train
+,,,,,,3076,train
+,,,,,,3078,train
+,,,,,,3081,train
+,,,,,,3082,train
+,,,,,,3083,train
+,,,,,,3086,train
+,,,,,,3087,train
+,,,,,,3088,train
+,,,,,,3089,train
+,,,,,,3090,train
+,,,,,,3091,train
+,,,,,,3092,train
+,,,,,,3093,train
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,979,test
+,,,,,,1106,test
+computer_aided_verification,Concurrency,978-3-030-53288-8,24.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53288-8,1894,test
+computer_aided_verification,Synthesis and Concurrency,978-3-031-13188-2,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1718,test
+computer_aided_verification,Verification and Invariants,978-3-030-25543-5,21.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1989,test
+computer_aided_verification,Automata and Timed Systems,978-3-030-25540-4,18.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2010,test
+,,,,,,2356,test
+,,,,,,1179,test
+,,,,,,3001,test
+knowledge_representation_reasoning,Main Track,2022,,title_year,https://proceedings.kr.org/2022/,796,test
+computer_aided_verification,Hybrid and Cyber-Physical Systems,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1771,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,986,test
+computer_aided_verification,Automata and Logic,978-3-031-13188-2,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1725,test
+,,,,,,1296,test
+,,,,,,2983,test
+,,,,,,2666,test
+,,,,,,2573,test
+numerical_software_verification,Contributed Papers,978-3-030-28423-7,9.0,doi,https://link.springer.com/book/10.1007/978-3-030-28423-7,1999,test
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1828,test
+computer_aided_verification,AI Verification,978-3-030-53288-8,23.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53288-8,1877,test
+computer_aided_verification,Tools,978-3-319-96142-2,9.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2087,test
+,,,,,,1581,test
+,,,,,,1185,test
+computer_aided_verification,Concurrency,978-3-030-53288-8,26.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1873,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,952,test
+,,,,,,2572,test
+computer_aided_verification,AI Verification,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1835,test
+,,,,,,1320,test
+computer_aided_verification,Concurrency,978-3-319-96142-2,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2083,test
+,,,,,,1310,test
+,,,,,,1053,test
+,,,,,,1698,test
+,,,,,,1372,test
+,,,,,,2847,test
+,,,,,,2537,test
+,,,,,,2808,test
+,,,,,,1311,test
+,,,,,,2863,test
+,,,,,,3085,test
+,,,,,,1265,test
+,,,,,,2446,test
+computer_aided_verification,Decision Procedures and Their Applications,978-3-319-63390-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63390-9,2186,test
+,,,,,,2898,test
+,,,,,,2529,test
+,,,,,,2810,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,997,test
+,,,,,,2836,test
+computer_aided_verification,Data Driven Techniques,978-3-319-63387-9,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2194,test
+computer_aided_verification,Verification,978-3-030-25543-5,11.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25543-5,1964,test
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,910,test
+computer_aided_verification,Security and Hyperproperties,978-3-030-25540-4,21.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2032,test
+,,,,,,1405,test
+,,,,,,1305,test
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2022,,doi,https://proceedings.kr.org/2022/,799,test
+,,,,,,1145,test
+,,,,,,1083,test
+,,,,,,2913,test
+,,,,,,1370,test
+,,,,,,1379,test
+,,,,,,2896,test
+,,,,,,2406,test
+,,,,,,3060,test
+,,,,,,2470,test
+computer_aided_verification,Neural Networks and Machine Learning,978-3-031-37703-7,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1678,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,877,test
+computer_aided_verification,"Probabilistic Systems, Runtime Techniques",978-3-030-25540-4,22.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25540-4,1972,test
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,12.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1812,test
+,,,,,,2796,test
+,,,,,,3051,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,983,test
+,,,,,,1275,test
+computer_aided_verification,Concurrency,978-3-030-25543-5,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1998,test
+,,,,,,2210,test
+,,,,,,2786,test
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,951,test
+,,,,,,2465,test
+,,,,,,1228,test
+,,,,,,2524,test
+computer_aided_verification,Theory and Security,978-3-319-96142-2,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2093,test
+computer_aided_verification,AI Verification,978-3-030-53288-8,15.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1921,test
+,,,,,,3034,test
+computer_aided_verification,Automata and Logic,978-3-031-37706-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-37706-8,1676,test
+,,,,,,1214,test
+computer_aided_verification,Verification in Practice,978-3-319-41540-6,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2275,test
+,,,,,,2789,test
+knowledge_representation_reasoning,Applications and Systems,2022,,doi,https://proceedings.kr.org/2022/,756,test
+,,,,,,1130,test
+computer_aided_verification,Software Verification,978-3-031-65627-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-031-65627-9,1555,test
+computer_aided_verification,Data Structure Verification,978-3-031-98668-0,27.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1487,test
+,,,,,,2041,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1931,test
+,,,,,,1349,test
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,725,test
+,,,,,,1006,test
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2020,,doi,https://proceedings.kr.org/2020/,989,test
+computer_aided_verification,Constraint Solving I,978-3-319-41528-4,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2265,test
+computer_aided_verification,Distributed Systems and Networks,978-3-030-25543-5,20.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1969,test
+,,,,,,2562,test
+,,,,,,2959,test
+computer_aided_verification,Synthesis,978-3-319-96145-3,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2102,test
+knowledge_representation_reasoning,Special Session on KR and Robotics,2020,,doi,https://proceedings.kr.org/2020/,933,test
+computer_aided_verification,Neural Networks and Machine Learning,978-3-031-37703-7,16.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1648,test
+,,,,,,1132,test
+,,,,,,2912,test
+,,,,,,1602,test
+,,,,,,1627,test
+,,,,,,1302,test
+computer_aided_verification,Synthesis,978-3-030-53291-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1910,test
+,,,,,,1208,test
+,,,,,,1109,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,908,test
+,,,,,,2819,test
+computer_aided_verification,Tools,978-3-319-96142-2,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2106,test
+,,,,,,899,test
+numerical_software_verification,,978-3-319-54292-8,7.0,title_year,https://link.springer.com/book/10.1007/978-3-319-54292-8,2262,test
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1429,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,828,test
+,,,,,,1900,test
+,,,,,,1368,test
+knowledge_representation_reasoning,Applications and Systems,2022,,doi,https://proceedings.kr.org/2022/,767,test
+,,,,,,849,test
+computer_aided_verification,Model Checking,978-3-031-98668-0,14.0,doi,https://link.springer.com/book/10.1007/978-3-031-98668-0,1442,test
+,,,,,,2693,test
+,,,,,,2947,test
+computer_aided_verification,AI Verification,978-3-030-53288-8,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1925,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2062,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,987,test
+,,,,,,2354,test
+,,,,,,3018,test
+,,,,,,2577,test
+,,,,,,1082,test
+computer_aided_verification,Synthesis,978-3-319-63390-9,22.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63390-9,2144,test
+,,,,,,2880,test
+,,,,,,1626,test
+,,,,,,1400,test
+,,,,,,1051,test
+,,,,,,2603,test
+,,,,,,1135,test
+,,,,,,2452,test
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1482,test
+computer_aided_verification,Data Driven Techniques,978-3-319-63387-9,21.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63387-9,2206,test
+,,,,,,1282,test
+computer_aided_verification,Quantum Computing,978-3-031-98685-7,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1500,test
+computer_aided_verification,Verification and Invariants,978-3-030-25543-5,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1992,test
+,,,,,,1114,test
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,769,test
+,,,,,,2828,test
+,,,,,,2988,test
+computer_aided_verification,Program Analysis,978-3-319-41528-4,7.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2259,test
+computer_aided_verification,Concurrency,978-3-319-41540-6,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2237,test
+,,,,,,2121,test
+,,,,,,2597,test
+,,,,,,2767,test
+,,,,,,2593,test
+,,,,,,2878,test
+computer_aided_verification,Neural Networks,978-3-031-98679-6,27.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1427,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2061,test
+,,,,,,1211,test
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,14.0,doi,https://link.springer.com/book/10.1007/978-3-031-98682-6,1467,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,929,test
+,,,,,,1244,test
+,,,,,,1419,test
+,,,,,,1321,test
+,,,,,,1747,test
+computer_aided_verification,Machine Learning and Neural Networks,978-3-031-65630-9,27.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1569,test
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1908,test
+,,,,,,1074,test
+computer_aided_verification,Hybrid and Cyber-Physical Systems,978-3-030-81685-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1814,test
+knowledge_representation_reasoning,Main Track,2023,,title_year,https://proceedings.kr.org/2023/,723,test
+,,,,,,2500,test
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,FoMLAS 2022,978-3-031-21222-2,18.0,title_year,https://link.springer.com/book/10.1007/978-3-031-21222-2,1710,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,931,test
+computer_aided_verification,Security,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1768,test
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,718,test
+computer_aided_verification,Model Checking,978-3-030-25540-4,10.0,title_year,https://link.springer.com/book/10.1007/978-3-030-25540-4,1978,test
+,,,,,,1232,test
+knowledge_representation_reasoning,Special Session on KR and Robotics,2020,,doi,https://proceedings.kr.org/2020/,996,test
+,,,,,,2791,test
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1773,test
+,,,,,,1011,test
+,,,,,,2419,test
+,,,,,,884,test
+computer_aided_verification,Hybrid and Cyber-Physical Systems,978-3-030-81685-8,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1824,test
+computer_aided_verification,Security and Hyperproperties,978-3-030-25540-4,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1986,test
+computer_aided_verification,Concurrency,978-3-030-25543-5,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2037,test
+,,,,,,2962,test
+,,,,,,1508,test
+,,,,,,1032,test
+,,,,,,1061,test
+,,,,,,1299,test
+,,,,,,2903,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,857,test
+,,,,,,2421,test
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,23.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1806,test
+,,,,,,2973,test
+,,,,,,1172,test
+,,,,,,1042,test
+,,,,,,1007,test
+,,,,,,2505,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,920,test
+,,,,,,1583,test
+computer_aided_verification,"Logics, Decision Procedures, and Solvers",978-3-030-25543-5,11.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2022,test
+,,,,,,2951,test
+,,,,,,2381,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,863,test
+computer_aided_verification,Concurrency and Runtime Verification,978-3-031-98682-6,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-98682-6,1444,test
+,,,,,,1060,test
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,748,test
+,,,,,,2989,test
+,,,,,,3008,test
+,,,,,,2469,test
+,,,,,,1068,test
+computer_aided_verification,Probabilistic Systems,978-3-319-41528-4,22.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2258,test
+,,,,,,3069,test
+computer_aided_verification,Probabilistic Systems,978-3-031-65633-0,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1579,test
+,,,,,,1990,test
+,,,,,,1209,test
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1649,test
+computer_aided_verification,"SAT, SMT and Decision Procedures",978-3-319-96142-2,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96142-2,2120,test
+,,,,,,2814,test
+,,,,,,1313,test
+,,,,,,2641,test
+,,,,,,2622,test
+computer_aided_verification,Software Verification,978-3-030-53291-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1851,test
+,,,,,,2650,test
+,,,,,,2920,test
+,,,,,,1180,test
+,,,,,,2968,test
+computer_aided_verification,Software Verification,978-3-030-81688-9,13.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1827,test
+,,,,,,1350,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1949,test
+,,,,,,2714,test
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,FoMLAS 2022,978-3-031-21222-2,17.0,doi,https://link.springer.com/book/10.1007/978-3-031-21222-2,1737,test
+,,,,,,3059,test
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1834,test
+,,,,,,2600,test
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,729,test
+,,,,,,892,test
+,,,,,,820,test
+computer_aided_verification,Probabilistic Systems,978-3-319-63387-9,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63387-9,2191,test
+computer_aided_verification,Distributed Systems,978-3-031-65630-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65630-9,1534,test
+,,,,,,896,test
+,,,,,,2987,test
+,,,,,,2658,test
+,,,,,,2549,test
+,,,,,,1298,test
+,,,,,,1123,test
+,,,,,,2326,test
+computer_aided_verification,Quantum Systems,978-3-031-65633-0,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1573,test
+computer_aided_verification,Probabilistic Systems,978-3-031-37709-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1664,test
+,,,,,,2734,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,990,test
+computer_aided_verification,Automata and Games,978-3-319-41540-6,21.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41540-6,2230,test
+computer_aided_verification,Cryptography and Security,978-3-031-98668-0,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98668-0,1441,test
+computer_aided_verification,Applications,978-3-031-98685-7,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1436,test
+,,,,,,2424,test
+computer_aided_verification,Concurrency,978-3-319-96142-2,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2082,test
+,,,,,,2643,test
+computer_aided_verification,"Dynamical, Hybrid, and Reactive Systems",978-3-030-25540-4,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1971,test
+numerical_software_verification,Analysis and Verification of Continuous and Hybrid Models,978-3-319-63501-9,7.0,doi,https://link.springer.com/book/10.1007/978-3-319-63501-9,2149,test
+computer_aided_verification,Numerical Programs,978-3-030-25543-5,18.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,1993,test
+,,,,,,2390,test
+,,,,,,2736,test
+,,,,,,1138,test
+,,,,,,2690,test
+computer_aided_verification,Complexity and Termination,978-3-030-81688-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1757,test
+,,,,,,1589,test
+,,,,,,2358,test
+,,,,,,1230,test
+,,,,,,1120,test
+,,,,,,2495,test
+,,,,,,2492,test
+computer_aided_verification,Synthesis II,978-3-319-41540-6,9.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2264,test
+computer_aided_verification,Synthesis and Learning,978-3-031-98685-7,16.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1481,test
+computer_aided_verification,"Probabilistic Systems, Runtime Techniques",978-3-030-25540-4,20.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2033,test
+computer_aided_verification,Software Verification and Model Checking,978-3-031-13185-1,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1704,test
+computer_aided_verification,Tutorials,978-3-319-96145-3,24.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2114,test
+computer_aided_verification,Deductive Verification and Decision Procedures,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1699,test
+,,,,,,2854,test
+,,,,,,2534,test
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,20.0,doi,https://link.springer.com/book/10.1007/978-3-031-98682-6,1486,test
+,,,,,,2476,test
+,,,,,,2449,test
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1465,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,982,test
+,,,,,,2664,test
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,800,test
+computer_aided_verification,Verification and Invariants,978-3-030-25543-5,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25543-5,2017,test
+,,,,,,1163,test
+,,,,,,2507,test
+,,,,,,2437,test
+computer_aided_verification,Theory and Security,978-3-319-96142-2,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2074,test
+computer_aided_verification,Stochastic Systems,978-3-030-53291-8,27.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1859,test
+computer_aided_verification,Synthesis,978-3-319-96145-3,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2098,test
+,,,,,,873,test
+computer_aided_verification,Neural Networks and Machine Learning,978-3-031-37703-7,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1644,test
+knowledge_representation_reasoning,Applications and Systems,2020,,title_year,https://proceedings.kr.org/2020/,998,test
+computer_aided_verification,Synthesis II,978-3-319-41540-6,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-41540-6,2269,test
+,,,,,,2491,test
+,,,,,,2707,test
+,,,,,,1248,test
+computer_aided_verification,Applications,978-3-031-98685-7,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1433,test
+,,,,,,2339,test
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,773,test
+,,,,,,1330,test
+computer_aided_verification,Software Verification,978-3-031-65627-9,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1561,test
+computer_aided_verification,Blockchain and Security,978-3-030-53288-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1904,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,912,test
+,,,,,,2420,test
+,,,,,,888,test
+computer_aided_verification,Software Verification,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1780,test
+,,,,,,1395,test
+,,,,,,2551,test
+computer_aided_verification,Security,978-3-030-81685-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1778,test
+,,,,,,2060,test
+,,,,,,2834,test
+computer_aided_verification,Invited Papers,978-3-319-96145-3,10.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2089,test
+,,,,,,744,test
+computer_aided_verification,Invited Contributions,978-3-319-63387-9,17.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2205,test
+computer_aided_verification,Data Driven Techniques,978-3-319-63387-9,21.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63387-9,2156,test
+,,,,,,1229,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,963,test
+,,,,,,2769,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,885,test
+,,,,,,2712,test
+,,,,,,2657,test
+computer_aided_verification,Synthesis and Repair,978-3-031-65633-0,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1545,test
+,,,,,,1509,test
+computer_aided_verification,Concurrency and Blockchain,978-3-030-81685-8,24.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81685-8,1791,test
+,,,,,,2322,test
+computer_aided_verification,Hybrid and Cyber-Physical Systems,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1838,test
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,749,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,947,test
+knowledge_representation_reasoning,Applications and Systems,2020,,doi,https://proceedings.kr.org/2020/,981,test
+,,,,,,2471,test
+computer_aided_verification,Foundations of Verification,978-3-319-63390-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2180,test
+computer_aided_verification,Model Checking,978-3-030-53291-8,25.0,title_year,https://link.springer.com/book/10.1007/978-3-030-53291-8,1895,test
+computer_aided_verification,"SAT, SMT and Decision Procedures",978-3-319-96142-2,17.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2113,test
+,,,,,,1255,test
+computer_aided_verification,Hardware Verification and Decision Procedures,978-3-030-53288-8,12.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1893,test
+computer_aided_verification,Verification in Practice,978-3-319-41540-6,17.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41540-6,2277,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1955,test
+,,,,,,2346,test
+,,,,,,2871,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,874,test
+,,,,,,2589,test
+computer_aided_verification,Probabilistic Systems,978-3-031-37709-9,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1616,test
+,,,,,,2653,test
+,,,,,,2305,test
+,,,,,,2357,test
+computer_aided_verification,Concurrency,978-3-030-53288-8,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1890,test
+computer_aided_verification,Probabilistic Techniques,978-3-031-13188-2,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13188-2,1701,test
+,,,,,,3005,test
+,,,,,,2591,test
+computer_aided_verification,Probabilistic Systems,978-3-319-63387-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2148,test
+computer_aided_verification,Automata and Logic,978-3-031-37706-8,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1623,test
+,,,,,,2410,test
+computer_aided_verification,Probabilistic Systems,978-3-319-63387-9,22.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2165,test
+,,,,,,3063,test
+,,,,,,2535,test
+,,,,,,1222,test
+computer_aided_verification,Software Verification,978-3-030-81688-9,25.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1816,test
+computer_aided_verification,Formal Methods for Neural Networks,978-3-031-13185-1,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1700,test
+,,,,,,811,test
+,,,,,,2639,test
+computer_aided_verification,Concurrency,978-3-319-63387-9,26.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2208,test
+,,,,,,2538,test
+,,,,,,1087,test
+computer_aided_verification,Security and Quantum Systems,978-3-031-37709-9,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1662,test
+,,,,,,3077,test
+,,,,,,2917,test
+computer_aided_verification,Hardware Verification and Decision Procedures,978-3-030-53288-8,12.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1922,test
+,,,,,,2866,test
+,,,,,,2691,test
+computer_aided_verification,Cyberphysical and Hybrid Systems,978-3-031-65633-0,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1557,test
+computer_aided_verification,Synthesis,978-3-030-53291-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1896,test
+computer_aided_verification,Timed and Hybrid Systems,978-3-319-41528-4,18.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2247,test
+,,,,,,2583,test
+,,,,,,2893,test
+,,,,,,1126,test
+,,,,,,2877,test
+,,,,,,1332,test
+,,,,,,2209,test
+,,,,,,2460,test
+,,,,,,1054,test
+computer_aided_verification,Data Structure Verification,978-3-031-98668-0,26.0,doi,https://link.springer.com/book/10.1007/978-3-031-98668-0,1455,test
+,,,,,,2292,test
+,,,,,,1753,test
+,,,,,,2793,test
+computer_aided_verification,Decision Procedures and Their Applications,978-3-319-63390-9,17.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2190,test
+,,,,,,2848,test
+computer_aided_verification,Complexity and Termination,978-3-030-81688-9,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1813,test
+,,,,,,1907,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,940,test
+,,,,,,2066,test
+,,,,,,2304,test
+,,,,,,2211,test
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1464,test
+,,,,,,1337,test
+,,,,,,1592,test
+,,,,,,2805,test
+computer_aided_verification,Concurrency and Blockchain,978-3-030-81685-8,14.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81685-8,1764,test
+,,,,,,1195,test
+,,,,,,2486,test
+computer_aided_verification,Synthesis,978-3-030-25540-4,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1988,test
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,770,test
+computer_aided_verification,Software Analysis,978-3-319-63390-9,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-63390-9,2153,test
+computer_aided_verification,Automata and Logic,978-3-031-37706-8,13.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1615,test
+,,,,,,2497,test
+computer_aided_verification,Model Checking,978-3-319-96145-3,20.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2103,test
+computer_aided_verification,Synthesis and Repair,978-3-031-65633-0,14.0,doi,https://link.springer.com/book/10.1007/978-3-031-65633-0,1540,test
+,,,,,,1013,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,868,test
+,,,,,,1150,test
+computer_aided_verification,Foundations of Verification,978-3-319-63390-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2188,test
+computer_aided_verification,Automata and Games,978-3-319-41540-6,21.0,title_year,https://link.springer.com/book/10.1007/978-3-319-41540-6,2282,test
+,,,,,,1157,test
+,,,,,,2826,test
+,,,,,,2400,test
+,,,,,,2855,test
+,,,,,,2570,test
+computer_aided_verification,Concurrency,978-3-319-63387-9,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-63387-9,2154,test
+,,,,,,2676,test
+,,,,,,2931,test
+,,,,,,2518,test
+,,,,,,2409,test
+,,,,,,2844,test
+computer_aided_verification,Software Verification,978-3-031-37709-9,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37709-9,1632,test
+computer_aided_verification,Synthesis,978-3-319-63390-9,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2161,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,937,test
+,,,,,,2438,test
+,,,,,,2822,test
+,,,,,,1510,test
+,,,,,,3079,test
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,FoMLAS 2022,978-3-031-21222-2,35.0,title_year,https://link.springer.com/book/10.1007/978-3-031-21222-2,1733,test
+,,,,,,1122,test
+,,,,,,1354,test
+,,,,,,1133,test
+,,,,,,1254,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2057,test
+,,,,,,1178,test
+computer_aided_verification,Model Checking,978-3-319-96145-3,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2122,test
+,,,,,,1342,test
+computer_aided_verification,AI Verification,978-3-030-81685-8,14.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1803,test
+,,,,,,2967,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,959,test
+,,,,,,1143,test
+,,,,,,2868,test
+numerical_software_verification,Tutorials,978-3-030-28423-7,16.0,title_year,https://link.springer.com/book/10.1007/978-3-030-28423-7,2030,test
+,,,,,,1110,test
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,784,test
+,,,,,,2900,test
+,,,,,,2709,test
+,,,,,,3015,test
+,,,,,,1186,test
+,,,,,,2542,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,939,test
+knowledge_representation_reasoning,Main Track,2022,,doi,https://proceedings.kr.org/2022/,776,test
+computer_aided_verification,Decision Procedures and Their Applications,978-3-319-63390-9,17.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2167,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1944,test
+,,,,,,1264,test
+,,,,,,999,test
+computer_aided_verification,"CPS, Hardware, Industrial Applications",978-3-319-96142-2,17.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2130,test
+,,,,,,2450,test
+,,,,,,3028,test
+,,,,,,3080,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2059,test
+,,,,,,1050,test
+computer_aided_verification,Theory and Security,978-3-319-96142-2,21.0,doi,https://link.springer.com/book/10.1007/978-3-319-96142-2,2136,test
+computer_aided_verification,Program Analysis Using Polyhedra,978-3-319-96145-3,19.0,title_year,https://link.springer.com/book/10.1007/978-3-319-96145-3,2078,test
+,,,,,,2428,test
+,,,,,,2514,test
+,,,,,,2483,test
+,,,,,,3053,test
+,,,,,,2933,test
+,,,,,,2408,test
+,,,,,,2889,test
+computer_aided_verification,Decision Procedures and Solvers,978-3-030-81688-9,23.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1817,test
+computer_aided_verification,Formal Methods for Neural Networks,978-3-031-13185-1,22.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1717,test
+,,,,,,2994,test
+software_verification_and_formal_methods_for_ml_enabled_autonomous_systems,FoMLAS 2022,978-3-031-21222-2,14.0,title_year,https://link.springer.com/book/10.1007/978-3-031-21222-2,1736,test
+,,,,,,1161,test
+computer_aided_verification,Concurrency,978-3-031-37706-8,21.0,doi,https://link.springer.com/book/10.1007/978-3-031-37706-8,1637,test
+,,,,,,1003,test
+computer_aided_verification,Model Checking,978-3-031-37703-7,21.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1673,test
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,835,test
+knowledge_representation_reasoning,Short Papers,2021,,doi,https://proceedings.kr.org/2021/,824,test
+,,,,,,2905,test
+computer_aided_verification,Applications,978-3-031-98685-7,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98685-7,1459,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,879,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,2052,test
+,,,,,,2397,test
+,,,,,,1837,test
+,,,,,,903,test
+computer_aided_verification,Learning,978-3-031-65633-0,24.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1567,test
+,,,,,,2692,test
+knowledge_representation_reasoning,Main Track,2020,,title_year,https://proceedings.kr.org/2020/,918,test
+connected_automated_vehicles_symposium,,,,doi_series,https://ieeexplore.ieee.org/document/9334558/,1937,test
+computer_aided_verification,Constraint Solving I,978-3-319-41528-4,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2284,test
+,,,,,,1066,test
+,,,,,,1164,test
+,,,,,,1502,test
+computer_aided_verification,Decision Procedures,978-3-031-37703-7,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37703-7,1629,test
+,,,,,,2475,test
+,,,,,,1227,test
+,,,,,,1107,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,878,test
+,,,,,,1887,test
+,,,,,,1407,test
+,,,,,,1393,test
+,,,,,,1281,test
+computer_aided_verification,Stochastic Systems,978-3-030-81688-9,25.0,title_year,https://link.springer.com/book/10.1007/978-3-030-81688-9,1800,test
+,,,,,,2689,test
+,,,,,,2685,test
+,,,,,,2344,test
+computer_aided_verification,Decision Procedures,978-3-031-65627-9,23.0,doi,https://link.springer.com/book/10.1007/978-3-031-65627-9,1556,test
+,,,,,,2484,test
+,,,,,,2843,test
+,,,,,,1182,test
+computer_aided_verification,Model Checking,978-3-030-53291-8,13.0,doi,https://link.springer.com/book/10.1007/978-3-030-53291-8,1865,test
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2022,,doi,https://proceedings.kr.org/2022/,751,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,809,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,818,test
+,,,,,,1116,test
+computer_aided_verification,Timed and Hybrid Systems,978-3-319-41528-4,8.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2251,test
+computer_aided_verification,Hardware and Model Checking,978-3-030-81688-9,12.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1804,test
+computer_aided_verification,AI Verification,978-3-030-53288-8,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-53288-8,1920,test
+computer_aided_verification,Automated Reasoning,978-3-031-98682-6,15.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98682-6,1456,test
+,,,,,,2430,test
+,,,,,,2432,test
+,,,,,,1207,test
+,,,,,,2296,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,954,test
+,,,,,,1507,test
+,,,,,,2876,test
+,,,,,,2544,test
+computer_aided_verification,Foundations of Verification,978-3-319-63390-9,20.0,doi,https://link.springer.com/book/10.1007/978-3-319-63390-9,2199,test
+,,,,,,2782,test
+computer_aided_verification,Model Checking I,978-3-319-41528-4,7.0,doi,https://link.springer.com/book/10.1007/978-3-319-41528-4,2266,test
+,,,,,,2702,test
+,,,,,,2746,test
+,,,,,,1603,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,991,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,930,test
+,,,,,,1024,test
+computer_aided_verification,"Runtime Verification, Hybrid and Timed Systems",978-3-319-96145-3,19.0,doi,https://link.springer.com/book/10.1007/978-3-319-96145-3,2112,test
+,,,,,,2290,test
+,,,,,,2360,test
+knowledge_representation_reasoning,Full Papers,2021,,doi,https://proceedings.kr.org/2021/,834,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,911,test
+,,,,,,2329,test
+computer_aided_verification,"Dynamical, Hybrid, and Reactive Systems",978-3-030-25540-4,20.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,1963,test
+,,,,,,2477,test
+computer_aided_verification,Synthesis,978-3-030-81685-8,24.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1761,test
+,,,,,,1171,test
+,,,,,,1108,test
+computer_aided_verification,Software Verification,978-3-031-65627-9,25.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1531,test
+,,,,,,2654,test
+,,,,,,2956,test
+,,,,,,1067,test
+,,,,,,1377,test
+,,,,,,1317,test
+,,,,,,1329,test
+computer_aided_verification,Security and Hyperproperties,978-3-030-25540-4,19.0,doi,https://link.springer.com/book/10.1007/978-3-030-25540-4,2007,test
+computer_aided_verification,Logical Foundations,978-3-030-81688-9,26.0,doi,https://link.springer.com/book/10.1007/978-3-030-81688-9,1767,test
+,,,,,,2884,test
+,,,,,,2423,test
+computer_aided_verification,Decision Procedures,978-3-031-65627-9,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65627-9,1536,test
+,,,,,,1021,test
+computer_aided_verification,Invited Papers,978-3-030-81685-8,25.0,doi,https://link.springer.com/book/10.1007/978-3-030-81685-8,1802,test
+,,,,,,1586,test
+,,,,,,1378,test
+,,,,,,743,test
+,,,,,,2730,test
+computer_aided_verification,Invited Papers,978-3-031-13185-1,11.0,title_year,https://link.springer.com/book/10.1007/978-3-031-13185-1,1723,test
+knowledge_representation_reasoning,Main Track,2023,,doi,https://proceedings.kr.org/2023/,713,test
+computer_aided_verification,Markov Decision Process and Probabilistic Reasoning,978-3-031-98679-6,26.0,title_year,https://link.springer.com/book/10.1007/978-3-031-98679-6,1488,test
+,,,,,,2656,test
+knowledge_representation_reasoning,Main Track,2020,,doi,https://proceedings.kr.org/2020/,975,test
+,,,,,,1318,test
+,,,,,,3035,test
+,,,,,,2501,test
+,,,,,,1102,test
+computer_aided_verification,Probabilistic Systems,978-3-031-65633-0,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-65633-0,1562,test
+,,,,,,2625,test
+,,,,,,1351,test
+,,,,,,1343,test
+computer_aided_verification,Synthesis,978-3-031-37706-8,23.0,title_year,https://link.springer.com/book/10.1007/978-3-031-37706-8,1613,test
+,,,,,,1754,test
+numerical_software_verification,,978-3-319-54292-8,16.0,doi,https://link.springer.com/book/10.1007/978-3-319-54292-8,2225,test
+,,,,,,1140,test
+,,,,,,2829,test
+,,,,,,1785,test
+,,,,,,2620,test
+knowledge_representation_reasoning,Special Session on KR and Machine Learning,2022,,doi,https://proceedings.kr.org/2022/,765,test
+,,,,,,2635,test

@@ -1,0 +1,54 @@
+{
+  "config": {
+    "model": "allenai/specter2_base",
+    "revision": "3447645e1def9117997203454fa4495937bfbd83",
+    "modes": {
+      "title_control": 0.0,
+      "cohort_weighted": 0.0
+    },
+    "batch": 16,
+    "epochs": 3,
+    "year_blocks": [
+      [
+        2016,
+        2017
+      ],
+      [
+        2018,
+        2019
+      ],
+      [
+        2020,
+        2021
+      ],
+      [
+        2022,
+        2023
+      ],
+      [
+        2024,
+        2026
+      ]
+    ],
+    "seed": 42,
+    "fraction": 0.6006711409395973,
+    "smoke": false,
+    "data_sha256": "18186a0fad2cb9de1e2d8aca3ac016666eee75bbb9b745fee87ba22bc7f3a557",
+    "code_sha256": "ef2c3a04b62cea101e958d1dd4505ed9b5084ec2fc5deb8120532e8bf385cfef",
+    "cohort_policy": {
+      "keys": [
+        "venue",
+        "two-year block"
+      ],
+      "prior_rows": 20,
+      "strength": 2.0,
+      "limits": [
+        0.6666666666666666,
+        1.5
+      ],
+      "update_fraction": 0.5
+    }
+  },
+  "mean_paired_delta": -0.001452470954280094,
+  "wins": 2
+}

@@ -1,0 +1,44 @@
+{
+  "config": {
+    "model": "allenai/specter2_base",
+    "revision": "3447645e1def9117997203454fa4495937bfbd83",
+    "seed": 42,
+    "batch": 16,
+    "epochs": 3,
+    "fraction": 0.6006711409395973,
+    "year_blocks": [
+      [
+        2016,
+        2017
+      ],
+      [
+        2018,
+        2019
+      ],
+      [
+        2020,
+        2021
+      ],
+      [
+        2022,
+        2023
+      ],
+      [
+        2024,
+        2026
+      ]
+    ],
+    "data_sha256": "18186a0fad2cb9de1e2d8aca3ac016666eee75bbb9b745fee87ba22bc7f3a557",
+    "smoke": false,
+    "control_code_sha256": "ef2c3a04b62cea101e958d1dd4505ed9b5084ec2fc5deb8120532e8bf385cfef",
+    "runner_sha256": "b32ccaef6e7030e5b6ec3b320247409a302ab1a8037dc7c89cb0d6dcce94c96c",
+    "trainer_sha256": "579395db6ad6e6962b3eb414cc64edd83161a2c3489078f2bd35e3a268083e19",
+    "augmentation": {
+      "neighbor": "nearest in current batch within venue by cosine",
+      "main_fraction": 0.75,
+      "loss_fraction": 0.25
+    }
+  },
+  "mean_paired_delta": 0.0008110701524901342,
+  "wins": 3
+}

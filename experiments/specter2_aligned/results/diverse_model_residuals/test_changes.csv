@@ -1,0 +1,12 @@
+method,replaced,moved,same_as
+title_baseline,0,326,aligned_specter_title_gain_60_top358.csv
+ordinal_reference,3,328,aligned_specter80_ordinal20_top358_trial.csv
+upper_tail_reference,0,0,aligned_specter_upper_tail_rerank_top358_trial.csv
+static_combination,3,9,
+abstract_utility_reliable_year,10,338,aligned_specter_compact_abstract_abstract_utility_reliable_year_top358_trial.csv
+grade_prior_ensemble,11,345,aligned_specter_grade_prior_grade_prior_ensemble_top358_trial.csv
+four_encoder_mean,16,352,
+four_encoder_mean20_abstract,11,344,
+encoder_residual_upper,5,332,
+encoder_residual_abstract,13,347,aligned_specter_encoder_residual_abstract_top358_trial.csv
+encoder_residual_select,13,339,

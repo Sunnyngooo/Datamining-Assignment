@@ -1,0 +1,9 @@
+{
+  "seeds": [
+    42,
+    123
+  ],
+  "abstract_kernel_weight": 0.5,
+  "penalty": 1.0,
+  "source_sha256": "8a5af4cf7097a298e41204288ba4a4eee815fd4a45ba66f7c211d5b0d0045b42"
+}

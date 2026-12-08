@@ -1,0 +1,28 @@
+{
+  "candidate": "submissions/candidates/aligned_specter_with_abstract_and_topic_teachers_abstract_top358_trial.csv",
+  "qualified": [
+    "with_abstract_teacher_abstract",
+    "with_abstract_and_topic_teachers_abstract"
+  ],
+  "comparison_seeds": [
+    8191,
+    15013
+  ],
+  "resampling_confirmation_seeds": [
+    25793,
+    40177
+  ],
+  "baseline_sha256": "560727dff08506f98c961ca992744b74da508a39224a6edd83bddc5cc397d426",
+  "candidate_method": "with_abstract_and_topic_teachers_abstract",
+  "candidate_sha256": "2989b1f93b4a73fda7cfd0f07cf8ddd382b9164217eb610ad5b3a90ba2dee717",
+  "snapshot_sha256": "9d0af18926d32ce12973d6aa80870aedb7672271086f97f8b188ce919017e076",
+  "epochs": 24,
+  "batch": 96,
+  "training_seeds": [
+    42,
+    123
+  ],
+  "abstract_train": 1642,
+  "abstract_test": 405,
+  "source_sha256": "57f7ca15b1f9ae9179653961894eeb3df9d8c2da3916b68d4748f5797c84a2a4"
+}

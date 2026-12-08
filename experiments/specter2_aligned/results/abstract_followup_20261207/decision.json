@@ -1,0 +1,26 @@
+{
+  "selected": {
+    "method": "champion_calibrated_gain",
+    "duplicate": false,
+    "swaps": 2,
+    "changed": 8,
+    "worst_delta": 0.0003252584904179303,
+    "mean_delta": 0.0006497556643743526,
+    "positive_scopes": 6,
+    "min_resample_wins": 0.542,
+    "all_positive": true,
+    "file": "submissions/candidates/aligned_specter_abstract_teacher_plus_calibrated_gain_top358_trial.csv",
+    "sha256": "8e120d1443699594c88be394a92e3023c5c57b43953473eb19c67d6c3bb0e193"
+  },
+  "seeds": [
+    [
+      33029,
+      46589
+    ],
+    [
+      61343,
+      71263
+    ]
+  ],
+  "source_sha256": "ba7492b89f34925c0321f5d54cc69ebc31fe4ee471622508306f6405039ce11f"
+}

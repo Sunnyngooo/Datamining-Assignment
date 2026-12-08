@@ -1,0 +1,114 @@
+{
+  "selected": [
+    {
+      "method": "with_abstract_teacher_abstract",
+      "family": "distillation",
+      "ranking_sha256": "cce9932f035726d3c74e63e216910acf705f5d4c741d6ce9c367a728e5337629",
+      "submitted_duplicate": false,
+      "replaced": 11,
+      "positions_changed": 342,
+      "positive_scopes": 3,
+      "worst_delta": 0.0015421651157044413,
+      "median_delta": 0.002554820679847589,
+      "mean_delta": 0.0023861108984434133,
+      "year_delta": -0.00011600483068391343,
+      "file": "submissions/candidates/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv",
+      "sha256": "80ceb95e7b5cd64426740a7be57fada3628b18620439214b816809e95f330c95"
+    },
+    {
+      "method": "author_delta20_abstract",
+      "family": "author_masking",
+      "ranking_sha256": "9233bf5a273f64a86164f3ff36e0e5709265b97ec0cd68c943d7a4727238a9dd",
+      "submitted_duplicate": false,
+      "replaced": 10,
+      "positions_changed": 341,
+      "positive_scopes": 3,
+      "worst_delta": 0.0010777722336794305,
+      "median_delta": 0.0025299297388254377,
+      "mean_delta": 0.002050744002312295,
+      "year_delta": 0.002869725700822956,
+      "file": "submissions/candidates/aligned_specter_author_delta20_abstract_top358_trial.csv",
+      "sha256": "adfb237469d068ca4d020f02232e1e4b92ed10e42b6165627e79c9ad86b7c9ad"
+    },
+    {
+      "method": "ranked_probability_abstract",
+      "family": "ranked_probability",
+      "ranking_sha256": "85cdf86772e6ca2a9649448e06fa7b121f7b622c92c3f3aa50d9995ba125d365",
+      "submitted_duplicate": false,
+      "replaced": 9,
+      "positions_changed": 336,
+      "positive_scopes": 3,
+      "worst_delta": 0.0022394981128887803,
+      "median_delta": 0.0024355213634630756,
+      "mean_delta": 0.002518863132688904,
+      "year_delta": 0.001113423311435191,
+      "file": "submissions/candidates/aligned_specter_ranked_probability_abstract_top358_trial.csv",
+      "sha256": "28936154381c282ca3afef0dd8ab73b013d5bb2bc835d615ed4d620abf56bc5d"
+    }
+  ],
+  "train_rows": 2494,
+  "submissions_checked": 25,
+  "selection_scopes": [
+    "all_train",
+    "balanced_train_venues",
+    "grouped_folds"
+  ],
+  "resample_seeds": [
+    8933,
+    23549
+  ],
+  "training": {
+    "control": {
+      "abstract_sentences": false,
+      "adapter": null,
+      "adapter_revision": null,
+      "batch": 16,
+      "epochs": 3,
+      "hard_pairs": false,
+      "input": "title, venue, year, authors",
+      "layers": 4,
+      "listwise": false,
+      "model": "allenai/specter2_base",
+      "reference_folds_sha256": "44dca73361041c9ff9ca1006f5267e791e3a4ad1d226059a2a11daeb9dac8649",
+      "revision": "3447645e1def9117997203454fa4495937bfbd83",
+      "source_sha256": "311bc7c8e346e147d91344688b25637849fbe0da17f68d5d744cfa00ab05acbf",
+      "test_sha256": "b66286873d06d4f92a65d6a64b009a62da7c8748df05db502d238b0cbac9f9ba",
+      "train_sha256": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a"
+    },
+    "ranked_probability": {
+      "abstract_sentences": false,
+      "adapter": null,
+      "adapter_revision": null,
+      "batch": 16,
+      "epochs": 3,
+      "hard_pairs": false,
+      "input": "title, venue, year, authors",
+      "layers": 4,
+      "listwise": false,
+      "model": "allenai/specter2_base",
+      "reference_folds_sha256": "44dca73361041c9ff9ca1006f5267e791e3a4ad1d226059a2a11daeb9dac8649",
+      "revision": "3447645e1def9117997203454fa4495937bfbd83",
+      "source_sha256": "311bc7c8e346e147d91344688b25637849fbe0da17f68d5d744cfa00ab05acbf",
+      "test_sha256": "b66286873d06d4f92a65d6a64b009a62da7c8748df05db502d238b0cbac9f9ba",
+      "train_sha256": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a"
+    },
+    "coverage_hurdle": {
+      "abstract_sentences": false,
+      "adapter": null,
+      "adapter_revision": null,
+      "batch": 16,
+      "epochs": 3,
+      "hard_pairs": false,
+      "input": "title, venue, year, authors",
+      "layers": 4,
+      "listwise": false,
+      "model": "allenai/specter2_base",
+      "reference_folds_sha256": "44dca73361041c9ff9ca1006f5267e791e3a4ad1d226059a2a11daeb9dac8649",
+      "revision": "3447645e1def9117997203454fa4495937bfbd83",
+      "source_sha256": "311bc7c8e346e147d91344688b25637849fbe0da17f68d5d744cfa00ab05acbf",
+      "test_sha256": "b66286873d06d4f92a65d6a64b009a62da7c8748df05db502d238b0cbac9f9ba",
+      "train_sha256": "d591c126e1a7554895a72749f04ea95be199526d1b05ebe42803783d8be4822a"
+    }
+  },
+  "source_sha256": "dc2863554d9552024eb1c6a9a20f424bd51bd5f93dd3cd04f6af9351ed3e4c55"
+}

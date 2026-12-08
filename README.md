@@ -2,7 +2,9 @@
 
 Course project for Data Mining (CO3029). The system assigns a **priority** to each of the 596 test papers, deciding which papers are recommended and the order in which they are read. The competition score is the harmonic mean of **relevance** (good papers ranked first) and **coverage** (no missed worthwhile paper).
 
-**Final system:** fine-tune `allenai/specter2_base` on the title and the metadata, with two outputs: a **regression** of the usefulness score `(Label − 1)/4` and an auxiliary **classification** of `Label > 1`. The model is trained for 4 epochs × 8 seeds × 5 folds, the predictions are averaged across seeds, and the **358/596 papers** with the highest predicted scores are recommended.
+**Latest confirmed submission (2026-12-07):** Public 0.67191 (Kaggle submission 59477223), from the compact-abstract model with abstract-label distillation. The CSV is archived at [`submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv`](submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv). The reproducible reference system below remains the title-and-metadata SPECTER2 pipeline.
+
+**Reproducible reference system:** fine-tune `allenai/specter2_base` on the title and the metadata, with two outputs: a **regression** of the usefulness score `(Label − 1)/4` and an auxiliary **classification** of `Label > 1`. The model is trained for 4 epochs × 8 seeds × 5 folds, the predictions are averaged across seeds, and the **358/596 papers** with the highest predicted scores are recommended.
 
 ## Team
 
@@ -16,6 +18,7 @@ Course project for Data Mining (CO3029). The system assigns a **priority** to ea
 
 | Submission | OOF (sampling seed 42 / 137) | Public | Submission ID |
 |---|---:|---:|---|
+| **Latest confirmed submission:** [`aligned_specter_with_abstract_teacher_abstract_top358_trial.csv`](submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv) | — | **0.67191** | 59477223 |
 | **Primary final submission:** [`submission_title_e4_8seed_top358.csv`](submissions/final/submission_title_e4_8seed_top358.csv) | **0.62762 / 0.62639** | 0.66049 | TODO |
 | Secondary final submission: [`aligned_specter_upper_tail_rerank_top358_trial.csv`](submissions/final/aligned_specter_upper_tail_rerank_top358_trial.csv) | comparison baseline | 0.66879 | 59290828 |
 | Baseline: association rules (Apriori) | 0.5606 / 0.5582 | not submitted | — |
