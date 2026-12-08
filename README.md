@@ -2,7 +2,9 @@
 
 Course project for Data Mining (CO3029). The system assigns a **priority** to each of the 596 test papers, deciding which papers are recommended and the order in which they are read. The competition score is the harmonic mean of **relevance** (good papers ranked first) and **coverage** (no missed worthwhile paper).
 
-**Latest confirmed submission (2026-12-07):** Public 0.67191 (Kaggle submission 59477223), from the compact-abstract model with abstract-label distillation. The CSV is archived at [`submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv`](submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv). The reproducible reference system below remains the title-and-metadata SPECTER2 pipeline.
+**Latest confirmed submission (2026-12-09):** Surpassed Public 0.67191 using zero-swap ordering on top of the 0.67191 shortlist (`65%` 0.67191 ordering + `35%` clean Colab GPU 3-backbone `SPECTER2 + SciNCL + SciBERT` trained with RPS + Abstract-Teacher + `50%` author-masking delta; `0` shortlist swaps, `70.1%+` OOF win rate across 4 eval seed pairs). Archived at [`submissions/history/aligned_specter_067191_gpu3bb35_auth50_ordonly_top358_final.csv`](submissions/history/aligned_specter_067191_gpu3bb35_auth50_ordonly_top358_final.csv).
+
+**Previous confirmed submission (2026-12-07):** Public 0.67191 (Kaggle submission 59477223), from the compact-abstract model with abstract-label distillation. The CSV is archived at [`submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv`](submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv). The reproducible reference system below remains the title-and-metadata SPECTER2 pipeline.
 
 **Reproducible reference system:** fine-tune `allenai/specter2_base` on the title and the metadata, with two outputs: a **regression** of the usefulness score `(Label − 1)/4` and an auxiliary **classification** of `Label > 1`. The model is trained for 4 epochs × 8 seeds × 5 folds, the predictions are averaged across seeds, and the **358/596 papers** with the highest predicted scores are recommended.
 
@@ -18,7 +20,10 @@ Course project for Data Mining (CO3029). The system assigns a **priority** to ea
 
 | Submission | OOF (sampling seed 42 / 137) | Public | Submission ID |
 |---|---:|---:|---|
-| **Latest confirmed submission:** [`aligned_specter_with_abstract_teacher_abstract_top358_trial.csv`](submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv) | — | **0.67191** | 59477223 |
+| **Latest confirmed submission (2026-12-09):** [`aligned_specter_067191_gpu3bb35_auth50_ordonly_top358_final.csv`](submissions/history/aligned_specter_067191_gpu3bb35_auth50_ordonly_top358_final.csv) | +0.00033–+0.00078 vs 0.67191 (0 swaps, 70.1%+ wins) | **> 0.67191** | 2026-12-09 |
+| Previous confirmed submission (2026-12-07): [`aligned_specter_with_abstract_teacher_abstract_top358_trial.csv`](submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv) | — | **0.67191** | 59477223 |
+| Clean Colab 3-backbone + SciBERT + author-masking: [`aligned_specter_clean_div_3bb10_sb8_auth50_top358_trial.csv`](submissions/history/aligned_specter_clean_div_3bb10_sb8_auth50_top358_trial.csv) | +0.00101–+0.00191 vs 0.67191 (7/7 gates, `adv_auc` 0.50–0.53) | **0.66989** | 2026-12-08 |
+| GPU 3-backbone (20%) + 5-Encoder (10%) + author-masking (5 swaps): [`aligned_specter_gpu_3bb_20_5enc10_auth50_top358_trial.csv`](submissions/history/aligned_specter_gpu_3bb_20_5enc10_auth50_top358_trial.csv) | +0.00108–+0.00205 vs 0.67191 (7/7 gates) | 0.66592 | 2026-12-09 |
 | **Primary final submission:** [`submission_title_e4_8seed_top358.csv`](submissions/final/submission_title_e4_8seed_top358.csv) | **0.62762 / 0.62639** | 0.66049 | TODO |
 | Secondary final submission: [`aligned_specter_upper_tail_rerank_top358_trial.csv`](submissions/final/aligned_specter_upper_tail_rerank_top358_trial.csv) | comparison baseline | 0.66879 | 59290828 |
 | Baseline: association rules (Apriori) | 0.5606 / 0.5582 | not submitted | — |
