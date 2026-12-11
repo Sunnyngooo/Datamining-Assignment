@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from hashlib import sha256
 from io import BytesIO
+from pathlib import Path
 import json
 from zipfile import ZipFile
 
@@ -56,11 +57,15 @@ def load_specter(train, test):
     return oof.fold.to_numpy(), oof[cols].to_numpy(dtype=float), test_by_fold
 
 
-def load_embeddings(ids):
-    with ZipFile(EMBEDDINGS_ZIP) as archive:
-        member = "results/experiments/bge_title_embeddings.npz"
-        with np.load(BytesIO(archive.read(member)), allow_pickle=False) as file:
-            stored_ids, vectors = file["ids"].astype(str), file["bge_title"]
+def load_embeddings(ids, source=None):
+    source = Path(source) if source is not None else EMBEDDINGS_ZIP
+    if source.suffix.lower() == ".npz":
+        data = source
+    else:
+        with ZipFile(source) as archive:
+            data = BytesIO(archive.read("results/experiments/bge_title_embeddings.npz"))
+    with np.load(data, allow_pickle=False) as file:
+        stored_ids, vectors = file["ids"].astype(str), file["bge_title"]
     id_index = pd.Index(stored_ids)
     if not id_index.is_unique or set(stored_ids) != set(ids):
         raise ValueError("Embedding IDs differ from train and test IDs")

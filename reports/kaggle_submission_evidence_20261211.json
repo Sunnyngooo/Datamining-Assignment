@@ -1,0 +1,72 @@
+﻿[
+  {
+    "id": 59683293,
+    "file": "submissions/history/aligned_specter_cons5_65_ord_4bb_e34_lw_zabs15_top358.csv",
+    "public": "0.67387",
+    "private": "",
+    "submitted_at_ict": "2026-12-11T10:36:30.093000+07:00",
+    "sha256": "deebaf3815a30160709ef31324dbda05c66ea529b6037c4f95cd494f49bf65f3",
+    "kaggle_sha256": "deebaf3815a30160709ef31324dbda05c66ea529b6037c4f95cd494f49bf65f3",
+    "report_label": "2026-12-11"
+  },
+  {
+    "id": 59632359,
+    "file": "submissions/history/aligned_specter_cons5_50_ord_4bb_e34_lw_top358.csv",
+    "public": "0.67370",
+    "private": "",
+    "submitted_at_ict": "2026-12-10T10:11:02.787000+07:00",
+    "sha256": "3788856ae2a4f9e74ff57ae921a34d19fb9411f627d4d6cb4f4e58122136c08d",
+    "kaggle_sha256": "3788856ae2a4f9e74ff57ae921a34d19fb9411f627d4d6cb4f4e58122136c08d",
+    "report_label": "F1"
+  },
+  {
+    "id": 59632295,
+    "file": "submissions/history/aligned_specter_067215_plus_ord_4bb_e34_lw_top358.csv",
+    "public": "0.67211",
+    "private": "",
+    "submitted_at_ict": "2026-12-10T10:09:03.010000+07:00",
+    "sha256": "626c6ab5a7f6d1c1f89d5fbaacc1d50bb04712da15f6b8bbd63283367e01f180",
+    "kaggle_sha256": "626c6ab5a7f6d1c1f89d5fbaacc1d50bb04712da15f6b8bbd63283367e01f180",
+    "report_label": "consensus-order-only"
+  },
+  {
+    "id": 59631980,
+    "file": "submissions/history/aligned_specter_bgelarge_ord_bge20_gpu20_e345_15_zabs20_top358.csv",
+    "public": "0.67210",
+    "private": "",
+    "submitted_at_ict": "2026-12-10T09:58:44.730000+07:00",
+    "sha256": "c0ca5653845ea885940da7b96dfba1621664096b9d935164a309e8f62b959ee6",
+    "kaggle_sha256": "c0ca5653845ea885940da7b96dfba1621664096b9d935164a309e8f62b959ee6",
+    "report_label": "F3"
+  },
+  {
+    "id": 59601563,
+    "file": "submissions/history/aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv",
+    "public": "0.67215",
+    "private": "",
+    "submitted_at_ict": "2026-12-09T19:38:56.743000+07:00",
+    "sha256": "d8b4b29fb04e5288a6c705da04611b3c1d86f68de6feb73221f6b02666151f41",
+    "kaggle_sha256": "d8b4b29fb04e5288a6c705da04611b3c1d86f68de6feb73221f6b02666151f41",
+    "report_label": "F2"
+  },
+  {
+    "id": 59558784,
+    "file": "submissions/history/aligned_specter_067191_gpu3bb35_auth50_ordonly_top358_final.csv",
+    "public": "0.67213",
+    "private": "",
+    "submitted_at_ict": "2026-12-09T00:31:18.303000+07:00",
+    "sha256": "e969a53ac9f4ec3c6f597ef20a0352dccc01af04dd5b91f2f983513b605cf5d1",
+    "kaggle_sha256": "e969a53ac9f4ec3c6f597ef20a0352dccc01af04dd5b91f2f983513b605cf5d1",
+    "report_label": "ordering-reference"
+  },
+  {
+    "id": 59477223,
+    "file": "submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv",
+    "public": "0.67191",
+    "private": "",
+    "submitted_at_ict": "2026-12-07T12:49:18.003000+07:00",
+    "sha256": "80ceb95e7b5cd64426740a7be57fada3628b18620439214b816809e95f330c95",
+    "kaggle_sha256": "80ceb95e7b5cd64426740a7be57fada3628b18620439214b816809e95f330c95",
+    "report_label": "champion"
+  }
+]

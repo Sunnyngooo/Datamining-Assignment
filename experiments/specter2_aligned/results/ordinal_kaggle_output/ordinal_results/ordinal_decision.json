@@ -1,0 +1,6 @@
+{
+  "candidate": null,
+  "selected": 358,
+  "baseline_public_reference": 0.66859,
+  "criteria": "+0.005 and >=70% paired wins in both sample mixes, >=4/5 fold wins"
+}

@@ -8,7 +8,7 @@
 
 ## Latest confirmed submission
 
-The compact-abstract model with abstract-label distillation reached **Public 0.67191** on 2026-12-07 (Kaggle submission `59477223`). Its CSV is in [`history/`](history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv). Follow-up experiments found a promising cutoff-gain calibration, but the 0.67191 submission remains the highest confirmed score.
+The latest verified score is **Public 0.67387**, Kaggle submission `59683293` on 2026-12-11. The report evidence preserves the 2026-12-10 snapshot and records this later result separately. [Latest CSV](history/aligned_specter_cons5_65_ord_4bb_e34_lw_zabs15_top358.csv) · [Report evidence and verified IDs](../reports/final_submission_evidence.md)
 
 ## The two final submissions
 

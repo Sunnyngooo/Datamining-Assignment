@@ -2,6 +2,8 @@
 
 Put the team's report (PDF) in this directory. Per the Rules, the report must state: the GitHub link, the final commit hash, the Kaggle team name, the IDs of the selected submissions, and each member's full name – MSSV – contribution.
 
+The [final-submission evidence](final_submission_evidence.md) records the report snapshot, verified Kaggle IDs, blend formulas, training settings and the command for computing OOF relevance and coverage.
+
 Figures for each rubric item:
 
 | Rubric item | Source of the figures in the repo |

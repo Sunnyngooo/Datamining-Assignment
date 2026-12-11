@@ -1,0 +1,12 @@
+{
+  "candidate": "D:\\HK261\\Data\\Datamining-Assignment\\submissions\\candidates\\aligned_specter80_ordinal20_top358_trial.csv",
+  "rows": 596,
+  "selected": 358,
+  "shared_selected": 355,
+  "added": 3,
+  "removed": 3,
+  "candidate_sha256": "e749ccff7e83e9ef494fc2ff710d08236423c3a300f82d454865313605d7439d",
+  "baseline_sha256": "08542d6c6fd0906ef2ceeee671ac5784219f72fedb27c9e7f20dfe8c7e4ab99b",
+  "ordinal_test_sha256": "4bb4d3ef668e42ba06b01acd1158977346716d636bb59a4c5bf03e20f381b9b8",
+  "mode": "optional trial; original promotion decision remains unchanged"
+}
