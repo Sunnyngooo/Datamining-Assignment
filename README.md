@@ -2,7 +2,9 @@
 
 Course project for Data Mining (CO3029). The system assigns a **priority** to each of the 596 test papers, deciding which papers are recommended and the order in which they are read. The competition score is the harmonic mean of **relevance** (good papers ranked first) and **coverage** (no missed worthwhile paper).
 
-**Latest Kaggle-verified score (2026-12-11): 0.67387**, submission `59683293`. The report evidence uses the 2026-12-10 snapshot and records the later submission separately. [Latest CSV](submissions/history/aligned_specter_cons5_65_ord_4bb_e34_lw_zabs15_top358.csv) · [Final-submission evidence](reports/final_submission_evidence.md)
+**Latest Kaggle-verified score (2026-12-12): 0.67539 (Rank #7, team `bá khí`, `+0.00348` over `0.67191`)**, from **Layered 6-Family Unanimous Consensus** (`aligned_specter_067387_layered_e5mp_20_top358.csv`: keeps the `5/5` unanimous core of `0.67387`, adds a conservative `2/2` unanimous confirmation from `E5-Large 335M + MPNet` at `scale=0.20`, and ranks with all 6 independent GPU families + `e3+e4` + `listwise` + author-masking + `zabs15`; beat `0.67387` on all 8/8 local full-test protocols: `d_full +0.00069`, `d_priv +0.00065`, `win_full 64.5%`, `d_p05 +0.00042`, `d_vy +0.00087`, `d_fld +0.00051`, `d_fwd +0.00063`, `d_vy_cl +0.00032`). [Latest CSV](submissions/history/aligned_specter_067387_layered_e5mp_20_top358.csv) · [Final-submission evidence](reports/final_submission_evidence.md)
+
+**Previous Kaggle-verified score (2026-12-11): 0.67387**, submission `59683293`. [CSV](submissions/history/aligned_specter_cons5_65_ord_4bb_e34_lw_zabs15_top358.csv)
 
 **6-Family Expansion (2026-12-11):** Added two independent model families trained on Colab GPU (`intfloat/e5-large-v2` 335M and `sentence-transformers/all-mpnet-base-v2`, bringing the ensemble to 6 distinct pretrained families: `SPECTER2 + SciNCL + SciBERT + BGE-Large + E5-Large + MPNet`):
 - [`aligned_specter_6fam_cons7_6of7_65_ord6bb_zabs15_top358.csv`](submissions/history/aligned_specter_6fam_cons7_6of7_65_ord6bb_zabs15_top358.csv) — **Public 0.67071**, **#1 local `full_596` (`0.62600`)**, **#1 `priv_298` (`0.63157`)**, **#1 within-`(venue, year)` CAV/LICS (`0.78906`)**.
@@ -26,7 +28,10 @@ Course project for Data Mining (CO3029). The system assigns a **priority** to ea
 
 | Submission | OOF (sampling seed 42 / 137) | Public | Submission ID |
 |---|---:|---:|---|
+| **2026-12-12 (Rank #7, Slot 1)** [Layered 6-Family consensus](submissions/history/aligned_specter_067387_layered_e5mp_20_top358.csv) | **All 8/8 protocols > 0.67387** (`d_full +0.00069`, `d_vy +0.00087`, 6 families) | **0.67539** | 2026-12-12 |
 | **2026-12-11** [Consensus submission](submissions/history/aligned_specter_cons5_65_ord_4bb_e34_lw_zabs15_top358.csv) | — | **0.67387** | `59683293` |
+| **2026-12-12 (Slot 2)** [Hybrid 50/50 6-Family consensus](submissions/history/aligned_specter_067387_hybrid_50_cons5_50_cons6of7_top358.csv) | All 8/8 protocols > 0.67387 (`d_p05 +0.00114`, `VY-CL +0.00147`, 1 swap) | **0.67378** | 2026-12-12 |
+| **2026-12-12** [6-Family 0-swap ordering on 0.67387](submissions/history/aligned_specter_067387_ord0_6bb_zabs_top358.csv) | All 5/5 scopes > 0.67387 (0 swaps, `77.8%` wins) | **0.67378** | 2026-12-12 |
 | **2026-12-10** [F1 consensus](submissions/history/aligned_specter_cons5_50_ord_4bb_e34_lw_top358.csv) | **+0.00120 all / +0.00326 VY-CL / +0.00271 fwd** (3 unanimous swaps) | **0.67370** | `59632359` |
 | **2026-12-09** [BGE-Large title and GPU ensemble](submissions/history/aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv) | +0.00054–+0.00115 vs 0.67191 (0 swaps, 74.7%+ wins, 4 backbones) | **0.67215** | `59601563` |
 | **2026-12-09** [Three-backbone ordering](submissions/history/aligned_specter_067191_gpu3bb35_auth50_ordonly_top358_final.csv) | +0.00033–+0.00078 vs 0.67191 (0 swaps, 70.1%+ wins) | **0.67213** | `59558784` |
