@@ -29,7 +29,7 @@ Course project for Data Mining (CO3029). The system assigns a **priority** to ea
 |---|---|
 | Kaggle team name | `bá khí` |
 | Members (full name – MSSV) | Phan Ngọc Lan Chi (2352137) · Đặng Quốc Khánh (2352515) · Mai Chung Tiến (2353177) · Nguyễn Mạnh Quốc Khánh (2352525) · Ngô Diễm Quyên (2353031) |
-| Final 3 Kaggle Private-LB picks | `aligned_specter_067539_u_8of9_vzm_top358.csv` (`59805241`, **0.67723**, Rank #4) · `aligned_specter_067723_bayes25_lcb15_top358.csv` (`59842241`, **0.67652**) · `aligned_specter_067723_u_9of10_b20_lcb15_top358.csv` (`59846171`, **0.67638**) |
+| Final 3 Kaggle Private-LB picks | **F1:** `aligned_specter_067723_bayes25_lcb15_top358.csv` (`59842241`, **0.67652**) · **F2:** `aligned_specter_067723_u_723_lcb15_10fam_top358.csv` (`59846269`, **0.67331**) · **F3:** `aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv` (`59601563`, **0.67215**) |
 
 ## Results
 
@@ -63,7 +63,7 @@ Course project for Data Mining (CO3029). The system assigns a **priority** to ea
 | Baseline: KMeans (worthwhile rate of the cluster) | 0.5332 / 0.5307 | not submitted | — |
 | Baseline: venue base rate only | 0.5008 / 0.4979 | not submitted | — |
 
-Our three final Private-LB selections combine our highest Public/5-fold-CV consensus model (**`0.67723`, Rank #4**, `submissions/final/aligned_specter_067539_u_8of9_vzm_top358.csv`), our highest local simulated Private / Bayes-Optimal LCB model (**`0.67652`**, `submissions/final/aligned_specter_067723_bayes25_lcb15_top358.csv`, 4 boundary swaps apart), and our 9-family `+BGE-M3` Bayes+LCB model (**`0.67638`**, `submissions/final/aligned_specter_067723_u_9of10_b20_lcb15_top358.csv`, 2 boundary swaps apart) to hedge Private-LB variance while keeping the clean `e4_8seed` pipeline as the standalone reproducible reference. See the [2026-12-06 hand-over](docs/handoffs/2026-12-06_handoff.md) and [`submissions/README.md`](submissions/README.md).
+Our three final Kaggle Private-LB selections combine our strongest local simulated Private / 5-fold-CV model (**F1: `0.67652`**, `submissions/final/aligned_specter_067723_bayes25_lcb15_top358.csv`, 8-family Bayes-Optimal + LCB), our 10-family Risk-Averse LCB model (**F2: `0.67331`**, `submissions/final/aligned_specter_067723_u_723_lcb15_10fam_top358.csv`, positive on 8/8 local protocols), and our conservative 0-swap 4-backbone anchor (**F3: `0.67215`**, `submissions/final/aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv`, champion gate) to hedge Private-LB variance while keeping the clean `e4_8seed` pipeline as the standalone reproducible reference. See the [2026-12-06 hand-over](docs/handoffs/2026-12-06_handoff.md) and [`submissions/README.md`](submissions/README.md).
 
 ## Method
 
@@ -169,6 +169,16 @@ The tables in `results/insights/` were created on Linux (Python 3.13, versions i
 ### 5. Checking the submission file
 
 Use `scripts/validate_submission.py` as above (expected `VALID: 596 unique test IDs`). The SHA-256 of the two final submissions is in [`submissions/final/manifest.json`](submissions/final/manifest.json).
+
+### 6. Pending artifacts checklist (for full F1/F2 OOF reproduction & report placeholders)
+
+To reproduce **F1 (`0.67652`)** and **F2 (`0.67331`)** end-to-end from archived model outputs and fill the remaining OOF placeholders in the report (Table 14 `tab:final-abs` for F1/F2 and optional F1 column in Table 15 `tab:groups`), add the following 3 artifact files to the repository:
+
+1. `experiments/specter2_aligned/results/aligned_specter_oof_results.zip` (original 264,409-byte archive, SHA-256 `31347dd0bdf2f49a9c8f67d34c8e476eda13441af555e66d77756deac7e8d6c0`)
+2. `experiments/specter2_aligned/results/e5_mpnet_consensus_20261211/extracted/e5_large_predictions.npz` (from `notebooks/train_e5_mpnet_clean_colab.ipynb`)
+3. `experiments/specter2_aligned/results/e5_mpnet_consensus_20261211/extracted/mpnet_predictions.npz` (from `notebooks/train_e5_mpnet_clean_colab.ipynb`)
+
+Once added, run `experiments/specter2_aligned/results/evaluate_bayes_lcb_final.py` and `evaluate_10fam_final.py` (with `lightgbm` now in `requirements.txt`) to compute unified Pooled / 2022–2026 / Resampled OOF `Q, R, HM` and group-wise error metrics for F1 and F2.
 
 ## Local evaluation
 

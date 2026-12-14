@@ -3,6 +3,7 @@ numpy==2.2.6
 pandas==2.2.3
 scipy==1.15.3
 scikit-learn==1.6.1   # exact version required so scripts/make_folds.py reproduces the folds
+lightgbm==4.7.0       # imported by helper modules in experiments/specter2_aligned/scripts/
 mlxtend==0.23.4       # Apriori / association rules
 requests==2.32.3      # used only by the archived abstract-retrieval notebook
 pytest==8.3.4

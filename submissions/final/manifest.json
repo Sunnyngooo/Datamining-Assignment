@@ -1,6 +1,27 @@
 {
   "selected_final_submissions": {
-    "primary": {
+    "F1": {
+      "file": "submissions/final/aligned_specter_067723_bayes25_lcb15_top358.csv",
+      "public_score": 0.67652,
+      "kaggle_submission_id": "59842241",
+      "sha256": "0eea702bc1fe91985bbe2d9b3afca1f863d061f0898c0d46cfb68242756e255e",
+      "produced_by": "experiments/specter2_aligned/results/evaluate_bayes_lcb_final.py"
+    },
+    "F2": {
+      "file": "submissions/final/aligned_specter_067723_u_723_lcb15_10fam_top358.csv",
+      "public_score": 0.67331,
+      "kaggle_submission_id": "59846269",
+      "sha256": "f72ded3dd157b22141cb78b7e8ab2e00ade86b97ac50f8d14fcbc4abe27ab261",
+      "produced_by": "experiments/specter2_aligned/results/evaluate_10fam_final.py"
+    },
+    "F3": {
+      "file": "submissions/final/aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv",
+      "public_score": 0.67215,
+      "kaggle_submission_id": "59601563",
+      "sha256": "d8b4b29fb04e5288a6c705da04611b3c1d86f68de6feb73221f6b02666151f41",
+      "produced_by": "experiments/specter2_aligned/results/evaluate_bge_large.py"
+    },
+    "reproducible_baseline": {
       "file": "submissions/final/submission_title_e4_8seed_top358.csv",
       "public_score": 0.66049,
       "kaggle_submission_id": "TODO",
@@ -11,12 +32,12 @@
       },
       "produced_by": "notebooks/02_train_specter2_e4_8seed_kaggle.ipynb (Kaggle, GPU T4)"
     },
-    "secondary": {
+    "earlier_comparison_baseline": {
       "file": "submissions/final/aligned_specter_upper_tail_rerank_top358_trial.csv",
       "public_score": 0.66879,
       "kaggle_submission_id": "59290828",
       "sha256": "560727dff08506f98c961ca992744b74da508a39224a6edd83bddc5cc397d426",
-      "note": "The group's highest Public score; it depends on OOF results stored outside the repo, see docs/experiment_log.md"
+      "note": "Earlier comparison baseline from 2026-12-03"
     }
   },
   "model": {
