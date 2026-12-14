@@ -1,0 +1,2 @@
+model,auc_tv,vy_pair_tv,vy_pair_cl
+roberta_large,0.7873621035859164,0.7286970198007824,0.7433666344397895

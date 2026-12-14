@@ -1,0 +1,17 @@
+{
+  "id": "lancheese1906/co3029-roberta-large-bgem3-clean",
+  "title": "CO3029 RoBERTa Large BGEM3 Clean",
+  "code_file": "train_roberta_bgem3_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "lancheese1906/co3029-clean-bundle"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

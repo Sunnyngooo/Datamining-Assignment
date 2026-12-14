@@ -2,7 +2,14 @@
 
 Course project for Data Mining (CO3029). The system assigns a **priority** to each of the 596 test papers, deciding which papers are recommended and the order in which they are read. The competition score is the harmonic mean of **relevance** (good papers ranked first) and **coverage** (no missed worthwhile paper).
 
-**Latest Kaggle-verified score (2026-12-12): 0.67539 (Rank #7, team `bá khí`, `+0.00348` over `0.67191`)**, from **Layered 6-Family Unanimous Consensus** (`aligned_specter_067387_layered_e5mp_20_top358.csv`: keeps the `5/5` unanimous core of `0.67387`, adds a conservative `2/2` unanimous confirmation from `E5-Large 335M + MPNet` at `scale=0.20`, and ranks with all 6 independent GPU families + `e3+e4` + `listwise` + author-masking + `zabs15`; beat `0.67387` on all 8/8 local full-test protocols: `d_full +0.00069`, `d_priv +0.00065`, `win_full 64.5%`, `d_p05 +0.00042`, `d_vy +0.00087`, `d_fld +0.00051`, `d_fwd +0.00063`, `d_vy_cl +0.00032`). [Latest CSV](submissions/history/aligned_specter_067387_layered_e5mp_20_top358.csv) · [Final-submission evidence](reports/final_submission_evidence.md)
+**Final Kaggle-verified best score (2026-12-13): 0.67723 (Rank #4, team `bá khí`, `+0.00532` over `0.67191`, `+0.01674` over `0.66049`)**, from **8-Family Venue-Zero-Mean Supermajority Consensus (`u_8of9_vzm`, Kaggle ref `59805241`)**: stacks an 8-of-9 consensus update across 8 independent pretrained families (`SPECTER2 + SciNCL + SciBERT + BGE-Large + E5-Large + MPNet + CS-RoBERTa + GTE-Large`) plus 16-seed `e3+e4` on top of the `0.67539` layered core, with per-venue zero-mean delta alignment (using no labels) to prevent cross-venue cutoff drift (`d_fld +0.00057`, `d_priv +0.00035`, `d_p05 +0.00078`, `d_auc_all +0.00039`, 1 surgical swap). [Rank #4 CSV](submissions/history/aligned_specter_067539_u_8of9_vzm_top358.csv)
+
+**Final-Day Theoretical Breakthroughs (2026-12-14 — Bayes-Optimal Metric Decoupling + Risk-Averse LCB + 10-Family Expansion):**
+- **#2 All-Time Public `0.67652` (`59842241`)** — [`aligned_specter_067723_bayes25_lcb15_top358.csv`](submissions/history/aligned_specter_067723_bayes25_lcb15_top358.csv): combines **Bayes-Optimal Coverage-Excess** (`0.25 * (P_8fam(Label>1) - E_8fam[gain])`, directly targeting the Coverage component of Harmonic Mean at the selection boundary) with **Risk-Averse Lower Confidence Bound** (`-0.15 * std_8fam`, penalizing cross-family disagreement). Strongest simulated local Private & 5-fold CV of all submissions (`d_full +0.00070`, `d_priv +0.00070`, `win_full 66.0%`, `d_p05 +0.00066`, **`d_fld +0.00207`** vs `0.67723`).
+- **#3 All-Time Public `0.67638` (`59846171`)** — [`aligned_specter_067723_u_9of10_b20_lcb15_top358.csv`](submissions/history/aligned_specter_067723_u_9of10_b20_lcb15_top358.csv): expands to **9 independent families** by adding **`BAAI/bge-m3`** (568M XLM-RoBERTa SentencePiece, `corr=0.8761`, `AUC(tv)=0.80160`, `vy_pair_tv=0.75025`) with Bayes-Optimal `0.20` + LCB `0.15` (`d_full +0.00045`, `d_priv +0.00044`, `d_fld +0.00149`, `d_fwd +0.00002`).
+- **Domain-Adaptive Pretraining Ablation (`59846269`, Public `0.67331`)** — adding general-domain `FacebookAI/roberta-large` (355M, `AUC(tv)=0.78736`) dilutes the 9-family ensemble, empirically confirming that CS-domain `allenai/cs_roberta_base` (125M, `AUC(tv)=0.80767`, `corr=0.8847`) outperforms a 3× larger general-domain RoBERTa by `+0.02031` AUC.
+
+**Previous Kaggle-verified breakthrough (2026-12-12): 0.67539 (Rank #7, ref `59756224`)**, from **Layered 6-Family Unanimous Consensus** (`aligned_specter_067387_layered_e5mp_20_top358.csv`: keeps the `5/5` unanimous core of `0.67387`, adds a conservative `2/2` unanimous confirmation from `E5-Large 335M + MPNet` at `scale=0.20`, and ranks with all 6 independent GPU families + `e3+e4` + `listwise` + author-masking + `zabs15`; beat `0.67387` on all 8/8 local full-test protocols). [CSV](submissions/history/aligned_specter_067387_layered_e5mp_20_top358.csv) · [Final-submission evidence](reports/final_submission_evidence.md)
 
 **Previous Kaggle-verified score (2026-12-11): 0.67387**, submission `59683293`. [CSV](submissions/history/aligned_specter_cons5_65_ord_4bb_e34_lw_zabs15_top358.csv)
 
@@ -20,18 +27,24 @@ Course project for Data Mining (CO3029). The system assigns a **priority** to ea
 
 | Information | Value |
 |---|---|
-| Kaggle team name | TODO |
-| Members (full name – MSSV – contribution) | TODO |
-| Last commit used for the report | TODO |
+| Kaggle team name | `bá khí` |
+| Members (full name – MSSV) | Phan Ngọc Lan Chi (2352137) · Đặng Quốc Khánh (2352515) · Mai Chung Tiến (2353177) · Nguyễn Mạnh Quốc Khánh (2352525) · Ngô Diễm Quyên (2353031) |
+| Final 2 Kaggle Private-LB picks | `aligned_specter_067539_u_8of9_vzm_top358.csv` (`59805241`, Public **0.67723**, Rank #4) & `aligned_specter_067723_bayes25_lcb15_top358.csv` (`59842241`, Public **0.67652**, #1 local Private/5-fold CV) |
 
 ## Results
 
-| Submission | OOF (sampling seed 42 / 137) | Public | Submission ID |
+| Submission | OOF / Local Verification | Public | Submission ID |
 |---|---:|---:|---|
-| **2026-12-12 (Rank #7, Slot 1)** [Layered 6-Family consensus](submissions/history/aligned_specter_067387_layered_e5mp_20_top358.csv) | **All 8/8 protocols > 0.67387** (`d_full +0.00069`, `d_vy +0.00087`, 6 families) | **0.67539** | 2026-12-12 |
-| **2026-12-11** [Consensus submission](submissions/history/aligned_specter_cons5_65_ord_4bb_e34_lw_zabs15_top358.csv) | — | **0.67387** | `59683293` |
-| **2026-12-12 (Slot 2)** [Hybrid 50/50 6-Family consensus](submissions/history/aligned_specter_067387_hybrid_50_cons5_50_cons6of7_top358.csv) | All 8/8 protocols > 0.67387 (`d_p05 +0.00114`, `VY-CL +0.00147`, 1 swap) | **0.67378** | 2026-12-12 |
-| **2026-12-12** [6-Family 0-swap ordering on 0.67387](submissions/history/aligned_specter_067387_ord0_6bb_zabs_top358.csv) | All 5/5 scopes > 0.67387 (0 swaps, `77.8%` wins) | **0.67378** | 2026-12-12 |
+| **2026-12-13 (Rank #4, All-Time Best)** [8-Family `u_8of9_vzm`](submissions/history/aligned_specter_067539_u_8of9_vzm_top358.csv) | **+0.00057 5-fold CV, +0.00078 `p05`, +0.00035 priv vs 0.67539** (8 families, 1 swap) | **0.67723** | `59805241` |
+| **2026-12-14 (#2 All-Time)** [8-Family Bayes-Optimal + LCB](submissions/history/aligned_specter_067723_bayes25_lcb15_top358.csv) | **+0.00070 full/priv, 66.0% wins, +0.00207 5-fold CV vs 0.67723** (4 swaps) | **0.67652** | `59842241` |
+| **2026-12-14 (#3 All-Time)** [9-Family (`+BGE-M3`) Bayes + LCB](submissions/history/aligned_specter_067723_u_9of10_b20_lcb15_top358.csv) | **+0.00045 full/priv, +0.00149 5-fold CV, +0.00002 fwd vs 0.67723** (9 families, 2 swaps) | **0.67638** | `59846171` |
+| **2026-12-12 (Rank #7)** [Layered 6-Family consensus](submissions/history/aligned_specter_067387_layered_e5mp_20_top358.csv) | **All 8/8 protocols > 0.67387** (`d_full +0.00069`, `d_vy +0.00087`, 6 families) | **0.67539** | `59756224` |
+| **2026-12-13** [8-Family `vzm_L2_4of4_30`](submissions/history/aligned_specter_067539_vzm_L2_4of4_30_top358.csv) | +0.00056 full, +0.00143 `p05`, +0.00163 `AUC(all)` vs 0.67539 (7 swaps) | **0.67417** | `59805148` |
+| **2026-12-11** [Consensus submission](submissions/history/aligned_specter_cons5_65_ord_4bb_e34_lw_zabs15_top358.csv) | Unanimous 5/5 (`scale=0.65`) + `zabs15` | **0.67387** | `59683293` |
+| **2026-12-12** [Hybrid 50/50 6-Family consensus](submissions/history/aligned_specter_067387_hybrid_50_cons5_50_cons6of7_top358.csv) | All 8/8 protocols > 0.67387 (`d_p05 +0.00114`, `VY-CL +0.00147`, 1 swap) | **0.67378** | `59756173` |
+| **2026-12-12** [6-Family 0-swap ordering on 0.67387](submissions/history/aligned_specter_067387_ord0_6bb_zabs_top358.csv) | All 5/5 scopes > 0.67387 (0 swaps, `77.8%` wins) | **0.67378** | `59756088` |
+| **2026-12-14** [10-Family (`+RoBERTa-Large`) LCB](submissions/history/aligned_specter_067723_u_723_lcb15_10fam_top358.csv) | 8/8 local metrics > 0.67723 (DAPT ablation: general RoBERTa-Large dilutes 9-fam) | **0.67331** | `59846269` |
+| **2026-12-13** [8-Family `u_8of9_vzm_35`](submissions/history/aligned_specter_067539_u_8of9_vzm_35_top358.csv) | `scale=0.35` ablation (`d_fld -0.00017` vs `0.67723`) | **0.67254** | `59805658` |
 | **2026-12-10** [F1 consensus](submissions/history/aligned_specter_cons5_50_ord_4bb_e34_lw_top358.csv) | **+0.00120 all / +0.00326 VY-CL / +0.00271 fwd** (3 unanimous swaps) | **0.67370** | `59632359` |
 | **2026-12-09** [BGE-Large title and GPU ensemble](submissions/history/aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv) | +0.00054–+0.00115 vs 0.67191 (0 swaps, 74.7%+ wins, 4 backbones) | **0.67215** | `59601563` |
 | **2026-12-09** [Three-backbone ordering](submissions/history/aligned_specter_067191_gpu3bb35_auth50_ordonly_top358_final.csv) | +0.00033–+0.00078 vs 0.67191 (0 swaps, 70.1%+ wins) | **0.67213** | `59558784` |

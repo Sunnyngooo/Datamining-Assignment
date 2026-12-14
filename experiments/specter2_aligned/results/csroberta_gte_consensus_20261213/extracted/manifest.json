@@ -1,0 +1,14 @@
+{
+  "models": [
+    "cs_roberta",
+    "gte_large"
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "epochs": 3,
+  "max_length": 96,
+  "input_sha256": "2c207e7bead3b1f885aedb68a07396aebd912ede73c6057faa7724a6e3e70568",
+  "source_sha256": "664e34821cb8cc90419c0e117ac311f04165820f32e9283430d2edd69b60a915"
+}
