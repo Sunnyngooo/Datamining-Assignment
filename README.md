@@ -45,11 +45,11 @@ Course project for Data Mining (CO3029). The system assigns a **priority** to ea
 | **2026-12-12** [6-Family 0-swap ordering on 0.67387](submissions/history/aligned_specter_067387_ord0_6bb_zabs_top358.csv) | All 5/5 scopes > 0.67387 (0 swaps, `77.8%` wins) | **0.67378** | `59756088` |
 | **2026-12-14** [10-Family (`+RoBERTa-Large`) LCB](submissions/history/aligned_specter_067723_u_723_lcb15_10fam_top358.csv) | 8/8 local metrics > 0.67723 (DAPT ablation: general RoBERTa-Large dilutes 9-fam) | **0.67331** | `59846269` |
 | **2026-12-13** [8-Family `u_8of9_vzm_35`](submissions/history/aligned_specter_067539_u_8of9_vzm_35_top358.csv) | `scale=0.35` ablation (`d_fld -0.00017` vs `0.67723`) | **0.67254** | `59805658` |
-| **2026-12-10** [F1 consensus](submissions/history/aligned_specter_cons5_50_ord_4bb_e34_lw_top358.csv) | **+0.00120 all / +0.00326 VY-CL / +0.00271 fwd** (3 unanimous swaps) | **0.67370** | `59632359` |
+| **2026-12-10** [5-model consensus `cons5`](submissions/history/aligned_specter_cons5_50_ord_4bb_e34_lw_top358.csv) | **+0.00120 all / +0.00326 VY-CL / +0.00271 fwd** (3 unanimous swaps) | **0.67370** | `59632359` |
 | **2026-12-09** [BGE-Large title and GPU ensemble](submissions/history/aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv) | +0.00054–+0.00115 vs 0.67191 (0 swaps, 74.7%+ wins, 4 backbones) | **0.67215** | `59601563` |
 | **2026-12-09** [Three-backbone ordering](submissions/history/aligned_specter_067191_gpu3bb35_auth50_ordonly_top358_final.csv) | +0.00033–+0.00078 vs 0.67191 (0 swaps, 70.1%+ wins) | **0.67213** | `59558784` |
 | **2026-12-10** [Four-backbone ordering](submissions/history/aligned_specter_067215_plus_ord_4bb_e34_lw_top358.csv) | +0.00007–+0.00018 vs 0.67215 (0 swaps, 58.1% wins vs 0.67215) | **0.67211** | `59632295` |
-| **2026-12-10** [F3 BGE-Large dual view](submissions/history/aligned_specter_bgelarge_ord_bge20_gpu20_e345_15_zabs20_top358.csv) | +0.00069–+0.00191 vs 0.67191 (0 swaps, 77.1% wins) | **0.67210** | `59631980` |
+| **2026-12-10** [BGE-Large dual view `zabs20`](submissions/history/aligned_specter_bgelarge_ord_bge20_gpu20_e345_15_zabs20_top358.csv) | +0.00069–+0.00191 vs 0.67191 (0 swaps, 77.1% wins) | **0.67210** | `59631980` |
 | **#6 Public (2026-12-09):** [`aligned_specter_067191_ord_gpu25_e345_20_zabs25_top358.csv`](submissions/history/aligned_specter_067191_ord_gpu25_e345_20_zabs25_top358.csv) | +0.00077–+0.00160 vs 0.67191 (0 swaps, **85.3%+ wins**) | **0.67198** | 2026-12-09 |
 | Previous best (2026-12-07): [`aligned_specter_with_abstract_teacher_abstract_top358_trial.csv`](submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv) | — | **0.67191** | 59477223 |
 | **2026-12-11** [6-Family `6/7` consensus](submissions/history/aligned_specter_6fam_cons7_6of7_65_ord6bb_zabs15_top358.csv) | **`full_596` 0.62600 / `priv_298` 0.63157 / `VY-CL` 0.78906** (6 families) | **0.67071** | 2026-12-11 |
@@ -162,13 +162,13 @@ Expected results (from the `.npz` files already in the repo):
 | Correlation of the Public–Private gap | 0.056 | `analysis/public_private.json` |
 | Standard deviation of the Public score (298 papers) | 0.0215 | output of `simulate_public_noise.py` |
 | Apriori / KMeans (OOF, seed 42) | Apriori 0.5606 (matches across platforms); KMeans ≈ 0.533 on Linux, 0.528 on Windows | `results/insights/rule_recommender_scores.csv`, output of `export_taught_baselines.py` |
-| Primary final submission differs from the secondary final submission | 13 papers in / 13 papers out | `analysis/test_differences.csv` |
+| Reproducible baseline (`0.66049`) vs earlier comparison baseline (`0.66879`) | 13 papers in / 13 papers out | `analysis/test_differences.csv` |
 
 The tables in `results/insights/` were created on Linux (Python 3.13, versions in `requirements.txt`). KMeans/SVD can shift slightly across platforms: a few boundary papers change cluster, silhouette about ±0.01; cluster conclusions unchanged. Rerunning the script overwrites committed tables; restore with `git checkout -- results/insights`.
 
 ### 5. Checking the submission file
 
-Use `scripts/validate_submission.py` as above (expected `VALID: 596 unique test IDs`). The SHA-256 of the two final submissions is in [`submissions/final/manifest.json`](submissions/final/manifest.json).
+Use `scripts/validate_submission.py` as above (expected `VALID: 596 unique test IDs`). The SHA-256 hashes of the three final submissions (F1–F3) and the reference baselines are recorded in [`submissions/final/manifest.json`](submissions/final/manifest.json).
 
 ### 6. Pending artifacts checklist (for full F1/F2 OOF reproduction & report placeholders)
 
@@ -192,7 +192,7 @@ Once added, run `experiments/specter2_aligned/results/evaluate_bayes_lcb_final.p
 - Training: Kaggle GPU T4, about 1.8 hours. Analysis: CPU, under 1 minute.
 - Retraining on a GPU can shift the scores slightly, because computation on CUDA is not fully deterministic. To match byte for byte, use the saved `.npz` and CSV files.
 - The notebook needs Internet to download SPECTER2.
-- **The secondary final submission (0.66879) cannot be fully reproduced from the repo:** it uses OOF results from earlier runs, stored outside the repo. The procedure that produced it is recorded in the [experiment log](docs/experiment_log.md).
+- **Earlier comparison baseline (`0.66879`) and F1/F2 OOF regeneration:** depend on the archived OOF inputs listed in Section 6 above (`aligned_specter_oof_results.zip` and `e5_large` / `mpnet` `.npz`). The procedure that produced them is recorded in the [experiment log](docs/experiment_log.md).
 - **Using test metadata without labels:** the KMeans analysis fits TF-IDF on the titles of both train and test. The main pipeline does not use this information.
 
 ## Documentation

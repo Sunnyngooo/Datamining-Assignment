@@ -24,7 +24,7 @@
     "reproducible_baseline": {
       "file": "submissions/final/submission_title_e4_8seed_top358.csv",
       "public_score": 0.66049,
-      "kaggle_submission_id": "TODO",
+      "kaggle_submission_id": "not recorded (reproducible reference)",
       "sha256": "7f7dba82c8c56a6a4ee85e194aaa0afc32621ec535aa8fd1ab2d1d1ad5b23f73",
       "oof_venue_matched": {
         "seed_42": 0.62762,
