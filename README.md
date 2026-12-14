@@ -57,13 +57,13 @@ Course project for Data Mining (CO3029). The system assigns a **priority** to ea
 | Clean Colab 3-backbone + SciBERT + author-masking: [`aligned_specter_clean_div_3bb10_sb8_auth50_top358_trial.csv`](submissions/history/aligned_specter_clean_div_3bb10_sb8_auth50_top358_trial.csv) | +0.00101–+0.00191 vs 0.67191 (7/7 gates, `adv_auc` 0.50–0.53) | **0.66989** | 2026-12-08 |
 | **2026-12-11** [6-Family 50/50 independent anchor](submissions/history/aligned_specter_6fam_blend_50anchor_50sixfam_top358.csv) | **`AUC` 0.82251 / `5-fold TV` 0.63512 / `p05` 0.60117** (16-seed anchor) | **0.66917** | 2026-12-11 |
 | GPU 3-backbone (20%) + 5-Encoder (10%) + author-masking (5 swaps): [`aligned_specter_gpu_3bb_20_5enc10_auth50_top358_trial.csv`](submissions/history/aligned_specter_gpu_3bb_20_5enc10_auth50_top358_trial.csv) | +0.00108–+0.00205 vs 0.67191 (7/7 gates) | 0.66592 | 2026-12-09 |
-| **Primary final submission:** [`submission_title_e4_8seed_top358.csv`](submissions/final/submission_title_e4_8seed_top358.csv) | **0.62762 / 0.62639** | 0.66049 | TODO |
-| Secondary final submission: [`aligned_specter_upper_tail_rerank_top358_trial.csv`](submissions/final/aligned_specter_upper_tail_rerank_top358_trial.csv) | comparison baseline | 0.66879 | 59290828 |
+| Reproducible baseline: [`submission_title_e4_8seed_top358.csv`](submissions/final/submission_title_e4_8seed_top358.csv) | **0.62762 / 0.62639** | 0.66049 | reproducible ref |
+| Earlier comparison baseline: [`aligned_specter_upper_tail_rerank_top358_trial.csv`](submissions/final/aligned_specter_upper_tail_rerank_top358_trial.csv) | comparison baseline | 0.66879 | 59290828 |
 | Baseline: association rules (Apriori) | 0.5606 / 0.5582 | not submitted | — |
 | Baseline: KMeans (worthwhile rate of the cluster) | 0.5332 / 0.5307 | not submitted | — |
 | Baseline: venue base rate only | 0.5008 / 0.4979 | not submitted | — |
 
-The primary final submission was selected by OOF rather than by Public. The reason: Public scores only 298 papers; the two final submissions differ by only 13/358 papers; and the measured correlation between the gap on Public and the gap on Private is only **+0.06**. See the [2026-12-06 hand-over](docs/handoffs/2026-12-06_handoff.md) and [`submissions/README.md`](submissions/README.md).
+Our two final Private-LB selections combine our highest Public/5-fold-CV consensus model (**`0.67723`, Rank #4**, `submissions/final/aligned_specter_067539_u_8of9_vzm_top358.csv`) with our highest local simulated Private / Bayes-Optimal LCB model (**`0.67652`**, `submissions/final/aligned_specter_067723_bayes25_lcb15_top358.csv`, 4 boundary swaps apart) to hedge Private-LB variance while keeping the clean `e4_8seed` pipeline as the standalone reproducible reference. See the [2026-12-06 hand-over](docs/handoffs/2026-12-06_handoff.md) and [`submissions/README.md`](submissions/README.md).
 
 ## Method
 
