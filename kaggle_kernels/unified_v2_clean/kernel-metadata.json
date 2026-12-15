@@ -1,0 +1,17 @@
+{
+  "id": "lancheese1906/co3029-unified-v2-clean",
+  "title": "CO3029 Unified V2 Clean",
+  "code_file": "train_unified_v2_kaggle.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_tpu": "false",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "lancheese1906/co3029-unified-v2-bundle"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

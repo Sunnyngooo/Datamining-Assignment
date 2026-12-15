@@ -1,0 +1,2 @@
+model,auc_t_noauth,auc_t_auth,auc_d_noauth,auc_d_auth
+cs_roberta_v2,0.8005715028981619,0.801026754139941,0.7862686876570008,0.7888508157939662
