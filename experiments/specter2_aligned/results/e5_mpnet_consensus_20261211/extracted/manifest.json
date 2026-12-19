@@ -1,0 +1,14 @@
+{
+  "models": [
+    "e5_large",
+    "mpnet"
+  ],
+  "seeds": [
+    42,
+    123
+  ],
+  "epochs": 3,
+  "max_length": 96,
+  "input_sha256": "2c207e7bead3b1f885aedb68a07396aebd912ede73c6057faa7724a6e3e70568",
+  "source_sha256": "9a7984b0c42df5dcd8e2eb98890bf69485c03b8fb6188d39c02e794d85e5f469"
+}
