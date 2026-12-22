@@ -1,25 +1,28 @@
 {
   "selected_final_submissions": {
     "F1": {
+      "file": "submissions/final/aligned_specter_067539_u_8of9_vzm_top358.csv",
+      "public_score": 0.67723,
+      "private_score": 0.64691,
+      "kaggle_submission_id": "59805241",
+      "sha256": "a90b33a6b34ef9335866873171cb5ddb44778bbdfcecd66e09cb4d104c045f02",
+      "produced_by": "experiments/specter2_aligned/results/evaluate_csroberta_gte_consensus.py"
+    },
+    "F2": {
       "file": "submissions/final/aligned_specter_067723_bayes25_lcb15_top358.csv",
       "public_score": 0.67652,
+      "private_score": 0.64677,
       "kaggle_submission_id": "59842241",
       "sha256": "0eea702bc1fe91985bbe2d9b3afca1f863d061f0898c0d46cfb68242756e255e",
       "produced_by": "experiments/specter2_aligned/results/evaluate_bayes_lcb_final.py"
     },
-    "F2": {
-      "file": "submissions/final/aligned_specter_067723_u_723_lcb15_10fam_top358.csv",
-      "public_score": 0.67331,
-      "kaggle_submission_id": "59846269",
-      "sha256": "f72ded3dd157b22141cb78b7e8ab2e00ade86b97ac50f8d14fcbc4abe27ab261",
-      "produced_by": "experiments/specter2_aligned/results/evaluate_10fam_final.py"
-    },
     "F3": {
-      "file": "submissions/final/aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv",
-      "public_score": 0.67215,
-      "kaggle_submission_id": "59601563",
-      "sha256": "d8b4b29fb04e5288a6c705da04611b3c1d86f68de6feb73221f6b02666151f41",
-      "produced_by": "experiments/specter2_aligned/results/evaluate_bge_large.py"
+      "file": "submissions/final/zerocal_pure_equal_16_dual_top358.csv",
+      "public_score": 0.66851,
+      "private_score": 0.64247,
+      "kaggle_submission_id": "59901817",
+      "sha256": "18593d3c959ba6986e6049124053bc3cfbd341766181be4a6c0a34f395145757",
+      "produced_by": "experiments/specter2_aligned/results/evaluate_zero_cal_final.py"
     },
     "reproducible_baseline": {
       "file": "submissions/final/submission_title_e4_8seed_top358.csv",

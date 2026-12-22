@@ -1,18 +1,30 @@
 # Evidence for the final-submission report
 
+## Current selected finals
+
+The three files selected for the Private leaderboard are:
+
+| Role | File | Public | Private | Submission ID |
+|---|---|---:|---:|---|
+| F1 | `submissions/final/aligned_specter_067539_u_8of9_vzm_top358.csv` | 0.67723 | 0.64691 | `59805241` |
+| F2 | `submissions/final/aligned_specter_067723_bayes25_lcb15_top358.csv` | 0.67652 | 0.64677 | `59842241` |
+| F3 | `submissions/final/zerocal_pure_equal_16_dual_top358.csv` | 0.66851 | 0.64247 | `59901817` |
+
+The table below is the 10 December report snapshot and is kept as historical evidence.
+
 ## Report snapshot and Kaggle IDs
 
 The report snapshot from 10 December 2026 is [`fbbfd5be3bb43533b0f2bc54866d07c6e830cec2`](https://github.com/Sunnyngooo/Datamining-Assignment/commit/fbbfd5be3bb43533b0f2bc54866d07c6e830cec2). This commit identifies the historical implementation and submission files. The later handoff commit adds verification and reproducibility artifacts.
 
-| Report label | Public | Kaggle submission ID | CSV |
+| Snapshot label | Public | Kaggle submission ID | CSV |
 |---|---:|---:|---|
 | Champion (base) | 0.67191 | `59477223` | [Compact abstract + abstract-only distillation](../submissions/history/aligned_specter_with_abstract_teacher_abstract_top358_trial.csv) |
-| F1 | 0.67370 | `59632359` | [Unanimous 5-model selection and 4-backbone ordering](../submissions/history/aligned_specter_cons5_50_ord_4bb_e34_lw_top358.csv) |
-| F2 (working mapping) | 0.67215 | `59601563` | [BGE-Large title + 3-backbone ordering](../submissions/history/aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv) |
-| F3 | 0.67210 | `59631980` | [BGE-Large dual view + GPU ensemble + e3/e4/e5 ordering](../submissions/history/aligned_specter_bgelarge_ord_bge20_gpu20_e345_15_zabs20_top358.csv) |
+| Snapshot F1 | 0.67370 | `59632359` | [Unanimous 5-model selection and 4-backbone ordering](../submissions/history/aligned_specter_cons5_50_ord_4bb_e34_lw_top358.csv) |
+| Snapshot F2 (working mapping) | 0.67215 | `59601563` | [BGE-Large title + 3-backbone ordering](../submissions/history/aligned_specter_bgelarge_ord_bge20_gpu25_auth50_top358.csv) |
+| Snapshot F3 | 0.67210 | `59631980` | [BGE-Large dual view + GPU ensemble + e3/e4/e5 ordering](../submissions/history/aligned_specter_bgelarge_ord_bge20_gpu20_e345_15_zabs20_top358.csv) |
 | After the snapshot, 11 December | 0.67387 | `59683293` | [Later consensus submission](../submissions/history/aligned_specter_cons5_65_ord_4bb_e34_lw_zabs15_top358.csv) |
 
-F1 and F3 match the coefficient lists cited in the report TODO. F2 uses the 0.67215 reference identified in the archived F1 evaluator. Confirm that label against the report's `File Chi Phan Nộp` folder. If the draft uses the ordering-only consensus variant as F2, its Public score is 0.67211 and its ID is `59632295`. The older GPU three-backbone ordering reference is 0.67213, ID `59558784`. The [Kaggle evidence JSON](kaggle_submission_evidence_20261211.json) records the original timestamps and exact SHA-256 matches for all seven files. Private scores were absent in the retrieved listing.
+These snapshot labels are historical. They are not the current F1/F2/F3 selections. Snapshot F1 and snapshot F3 match the coefficient lists cited in the report TODO. Snapshot F2 uses the 0.67215 reference identified in the archived evaluator. If a draft uses the ordering-only consensus variant as snapshot F2, its Public score is 0.67211 and its ID is `59632295`. The older GPU three-backbone ordering reference is 0.67213, ID `59558784`. The [Kaggle evidence JSON](kaggle_submission_evidence_20261211.json) records the original timestamps and exact SHA-256 matches for all seven files. Private scores were absent in the retrieved listing.
 
 ## Coefficients and model selection
 
